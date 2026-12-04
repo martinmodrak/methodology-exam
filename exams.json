@@ -1,0 +1,562 @@
+{
+  "formatVersion": 1,
+  "title": "Practice exams",
+  "generated": "2026-12-04T20:51:40+0000",
+  "exams": [
+    {
+      "id": "exam-01",
+      "questions": [
+        {
+          "position": 1,
+          "file": "a-veda/baseline_peer-review_en",
+          "name": "baseline-peer-review",
+          "type": "schoice",
+          "question": "Peer review is:",
+          "choices": [
+            {
+              "text": "A process for assessing the quality of a scientific paper by soliciting commentary from scientists in the given field.",
+              "correct": true,
+              "solution": "Yes."
+            },
+            {
+              "text": "Standardized structured questionnaire that attempts to quantify scientific merit of a paper.",
+              "correct": false,
+              "solution": "No, some highly domain specific questionnaires of this type do exist, but they are not called peer review."
+            },
+            {
+              "text": "Public discussion of a paper held between representatives of relevant scientific societies and organizations.",
+              "correct": false,
+              "solution": "No, nothing like that regularly occurs"
+            }
+          ],
+          "solution": null
+        },
+        {
+          "position": 2,
+          "file": "a-veda/baseline_vedecka-metoda_en",
+          "name": "baseline-vedecka-metoda",
+          "type": "schoice",
+          "question": "<p>A basic element of the scientific method according to Popper is:<\/p>\n<p><em>Popper’s method is the one we discussed in biggest depth and is the one most commonly taught elsewhere<\/em><\/p>",
+          "choices": [
+            {
+              "text": "Use of linear models.",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "Attempt to falsify the theory or hypothesis under investigation.",
+              "correct": true,
+              "solution": null
+            },
+            {
+              "text": "Peer review.",
+              "correct": false,
+              "solution": null
+            }
+          ],
+          "solution": "<p>For Popper (and thus for big chunk of modern sicence) falsification is a vital concept.\nTo simplify substantially, Popper claims that the only way to provide evidence for a theory is to subject the theory to severe tests. If the theory passes those tests, we can consider it tentatively sufficient. More detail for example at https://plato.stanford.edu/entries/scientific-method/#PopFal<\/p>\n<p>Peer review is a relatively new (past couple decades) addition to the mechanics of scientific publishing. It is however without doubt that whether a claim is scientific should largely not depend on how exactly are the results made public (or if they are published at all).<\/p>\n<p>Linear models, despite their popularity, are just one of many ways to statistically analyze data. Science can be done with completely different models and in some cases also without any statistics at all.<\/p>"
+        },
+        {
+          "position": 3,
+          "file": "a-veda/easy_sekce-clanku-rev_en",
+          "name": "sekce-clanku-rev",
+          "type": "schoice",
+          "question": "Which of the following sentences would typically belong into the Results section of a paper:",
+          "choices": [
+            {
+              "text": "It is known that condition X is a major source of in-hospital mortality (Docent et al. 2018) but no treatment is available.",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "A substantial limitation of our study is the lack of randomization",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "Between-group comparison was performed using unadjusted logistic regression.",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "The difference between control and treatment group was not statistically significant after adjustment for age and we cannot rule out neither positive nor negative effect (difference: 1 mmHg, 95% CI -8 - 12,p = 0.45).",
+              "correct": true,
+              "solution": null
+            }
+          ],
+          "solution": null
+        },
+        {
+          "position": 4,
+          "file": "a-veda/easy_retrakce",
+          "name": "easy_retrakce",
+          "type": "mchoice",
+          "question": "<p>O <em>retrakcích<\/em> v kontextu vědeckého publikování platí:<\/p>\n<p><em>Pozn. překl.: retrahován = podstoupil retrakci<\/em><\/p>",
+          "choices": [
+            {
+              "text": "Nejčastějším důvodem retrakce je, že článek obsahoval zásadní chybu, podvod či neetický výzkum.",
+              "correct": true,
+              "solution": null
+            },
+            {
+              "text": "Velká většina článků obsahujících podstatné chyby je retrahována krátce po zveřejnění.",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "Retrahované články již není možné citovat ve vědecké práci.",
+              "correct": false,
+              "solution": null
+            }
+          ],
+          "solution": "<p>Retrakce je oficiální zpětvzetí článku, vymazání článku z vědeckého záznamu. V zásadě říká, že článek vůbec neměl být publikován. Vyhrazeno pro zásadní problémy, které nejdou vyřešit přes correction. Retrakce je vždy na místě, když se ukáže že článek je plagiát, je založen na zfalšovaných datech či byl proveden bez dozoru etické komise nebo bez informovaného souhlasu pacientů.<\/p>\n<p>To, že se později ukážou závěry článku jako nepravdivé není samo o sobě důvod k retrakci, pouze pokud jsou nepravdivé kvůli zásadní chybě/podvodu. To, že část článků neobstojí v testu času je považováno za normální.\nRetrahované články jsou citované i po retrakci, jako by se nechumelilo<a href=\"#fn1\" class=\"footnote-ref\" id=\"fnref1\"><sup>1<\/sup><\/a>, pravděpodobně proto, že trvá dlouho, než se vědci o retrakci dozvědí.\nRetrakce může být vydána na popud autora článku, pak bývá zpravidla rychlá, ale pokud autoři nesouhlasí, trvá proces i několik let. Situace, kdy autoři s retrakcí nesouhlasí je běžná zejména u podezření na podvod, kdy se autoři málokdy rovnou přiznají a často bojují zuby nehty.<\/p>"
+        },
+        {
+          "position": 5,
+          "file": "b-statistika/baseline_ci_en",
+          "name": "baseline-ci",
+          "type": "schoice",
+          "question": "<p>How can we interpret the 95% confidence interval (CI) for practical purposes?<\/p>\n<p><em>We are interested in a slightly simplifying claim from the lecture, none of the options below is the precise technical definition of CI. We assume our mathematical model is a good match to the real world.<\/em><\/p>",
+          "choices": [
+            {
+              "text": "Range of effect sizes compatible with the null hypothesis.",
+              "correct": false,
+              "solution": "No, this is just word salad."
+            },
+            {
+              "text": "Range of values for the effect (or other quantity under investigation) we cannot ignore when interpreting the results.",
+              "correct": true,
+              "solution": "Yes, this is a correct practical interpretation (although not 100% technically correct)."
+            },
+            {
+              "text": "Range of values that should be ignored when interpreting the null hypothesis.",
+              "correct": false,
+              "solution": "No, this is just word salad."
+            }
+          ],
+          "solution": null
+        },
+        {
+          "position": 6,
+          "file": "b-statistika/easy_boxplot_en",
+          "name": "easy-boxplot",
+          "type": "mchoice",
+          "question": "<div class=\"float\">\n<img src=\"data:image/png;base64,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\" alt=\"Very nice figure.\" />\n<div class=\"figcaption\">Very nice figure.<\/div>\n<\/div>\n<p>Regarding the “Very nice figure” above, it is CERTAINLY the case that:<\/p>",
+          "choices": [
+            {
+              "text": "Exactly 3 values of <span class=\"math inline\">\\(x\\)<\/span> are smaller than 4",
+              "correct": true,
+              "solution": "Yes, below 4 we see exactly 3 points."
+            },
+            {
+              "text": "<span class=\"math inline\">\\(x\\)<\/span> is approximately normally distributed.",
+              "correct": false,
+              "solution": "No, the exact shape of the distribution can never be inferred from a boxplot alone. For example, it is always possible, that the distribution has more than one “peak” within the “box”."
+            },
+            {
+              "text": "All values of <span class=\"math inline\">\\(x\\)<\/span> are smaller then 10.5",
+              "correct": true,
+              "solution": "Yes, there are no data above 10.5 (neither a “whisker”, nor a point)."
+            }
+          ],
+          "solution": "This is a boxplot, also known as box and whiskers plot. The “box” marks 1st and 3rd quartile (25% and 75% of the data distribution),\nthe middle line in the “box” is the median and “whiskers” are either 1.5 times the interquartile range (difference between 3rd and 1st quartile) long or they end at the minimum/maximum of data if that’s closer to the middle. It is common to use extra dots to mark data points that lie outside the “whiskers”."
+        },
+        {
+          "position": 7,
+          "file": "b-statistika/easy_spravny-model_en",
+          "name": "easy-spravny-model",
+          "type": "mchoice",
+          "question": "What can be said about mathematical models in statistics in general?",
+          "choices": [
+            {
+              "text": "Even very different models will ALMOST ALWAYS provide very similar answers to a given question",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "For a given scientific question and a given dataset, there USUALLY exist multiple defensible statistical models",
+              "correct": true,
+              "solution": null
+            },
+            {
+              "text": "A scientific question ALMOST ALWAYS determines a unique best model for a given dataset",
+              "correct": false,
+              "solution": null
+            }
+          ],
+          "solution": null
+        }
+      ]
+    },
+    {
+      "id": "exam-02",
+      "questions": [
+        {
+          "position": 1,
+          "file": "a-veda/baseline_peer-review_en",
+          "name": "baseline-peer-review",
+          "type": "schoice",
+          "question": "Peer review is:",
+          "choices": [
+            {
+              "text": "A process for assessing the quality of a scientific paper by soliciting commentary from scientists in the given field.",
+              "correct": true,
+              "solution": "Yes."
+            },
+            {
+              "text": "Process for inclusion and categorization of a scientific paper within a field-specific scientific database.",
+              "correct": false,
+              "solution": "No, field-specific databases of scientific papers are commonly used in science and this process has no specific name of its own."
+            },
+            {
+              "text": "Standardized structured questionnaire that attempts to quantify scientific merit of a paper.",
+              "correct": false,
+              "solution": "No, some highly domain specific questionnaires of this type do exist, but they are not called peer review."
+            }
+          ],
+          "solution": null
+        },
+        {
+          "position": 2,
+          "file": "a-veda/baseline_vedecka-metoda_en",
+          "name": "baseline-vedecka-metoda",
+          "type": "schoice",
+          "question": "<p>A basic element of the scientific method according to Popper is:<\/p>\n<p><em>Popper’s method is the one we discussed in biggest depth and is the one most commonly taught elsewhere<\/em><\/p>",
+          "choices": [
+            {
+              "text": "Use of linear models.",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "Attempt to falsify the theory or hypothesis under investigation.",
+              "correct": true,
+              "solution": null
+            },
+            {
+              "text": "Peer review.",
+              "correct": false,
+              "solution": null
+            }
+          ],
+          "solution": "<p>For Popper (and thus for big chunk of modern sicence) falsification is a vital concept.\nTo simplify substantially, Popper claims that the only way to provide evidence for a theory is to subject the theory to severe tests. If the theory passes those tests, we can consider it tentatively sufficient. More detail for example at https://plato.stanford.edu/entries/scientific-method/#PopFal<\/p>\n<p>Peer review is a relatively new (past couple decades) addition to the mechanics of scientific publishing. It is however without doubt that whether a claim is scientific should largely not depend on how exactly are the results made public (or if they are published at all).<\/p>\n<p>Linear models, despite their popularity, are just one of many ways to statistically analyze data. Science can be done with completely different models and in some cases also without any statistics at all.<\/p>"
+        },
+        {
+          "position": 3,
+          "file": "a-veda/easy_sekce-clanku-rev_en",
+          "name": "sekce-clanku-rev",
+          "type": "schoice",
+          "question": "Which of the following sentences would typically belong into the Results section of a paper:",
+          "choices": [
+            {
+              "text": "Given the lack of relevant evidence in the literatue, this descriptive study aims to evaluate the outcomes of hospitalized patients with mild to severe condition X across multiple Czech hospitals.",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "We collected data on comorbidities and information about disease progression on daily resolution including breathing support required, oxygen flow rate, experimental anti-Covid-19 and antimicrobial drugs taken and several laboratory markers (C-reactive protein, D-dimer, Interleukin 6, Ferritin, lymphocyte count).",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "The difference between control and treatment group was not statistically significant after adjustment for age and we cannot rule out neither positive nor negative effect (difference: 1 mmHg, 95% CI -8 - 12,p = 0.45).",
+              "correct": true,
+              "solution": null
+            },
+            {
+              "text": "Our results are exactly opposite to those previously reported by XXX et al., who reported shorter survival in the treated group. This can at least partly be explained by differences in age between the study populations.",
+              "correct": false,
+              "solution": null
+            }
+          ],
+          "solution": null
+        },
+        {
+          "position": 4,
+          "file": "a-veda/easy_retrakce",
+          "name": "easy_retrakce",
+          "type": "mchoice",
+          "question": "<p>O <em>retrakcích<\/em> v kontextu vědeckého publikování platí:<\/p>\n<p><em>Pozn. překl.: retrahován = podstoupil retrakci<\/em><\/p>",
+          "choices": [
+            {
+              "text": "Rektrakci provádí časopis, který článek publikoval. Je to oficiální “vymazání” či “zpětvzetí” vědeckého článku.",
+              "correct": true,
+              "solution": null
+            },
+            {
+              "text": "Retrahované články již není možné citovat ve vědecké práci.",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "Velká většina článků obsahujících podstatné chyby je retrahována krátce po zveřejnění.",
+              "correct": false,
+              "solution": null
+            }
+          ],
+          "solution": "<p>Retrakce je oficiální zpětvzetí článku, vymazání článku z vědeckého záznamu. V zásadě říká, že článek vůbec neměl být publikován. Vyhrazeno pro zásadní problémy, které nejdou vyřešit přes correction. Retrakce je vždy na místě, když se ukáže že článek je plagiát, je založen na zfalšovaných datech či byl proveden bez dozoru etické komise nebo bez informovaného souhlasu pacientů.<\/p>\n<p>To, že se později ukážou závěry článku jako nepravdivé není samo o sobě důvod k retrakci, pouze pokud jsou nepravdivé kvůli zásadní chybě/podvodu. To, že část článků neobstojí v testu času je považováno za normální.\nRetrahované články jsou citované i po retrakci, jako by se nechumelilo<a href=\"#fn1\" class=\"footnote-ref\" id=\"fnref1\"><sup>1<\/sup><\/a>, pravděpodobně proto, že trvá dlouho, než se vědci o retrakci dozvědí.\nRetrakce může být vydána na popud autora článku, pak bývá zpravidla rychlá, ale pokud autoři nesouhlasí, trvá proces i několik let. Situace, kdy autoři s retrakcí nesouhlasí je běžná zejména u podezření na podvod, kdy se autoři málokdy rovnou přiznají a často bojují zuby nehty.<\/p>"
+        },
+        {
+          "position": 5,
+          "file": "b-statistika/baseline_ci_en",
+          "name": "baseline-ci",
+          "type": "schoice",
+          "question": "<p>How can we interpret the 95% confidence interval (CI) for practical purposes?<\/p>\n<p><em>We are interested in a slightly simplifying claim from the lecture, none of the options below is the precise technical definition of CI. We assume our mathematical model is a good match to the real world.<\/em><\/p>",
+          "choices": [
+            {
+              "text": "Range of effect sizes compatible with the null hypothesis.",
+              "correct": false,
+              "solution": "No, this is just word salad."
+            },
+            {
+              "text": "Range of values for the effect (or other quantity under investigation) we cannot ignore when interpreting the results.",
+              "correct": true,
+              "solution": "Yes, this is a correct practical interpretation (although not 100% technically correct)."
+            },
+            {
+              "text": "Range of values where the hypothesis of no difference cannot be rejected.",
+              "correct": false,
+              "solution": "No, this is just word salad."
+            }
+          ],
+          "solution": null
+        },
+        {
+          "position": 6,
+          "file": "b-statistika/easy_boxplot_en",
+          "name": "easy-boxplot",
+          "type": "mchoice",
+          "question": "<div class=\"float\">\n<img src=\"data:image/png;base64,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\" alt=\"Very nice figure.\" />\n<div class=\"figcaption\">Very nice figure.<\/div>\n<\/div>\n<p>Regarding the “Very nice figure” above, it is CERTAINLY the case that:<\/p>",
+          "choices": [
+            {
+              "text": "<span class=\"math inline\">\\(x\\)<\/span> is approximately normally distributed.",
+              "correct": false,
+              "solution": "No, the exact shape of the distribution can never be inferred from a boxplot alone. For example, it is always possible, that the distribution has more than one “peak” within the “box”."
+            },
+            {
+              "text": "All values of <span class=\"math inline\">\\(x\\)<\/span> are smaller then 11",
+              "correct": true,
+              "solution": "Yes, there are no data above 11 (neither a “whisker”, nor a point)."
+            },
+            {
+              "text": "More than half of the values of <span class=\"math inline\">\\(x\\)<\/span> are smaller than 6",
+              "correct": false,
+              "solution": "No, median (“the middle line in the box”, divides the data into two equal halves) is larger than 6"
+            }
+          ],
+          "solution": "This is a boxplot, also known as box and whiskers plot. The “box” marks 1st and 3rd quartile (25% and 75% of the data distribution),\nthe middle line in the “box” is the median and “whiskers” are either 1.5 times the interquartile range (difference between 3rd and 1st quartile) long or they end at the minimum/maximum of data if that’s closer to the middle. It is common to use extra dots to mark data points that lie outside the “whiskers”."
+        },
+        {
+          "position": 7,
+          "file": "b-statistika/easy_spravny-model_en",
+          "name": "easy-spravny-model",
+          "type": "mchoice",
+          "question": "What can be said about mathematical models in statistics in general?",
+          "choices": [
+            {
+              "text": "In statistics, there are basically no good models",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "A scientific question ALMOST ALWAYS determines a unique best model for a given dataset",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "For a given scientific question and a given dataset, there USUALLY exist multiple defensible statistical models",
+              "correct": true,
+              "solution": null
+            }
+          ],
+          "solution": null
+        }
+      ]
+    },
+    {
+      "id": "exam-03",
+      "questions": [
+        {
+          "position": 1,
+          "file": "a-veda/baseline_peer-review_en",
+          "name": "baseline-peer-review",
+          "type": "schoice",
+          "question": "Peer review is:",
+          "choices": [
+            {
+              "text": "Standardized structured questionnaire that attempts to quantify scientific merit of a paper.",
+              "correct": false,
+              "solution": "No, some highly domain specific questionnaires of this type do exist, but they are not called peer review."
+            },
+            {
+              "text": "Process for inclusion and categorization of a scientific paper within a field-specific scientific database.",
+              "correct": false,
+              "solution": "No, field-specific databases of scientific papers are commonly used in science and this process has no specific name of its own."
+            },
+            {
+              "text": "A process for assessing the quality of a scientific paper by soliciting commentary from scientists in the given field.",
+              "correct": true,
+              "solution": "Yes."
+            }
+          ],
+          "solution": null
+        },
+        {
+          "position": 2,
+          "file": "a-veda/baseline_vedecka-metoda_en",
+          "name": "baseline-vedecka-metoda",
+          "type": "schoice",
+          "question": "<p>A basic element of the scientific method according to Popper is:<\/p>\n<p><em>Popper’s method is the one we discussed in biggest depth and is the one most commonly taught elsewhere<\/em><\/p>",
+          "choices": [
+            {
+              "text": "Use of linear models.",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "Attempt to falsify the theory or hypothesis under investigation.",
+              "correct": true,
+              "solution": null
+            },
+            {
+              "text": "Peer review.",
+              "correct": false,
+              "solution": null
+            }
+          ],
+          "solution": "<p>For Popper (and thus for big chunk of modern sicence) falsification is a vital concept.\nTo simplify substantially, Popper claims that the only way to provide evidence for a theory is to subject the theory to severe tests. If the theory passes those tests, we can consider it tentatively sufficient. More detail for example at https://plato.stanford.edu/entries/scientific-method/#PopFal<\/p>\n<p>Peer review is a relatively new (past couple decades) addition to the mechanics of scientific publishing. It is however without doubt that whether a claim is scientific should largely not depend on how exactly are the results made public (or if they are published at all).<\/p>\n<p>Linear models, despite their popularity, are just one of many ways to statistically analyze data. Science can be done with completely different models and in some cases also without any statistics at all.<\/p>"
+        },
+        {
+          "position": 3,
+          "file": "a-veda/easy_sekce-clanku-rev_en",
+          "name": "sekce-clanku-rev",
+          "type": "schoice",
+          "question": "Which of the following sentences would typically belong into the Materials &amp; Methods section of a paper:",
+          "choices": [
+            {
+              "text": "A sample of patients from 10 hospitals was collected.",
+              "correct": true,
+              "solution": null
+            },
+            {
+              "text": "A substantial limitation of our study is the lack of randomization",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "Given the lack of relevant evidence in the literatue, this descriptive study aims to evaluate the outcomes of hospitalized patients with mild to severe condition X across multiple Czech hospitals.",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "The difference between control and treatment group was not statistically significant after adjustment for age and we cannot rule out neither positive nor negative effect (difference: 1 mmHg, 95% CI -8 - 12,p = 0.45).",
+              "correct": false,
+              "solution": null
+            }
+          ],
+          "solution": null
+        },
+        {
+          "position": 4,
+          "file": "a-veda/easy_retrakce",
+          "name": "easy_retrakce",
+          "type": "mchoice",
+          "question": "<p>O <em>retrakcích<\/em> v kontextu vědeckého publikování platí:<\/p>\n<p><em>Pozn. překl.: retrahován = podstoupil retrakci<\/em><\/p>",
+          "choices": [
+            {
+              "text": "Velká většina článků obsahujících podstatné chyby je retrahována krátce po zveřejnění.",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "Retrahované články již není možné citovat ve vědecké práci.",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "Nejčastějším důvodem retrakce je, že článek obsahoval zásadní chybu, podvod či neetický výzkum.",
+              "correct": true,
+              "solution": null
+            }
+          ],
+          "solution": "<p>Retrakce je oficiální zpětvzetí článku, vymazání článku z vědeckého záznamu. V zásadě říká, že článek vůbec neměl být publikován. Vyhrazeno pro zásadní problémy, které nejdou vyřešit přes correction. Retrakce je vždy na místě, když se ukáže že článek je plagiát, je založen na zfalšovaných datech či byl proveden bez dozoru etické komise nebo bez informovaného souhlasu pacientů.<\/p>\n<p>To, že se později ukážou závěry článku jako nepravdivé není samo o sobě důvod k retrakci, pouze pokud jsou nepravdivé kvůli zásadní chybě/podvodu. To, že část článků neobstojí v testu času je považováno za normální.\nRetrahované články jsou citované i po retrakci, jako by se nechumelilo<a href=\"#fn1\" class=\"footnote-ref\" id=\"fnref1\"><sup>1<\/sup><\/a>, pravděpodobně proto, že trvá dlouho, než se vědci o retrakci dozvědí.\nRetrakce může být vydána na popud autora článku, pak bývá zpravidla rychlá, ale pokud autoři nesouhlasí, trvá proces i několik let. Situace, kdy autoři s retrakcí nesouhlasí je běžná zejména u podezření na podvod, kdy se autoři málokdy rovnou přiznají a často bojují zuby nehty.<\/p>"
+        },
+        {
+          "position": 5,
+          "file": "b-statistika/baseline_ci_en",
+          "name": "baseline-ci",
+          "type": "schoice",
+          "question": "<p>How can we interpret the 95% confidence interval (CI) for practical purposes?<\/p>\n<p><em>We are interested in a slightly simplifying claim from the lecture, none of the options below is the precise technical definition of CI. We assume our mathematical model is a good match to the real world.<\/em><\/p>",
+          "choices": [
+            {
+              "text": "Range of values that should be ignored when interpreting the null hypothesis.",
+              "correct": false,
+              "solution": "No, this is just word salad."
+            },
+            {
+              "text": "Range of effect sizes compatible with the null hypothesis.",
+              "correct": false,
+              "solution": "No, this is just word salad."
+            },
+            {
+              "text": "Range of values for the effect (or other quantity under investigation) we cannot ignore when interpreting the results.",
+              "correct": true,
+              "solution": "Yes, this is a correct practical interpretation (although not 100% technically correct)."
+            }
+          ],
+          "solution": null
+        },
+        {
+          "position": 6,
+          "file": "b-statistika/easy_boxplot_en",
+          "name": "easy-boxplot",
+          "type": "mchoice",
+          "question": "<div class=\"float\">\n<img src=\"data:image/png;base64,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\" alt=\"Very nice figure.\" />\n<div class=\"figcaption\">Very nice figure.<\/div>\n<\/div>\n<p>Regarding the “Very nice figure” above, it is CERTAINLY the case that:<\/p>",
+          "choices": [
+            {
+              "text": "More than half of the values of <span class=\"math inline\">\\(x\\)<\/span> are larger than 5",
+              "correct": true,
+              "solution": "Yes, median (“the middle line in the box”, divides the data into two equal halves) is larger than 5"
+            },
+            {
+              "text": "All values of <span class=\"math inline\">\\(x\\)<\/span> are larger then 1",
+              "correct": true,
+              "solution": "Yes, there are no data below 1 (neither a “whisker”, nor a point)."
+            },
+            {
+              "text": "More than half of values of <span class=\"math inline\">\\(x\\)<\/span> lie between 5.5 and 6",
+              "correct": false,
+              "solution": "No, the “box” always contains exactly half of the data and we see it includes values outside this range."
+            }
+          ],
+          "solution": "This is a boxplot, also known as box and whiskers plot. The “box” marks 1st and 3rd quartile (25% and 75% of the data distribution),\nthe middle line in the “box” is the median and “whiskers” are either 1.5 times the interquartile range (difference between 3rd and 1st quartile) long or they end at the minimum/maximum of data if that’s closer to the middle. It is common to use extra dots to mark data points that lie outside the “whiskers”."
+        },
+        {
+          "position": 7,
+          "file": "b-statistika/easy_spravny-model_en",
+          "name": "easy-spravny-model",
+          "type": "mchoice",
+          "question": "What can be said about mathematical models in statistics in general?",
+          "choices": [
+            {
+              "text": "A scientific question ALMOST ALWAYS determines a unique best model for a given dataset",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "In statistics, there are basically no good models",
+              "correct": false,
+              "solution": null
+            },
+            {
+              "text": "For a given scientific question and a given dataset, there USUALLY exist multiple defensible statistical models",
+              "correct": true,
+              "solution": null
+            }
+          ],
+          "solution": null
+        }
+      ]
+    }
+  ]
+}

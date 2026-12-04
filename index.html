@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice exams</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- MathJax: configured before it loads. The page has no math at load time;
+       <exam-html> typesets each fragment when Elm sets it. -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+      startup: { typeset: false }
+    };
+  </script>
+  <!-- Loaded normally (not async) so MathJax.startup.promise exists before Elm starts. -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+
+  <!-- Must load before main.js, so <exam-html> is defined before Elm uses it. -->
+  <script src="exam-html.js"></script>
+  <script src="main.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    Elm.Main.init({ node: document.getElementById("app") });
+  </script>
+</body>
+</html>

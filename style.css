@@ -1,0 +1,321 @@
+/* Plain, print-like layout that also works on a phone. */
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #111;
+  background: #fff;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+/* ---- One question ------------------------------------------------------ */
+
+.question {
+  margin: 1.5rem 0 2.5rem;
+}
+
+/* "Question N" on the left, the "I am not sure" box on the right, as on paper;
+   on a narrow screen the box wraps below the heading. */
+.question-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  border-bottom: 1px solid #999;
+  padding-bottom: 0.25rem;
+}
+
+.question-header h2 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+/* Visually separate from the choices: a framed box of its own. */
+.unsure {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid #999;
+  border-radius: 4px;
+  background: #f6f6f6;
+  cursor: pointer;
+}
+
+exam-html {
+  display: inline;
+}
+
+.question-stem exam-html {
+  display: block;
+}
+
+.question-hint {
+  font-style: italic;
+}
+
+/* Images (data: URIs) and display math never overflow the page. */
+exam-html img {
+  max-width: 100%;
+  height: auto;
+}
+
+exam-html mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.choices {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.choices li {
+  margin: 0.4rem 0;
+}
+
+/* The whole line is clickable: input and text are both inside the label. */
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.3rem 0.4rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.choice:hover {
+  background: #f2f2f2;
+}
+
+/* Inputs a little larger than default, so they are easy to hit on a phone. */
+.choice input,
+.unsure input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0.15rem 0 0;
+  flex: none;
+}
+
+.error {
+  white-space: pre-wrap;
+}
+
+/* ---- Start screen ------------------------------------------------------ */
+
+h2 {
+  font-size: 1.3rem;
+}
+
+.scoring-rule table {
+  border-collapse: collapse;
+  margin: 0.5rem 0 1rem;
+}
+
+.scoring-rule th,
+.scoring-rule td {
+  border: 1px solid #999;
+  padding: 0.3rem 0.7rem;
+  text-align: center;
+}
+
+.scoring-rule tbody th {
+  text-align: left;
+  font-weight: normal;
+}
+
+.exam-list {
+  list-style: none;
+  padding: 0;
+}
+
+.exam-list li {
+  margin: 0.5rem 0;
+}
+
+/* ---- Buttons and submitting -------------------------------------------- */
+
+button {
+  font: inherit;
+  padding: 0.4rem 1rem;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #f2f2f2;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e4e4e4;
+}
+
+.submit-area {
+  margin: 2rem 0;
+}
+
+.notice {
+  padding: 0.5rem 1rem 1rem;
+  border: 2px solid #b36b00;
+  border-radius: 4px;
+  background: #fff6e5;
+}
+
+/* ---- Results ----------------------------------------------------------- */
+
+.total p {
+  margin: 0.3rem 0;
+}
+
+.total p:first-child {
+  font-size: 1.3rem;
+}
+
+.pass-result {
+  font-weight: bold;
+}
+
+.result-summary {
+  margin: 0.5rem 0;
+  padding: 0.3rem 0.7rem;
+  border-left: 4px solid;
+}
+
+.result-summary.is-correct {
+  border-color: #2e7d32;
+  background: #eef7ee;
+}
+
+.result-summary.is-wrong {
+  border-color: #c62828;
+  background: #fbeeee;
+}
+
+/* In the results the inputs are disabled; keep the text fully readable. */
+.choice input:disabled + .choice-text,
+.unsure input:disabled + em {
+  color: inherit;
+}
+
+.choice input:disabled,
+.unsure input:disabled {
+  cursor: default;
+}
+
+li[class^="mark-"] .choice {
+  cursor: default;
+}
+
+li[class^="mark-"] .choice:hover {
+  background: none;
+}
+
+/* Each choice in the results: a coloured bar on the left plus a text label,
+   so the meaning does not depend on colour alone. */
+li[class^="mark-"] {
+  border-left: 4px solid transparent;
+}
+
+li.mark-ticked-correctly {
+  border-color: #2e7d32;
+}
+
+li.mark-ticked-wrongly,
+li.mark-missed {
+  border-color: #c62828;
+}
+
+.choice-mark {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.mark-ticked-correctly .choice-mark {
+  color: #2e7d32;
+}
+
+.mark-ticked-wrongly .choice-mark,
+.mark-missed .choice-mark {
+  color: #c62828;
+}
+
+.mark-left-alone .choice-mark {
+  color: #666;
+  font-weight: normal;
+}
+
+.choice-explanation {
+  display: block;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.solution {
+  margin: 1rem 0;
+  padding: 0.5rem 1rem;
+  background: #f6f6f6;
+  border-radius: 4px;
+}
+
+.solution h3 {
+  font-size: 1rem;
+  margin: 0 0 0.3rem;
+}
+
+.solution exam-html {
+  display: block;
+}
+
+/* Disabled inputs in the results. Browsers draw them in a very pale grey, so
+   they are drawn here instead: a mid-grey frame, and when ticked a dark fill
+   with a white tick (checkbox) or a white ring around a dark dot (radio). */
+.choice input:disabled,
+.unsure input:disabled {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  border: 2px solid #6b6b6b;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.choice input[type="radio"]:disabled {
+  border-radius: 50%;
+}
+
+.choice input[type="checkbox"]:disabled:checked,
+.unsure input:disabled:checked {
+  border-color: #3a3a3a;
+  background: #3a3a3a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+
+.choice input[type="radio"]:disabled:checked {
+  border-color: #3a3a3a;
+  background: #3a3a3a;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.calibration {
+  color: #333;
+}
+
+.calibration {
+  padding-left: 1.3rem;
+}
+
+.calibration li {
+  margin: 0.2rem 0;
+}
