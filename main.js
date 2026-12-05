@@ -8095,7 +8095,7 @@ var $author$project$Texts$czech = {
 			A2($elm$core$List$map, $author$project$Texts$czechBlankInSection, sections)) + '. Nevyplněná odpověď na takovou otázku se vždy počítá jako špatná.');
 	},
 	c1: $author$project$Texts$czechGradedResult,
-	c8: 'U každé otázky můžete zaškrtnout „Odpovědí si nejsem jistý/á“. Body za otázku:',
+	c8: 'Myslíme si, že je lepší vědět, co nevím, než bezhlavě tipovat, proto u každé otázky můžete zaškrtnout „Odpovědí si nejsem jistý/á“. Být si něčím jistý, ale vědět to špatně, je ta nejhorší možnost. Body za otázku jsou tedy:',
 	c9: _List_fromArray(
 		['Odpověď je správná, jen když jsou zaškrtnuté přesně ty správné možnosti. U otázky s více správnými možnostmi musí být každá možnost správně zaškrtnutá, nebo správně nezaškrtnutá. Nevyplněná otázka se hodnotí stejně jako jakákoli jiná odpověď.', 'Odpovídat jako „jistý/á“ se v průměru vyplatí právě tehdy, když je šance, že odpovídáte správně, vyšší než 50 %.', 'Stejně jako u skutečného testu uvidíte výsledky až po odevzdání celého testu.']),
 	bK: function (halfPoints) {
@@ -8255,7 +8255,7 @@ var $author$project$Texts$english = {
 			A2($elm$core$List$map, $author$project$Texts$englishBlankInSection, sections)) + '. A blank answer to such a question counts always as a wrong answer.');
 	},
 	c1: $author$project$Texts$englishGradedResult,
-	c8: 'For each question you may tick “I am not sure”. Points per question:',
+	c8: 'We believe it iss better to know what you do not know than to try blindly. Therefore, for each question you may tick “I am not sure”. Being sure about a wrong answer is the worst option. The scoring thus is:',
 	c9: _List_fromArray(
 		['An answer is correct only if exactly the right options are ticked. In a question with several correct options, every option must be ticked or left unticked correctly. Leaving a question blank counts as an answer like any other.', 'Answering as “sure” pays off on average exactly when your chance of being right is above 50%.', 'As in the real exam, you see your results only after submitting the whole exam.']),
 	bK: $author$project$Scoring$signedPointsToString,
