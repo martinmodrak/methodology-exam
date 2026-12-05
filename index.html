@@ -6,6 +6,22 @@
   <title>Practice exams</title>
   <link rel="stylesheet" href="style.css">
 
+  <!-- Privacy-friendly analytics by Plausible (snippet copied from the
+       Plausible site settings; it also counts in-app address changes).
+       The only addition: every pageview and event gets a "class" property,
+       the ?class=... value from the address ("none" on the landing page),
+       read when the event is sent. Events themselves are tagged in Elm
+       (Analytics.elm). -->
+  <script async src="https://plausible.io/js/pa-G2SkFL2yPspGmnglgVDj7.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init({
+      customProperties: function () {
+        return { class: new URLSearchParams(window.location.search).get("class") || "none" };
+      }
+    })
+  </script>
+
   <!-- MathJax: configured before it loads. The page has no math at load time;
        <exam-html> typesets each fragment when Elm sets it. -->
   <script>
