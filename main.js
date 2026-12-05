@@ -600,11 +600,11 @@ function _Debug_crash_UNUSED(identifier, fact1, fact2, fact3, fact4)
 
 function _Debug_regionToString(region)
 {
-	if (region.at.Y === region.aH.Y)
+	if (region.ay._ === region.aZ._)
 	{
-		return 'on line ' + region.at.Y;
+		return 'on line ' + region.ay._;
 	}
-	return 'on lines ' + region.at.Y + ' through ' + region.aH.Y;
+	return 'on lines ' + region.ay._ + ' through ' + region.aZ._;
 }
 
 
@@ -790,257 +790,6 @@ function _Utils_ap(xs, ys)
 	}
 	return root;
 }
-
-
-
-// TASKS
-
-function _Scheduler_succeed(value)
-{
-	return {
-		$: 0,
-		a: value
-	};
-}
-
-function _Scheduler_fail(error)
-{
-	return {
-		$: 1,
-		a: error
-	};
-}
-
-function _Scheduler_binding(callback)
-{
-	return {
-		$: 2,
-		b: callback,
-		c: null
-	};
-}
-
-var _Scheduler_andThen = F2(function(callback, task)
-{
-	return {
-		$: 3,
-		b: callback,
-		d: task
-	};
-});
-
-var _Scheduler_onError = F2(function(callback, task)
-{
-	return {
-		$: 4,
-		b: callback,
-		d: task
-	};
-});
-
-function _Scheduler_receive(callback)
-{
-	return {
-		$: 5,
-		b: callback
-	};
-}
-
-
-// PROCESSES
-
-var _Scheduler_guid = 0;
-
-function _Scheduler_rawSpawn(task)
-{
-	var proc = {
-		$: 0,
-		e: _Scheduler_guid++,
-		f: task,
-		g: null,
-		h: []
-	};
-
-	_Scheduler_enqueue(proc);
-
-	return proc;
-}
-
-function _Scheduler_spawn(task)
-{
-	return _Scheduler_binding(function(callback) {
-		callback(_Scheduler_succeed(_Scheduler_rawSpawn(task)));
-	});
-}
-
-function _Scheduler_rawSend(proc, msg)
-{
-	proc.h.push(msg);
-	_Scheduler_enqueue(proc);
-}
-
-var _Scheduler_send = F2(function(proc, msg)
-{
-	return _Scheduler_binding(function(callback) {
-		_Scheduler_rawSend(proc, msg);
-		callback(_Scheduler_succeed(_Utils_Tuple0));
-	});
-});
-
-function _Scheduler_kill(proc)
-{
-	return _Scheduler_binding(function(callback) {
-		var task = proc.f;
-		if (task.$ === 2 && task.c)
-		{
-			task.c();
-		}
-
-		proc.f = null;
-
-		callback(_Scheduler_succeed(_Utils_Tuple0));
-	});
-}
-
-
-/* STEP PROCESSES
-
-type alias Process =
-  { $ : tag
-  , id : unique_id
-  , root : Task
-  , stack : null | { $: SUCCEED | FAIL, a: callback, b: stack }
-  , mailbox : [msg]
-  }
-
-*/
-
-
-var _Scheduler_working = false;
-var _Scheduler_queue = [];
-
-
-function _Scheduler_enqueue(proc)
-{
-	_Scheduler_queue.push(proc);
-	if (_Scheduler_working)
-	{
-		return;
-	}
-	_Scheduler_working = true;
-	while (proc = _Scheduler_queue.shift())
-	{
-		_Scheduler_step(proc);
-	}
-	_Scheduler_working = false;
-}
-
-
-function _Scheduler_step(proc)
-{
-	while (proc.f)
-	{
-		var rootTag = proc.f.$;
-		if (rootTag === 0 || rootTag === 1)
-		{
-			while (proc.g && proc.g.$ !== rootTag)
-			{
-				proc.g = proc.g.i;
-			}
-			if (!proc.g)
-			{
-				return;
-			}
-			proc.f = proc.g.b(proc.f.a);
-			proc.g = proc.g.i;
-		}
-		else if (rootTag === 2)
-		{
-			proc.f.c = proc.f.b(function(newRoot) {
-				proc.f = newRoot;
-				_Scheduler_enqueue(proc);
-			});
-			return;
-		}
-		else if (rootTag === 5)
-		{
-			if (proc.h.length === 0)
-			{
-				return;
-			}
-			proc.f = proc.f.b(proc.h.shift());
-		}
-		else // if (rootTag === 3 || rootTag === 4)
-		{
-			proc.g = {
-				$: rootTag === 3 ? 0 : 1,
-				b: proc.f.b,
-				i: proc.g
-			};
-			proc.f = proc.f.d;
-		}
-	}
-}
-
-
-
-// MATH
-
-var _Basics_add = F2(function(a, b) { return a + b; });
-var _Basics_sub = F2(function(a, b) { return a - b; });
-var _Basics_mul = F2(function(a, b) { return a * b; });
-var _Basics_fdiv = F2(function(a, b) { return a / b; });
-var _Basics_idiv = F2(function(a, b) { return (a / b) | 0; });
-var _Basics_pow = F2(Math.pow);
-
-var _Basics_remainderBy = F2(function(b, a) { return a % b; });
-
-// https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/divmodnote-letter.pdf
-var _Basics_modBy = F2(function(modulus, x)
-{
-	var answer = x % modulus;
-	return modulus === 0
-		? _Debug_crash(11)
-		:
-	((answer > 0 && modulus < 0) || (answer < 0 && modulus > 0))
-		? answer + modulus
-		: answer;
-});
-
-
-// TRIGONOMETRY
-
-var _Basics_pi = Math.PI;
-var _Basics_e = Math.E;
-var _Basics_cos = Math.cos;
-var _Basics_sin = Math.sin;
-var _Basics_tan = Math.tan;
-var _Basics_acos = Math.acos;
-var _Basics_asin = Math.asin;
-var _Basics_atan = Math.atan;
-var _Basics_atan2 = F2(Math.atan2);
-
-
-// MORE MATH
-
-function _Basics_toFloat(x) { return x; }
-function _Basics_truncate(n) { return n | 0; }
-function _Basics_isInfinite(n) { return n === Infinity || n === -Infinity; }
-
-var _Basics_ceiling = Math.ceil;
-var _Basics_floor = Math.floor;
-var _Basics_round = Math.round;
-var _Basics_sqrt = Math.sqrt;
-var _Basics_log = Math.log;
-var _Basics_isNaN = isNaN;
-
-
-// BOOLEANS
-
-function _Basics_not(bool) { return !bool; }
-var _Basics_and = F2(function(a, b) { return a && b; });
-var _Basics_or  = F2(function(a, b) { return a || b; });
-var _Basics_xor = F2(function(a, b) { return a !== b; });
 
 
 
@@ -1354,6 +1103,83 @@ function _String_fromList(chars)
 }
 
 
+
+
+// MATH
+
+var _Basics_add = F2(function(a, b) { return a + b; });
+var _Basics_sub = F2(function(a, b) { return a - b; });
+var _Basics_mul = F2(function(a, b) { return a * b; });
+var _Basics_fdiv = F2(function(a, b) { return a / b; });
+var _Basics_idiv = F2(function(a, b) { return (a / b) | 0; });
+var _Basics_pow = F2(Math.pow);
+
+var _Basics_remainderBy = F2(function(b, a) { return a % b; });
+
+// https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/divmodnote-letter.pdf
+var _Basics_modBy = F2(function(modulus, x)
+{
+	var answer = x % modulus;
+	return modulus === 0
+		? _Debug_crash(11)
+		:
+	((answer > 0 && modulus < 0) || (answer < 0 && modulus > 0))
+		? answer + modulus
+		: answer;
+});
+
+
+// TRIGONOMETRY
+
+var _Basics_pi = Math.PI;
+var _Basics_e = Math.E;
+var _Basics_cos = Math.cos;
+var _Basics_sin = Math.sin;
+var _Basics_tan = Math.tan;
+var _Basics_acos = Math.acos;
+var _Basics_asin = Math.asin;
+var _Basics_atan = Math.atan;
+var _Basics_atan2 = F2(Math.atan2);
+
+
+// MORE MATH
+
+function _Basics_toFloat(x) { return x; }
+function _Basics_truncate(n) { return n | 0; }
+function _Basics_isInfinite(n) { return n === Infinity || n === -Infinity; }
+
+var _Basics_ceiling = Math.ceil;
+var _Basics_floor = Math.floor;
+var _Basics_round = Math.round;
+var _Basics_sqrt = Math.sqrt;
+var _Basics_log = Math.log;
+var _Basics_isNaN = isNaN;
+
+
+// BOOLEANS
+
+function _Basics_not(bool) { return !bool; }
+var _Basics_and = F2(function(a, b) { return a && b; });
+var _Basics_or  = F2(function(a, b) { return a || b; });
+var _Basics_xor = F2(function(a, b) { return a !== b; });
+
+
+function _Url_percentEncode(string)
+{
+	return encodeURIComponent(string);
+}
+
+function _Url_percentDecode(string)
+{
+	try
+	{
+		return $elm$core$Maybe$Just(decodeURIComponent(string));
+	}
+	catch (e)
+	{
+		return $elm$core$Maybe$Nothing;
+	}
+}
 
 
 function _Char_toCode(char)
@@ -1839,6 +1665,197 @@ var _Json_encodeNull = _Json_wrap(null);
 
 
 
+// TASKS
+
+function _Scheduler_succeed(value)
+{
+	return {
+		$: 0,
+		a: value
+	};
+}
+
+function _Scheduler_fail(error)
+{
+	return {
+		$: 1,
+		a: error
+	};
+}
+
+function _Scheduler_binding(callback)
+{
+	return {
+		$: 2,
+		b: callback,
+		c: null
+	};
+}
+
+var _Scheduler_andThen = F2(function(callback, task)
+{
+	return {
+		$: 3,
+		b: callback,
+		d: task
+	};
+});
+
+var _Scheduler_onError = F2(function(callback, task)
+{
+	return {
+		$: 4,
+		b: callback,
+		d: task
+	};
+});
+
+function _Scheduler_receive(callback)
+{
+	return {
+		$: 5,
+		b: callback
+	};
+}
+
+
+// PROCESSES
+
+var _Scheduler_guid = 0;
+
+function _Scheduler_rawSpawn(task)
+{
+	var proc = {
+		$: 0,
+		e: _Scheduler_guid++,
+		f: task,
+		g: null,
+		h: []
+	};
+
+	_Scheduler_enqueue(proc);
+
+	return proc;
+}
+
+function _Scheduler_spawn(task)
+{
+	return _Scheduler_binding(function(callback) {
+		callback(_Scheduler_succeed(_Scheduler_rawSpawn(task)));
+	});
+}
+
+function _Scheduler_rawSend(proc, msg)
+{
+	proc.h.push(msg);
+	_Scheduler_enqueue(proc);
+}
+
+var _Scheduler_send = F2(function(proc, msg)
+{
+	return _Scheduler_binding(function(callback) {
+		_Scheduler_rawSend(proc, msg);
+		callback(_Scheduler_succeed(_Utils_Tuple0));
+	});
+});
+
+function _Scheduler_kill(proc)
+{
+	return _Scheduler_binding(function(callback) {
+		var task = proc.f;
+		if (task.$ === 2 && task.c)
+		{
+			task.c();
+		}
+
+		proc.f = null;
+
+		callback(_Scheduler_succeed(_Utils_Tuple0));
+	});
+}
+
+
+/* STEP PROCESSES
+
+type alias Process =
+  { $ : tag
+  , id : unique_id
+  , root : Task
+  , stack : null | { $: SUCCEED | FAIL, a: callback, b: stack }
+  , mailbox : [msg]
+  }
+
+*/
+
+
+var _Scheduler_working = false;
+var _Scheduler_queue = [];
+
+
+function _Scheduler_enqueue(proc)
+{
+	_Scheduler_queue.push(proc);
+	if (_Scheduler_working)
+	{
+		return;
+	}
+	_Scheduler_working = true;
+	while (proc = _Scheduler_queue.shift())
+	{
+		_Scheduler_step(proc);
+	}
+	_Scheduler_working = false;
+}
+
+
+function _Scheduler_step(proc)
+{
+	while (proc.f)
+	{
+		var rootTag = proc.f.$;
+		if (rootTag === 0 || rootTag === 1)
+		{
+			while (proc.g && proc.g.$ !== rootTag)
+			{
+				proc.g = proc.g.i;
+			}
+			if (!proc.g)
+			{
+				return;
+			}
+			proc.f = proc.g.b(proc.f.a);
+			proc.g = proc.g.i;
+		}
+		else if (rootTag === 2)
+		{
+			proc.f.c = proc.f.b(function(newRoot) {
+				proc.f = newRoot;
+				_Scheduler_enqueue(proc);
+			});
+			return;
+		}
+		else if (rootTag === 5)
+		{
+			if (proc.h.length === 0)
+			{
+				return;
+			}
+			proc.f = proc.f.b(proc.h.shift());
+		}
+		else // if (rootTag === 3 || rootTag === 4)
+		{
+			proc.g = {
+				$: rootTag === 3 ? 0 : 1,
+				b: proc.f.b,
+				i: proc.g
+			};
+			proc.f = proc.f.d;
+		}
+	}
+}
+
+
+
 function _Process_sleep(time)
 {
 	return _Scheduler_binding(function(callback) {
@@ -1861,9 +1878,9 @@ var _Platform_worker = F4(function(impl, flagDecoder, debugMetadata, args)
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.bx,
-		impl.b0,
-		impl.cB,
+		impl.bV,
+		impl.cr,
+		impl.dh,
 		function() { return function() {} }
 	);
 });
@@ -2370,25 +2387,25 @@ var _Http_toTask = F3(function(router, toTask, request)
 	return _Scheduler_binding(function(callback)
 	{
 		function done(response) {
-			callback(toTask(request.bT.a(response)));
+			callback(toTask(request.cf.a(response)));
 		}
 
 		var xhr = new XMLHttpRequest();
 		xhr.addEventListener('error', function() { done($elm$http$Http$NetworkError_); });
 		xhr.addEventListener('timeout', function() { done($elm$http$Http$Timeout_); });
-		xhr.addEventListener('load', function() { done(_Http_toResponse(request.bT.b, xhr)); });
+		xhr.addEventListener('load', function() { done(_Http_toResponse(request.cf.b, xhr)); });
 		$elm$core$Maybe$isJust(request.x) && _Http_track(router, xhr, request.x.a);
 
 		try {
-			xhr.open(request.s, request.bu, true);
+			xhr.open(request.s, request.bT, true);
 		} catch (e) {
-			return done($elm$http$Http$BadUrl_(request.bu));
+			return done($elm$http$Http$BadUrl_(request.bT));
 		}
 
 		_Http_configureRequest(xhr, request);
 
-		request.bv.a && xhr.setRequestHeader('Content-Type', request.bv.a);
-		xhr.send(request.bv.b);
+		request.a$.a && xhr.setRequestHeader('Content-Type', request.a$.a);
+		xhr.send(request.a$.b);
 
 		return function() { xhr.c = true; xhr.abort(); };
 	});
@@ -2404,8 +2421,8 @@ function _Http_configureRequest(xhr, request)
 		xhr.setRequestHeader(headers.a.a, headers.a.b);
 	}
 	xhr.timeout = request.t.a || 0;
-	xhr.responseType = request.bT.d;
-	xhr.withCredentials = request.X;
+	xhr.responseType = request.cf.d;
+	xhr.withCredentials = request.Z;
 }
 
 
@@ -2426,9 +2443,9 @@ function _Http_toResponse(toBody, xhr)
 function _Http_toMetadata(xhr)
 {
 	return {
-		bu: xhr.responseURL,
-		bh: xhr.status,
-		cm: xhr.statusText,
+		bT: xhr.responseURL,
+		bE: xhr.status,
+		cU: xhr.statusText,
 		p: _Http_parseHeaders(xhr.getAllResponseHeaders())
 	};
 }
@@ -2524,15 +2541,15 @@ function _Http_track(router, xhr, tracker)
 	xhr.upload.addEventListener('progress', function(event) {
 		if (xhr.c) { return; }
 		_Scheduler_rawSpawn(A2($elm$core$Platform$sendToSelf, router, _Utils_Tuple2(tracker, $elm$http$Http$Sending({
-			bE: event.loaded,
-			ar: event.total
+			b1: event.loaded,
+			aw: event.total
 		}))));
 	});
 	xhr.addEventListener('progress', function(event) {
 		if (xhr.c) { return; }
 		_Scheduler_rawSpawn(A2($elm$core$Platform$sendToSelf, router, _Utils_Tuple2(tracker, $elm$http$Http$Receiving({
-			cd: event.loaded,
-			ar: event.lengthComputable ? $elm$core$Maybe$Just(event.total) : $elm$core$Maybe$Nothing
+			cF: event.loaded,
+			aw: event.lengthComputable ? $elm$core$Maybe$Just(event.total) : $elm$core$Maybe$Nothing
 		}))));
 	});
 }
@@ -2902,9 +2919,9 @@ var _VirtualDom_mapEventTuple = F2(function(func, tuple)
 var _VirtualDom_mapEventRecord = F2(function(func, record)
 {
 	return {
-		b4: func(record.b4),
-		aC: record.aC,
-		aB: record.aB
+		cw: func(record.cw),
+		aO: record.aO,
+		aM: record.aM
 	}
 });
 
@@ -3172,11 +3189,11 @@ function _VirtualDom_makeCallback(eventNode, initialHandler)
 		// 3 = Custom
 
 		var value = result.a;
-		var message = !tag ? value : tag < 3 ? value.a : value.b4;
-		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.aC;
+		var message = !tag ? value : tag < 3 ? value.a : value.cw;
+		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.aO;
 		var currentEventNode = (
 			stopPropagation && event.stopPropagation(),
-			(tag == 2 ? value.b : tag == 3 && value.aB) && event.preventDefault(),
+			(tag == 2 ? value.b : tag == 3 && value.aM) && event.preventDefault(),
 			eventNode
 		);
 		var tagger;
@@ -4126,11 +4143,11 @@ var _Browser_element = _Debugger_element || F4(function(impl, flagDecoder, debug
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.bx,
-		impl.b0,
-		impl.cB,
+		impl.bV,
+		impl.cr,
+		impl.dh,
 		function(sendToApp, initialModel) {
-			var view = impl.bH;
+			var view = impl.b4;
 			/**/
 			var domNode = args['node'];
 			//*/
@@ -4162,12 +4179,12 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.bx,
-		impl.b0,
-		impl.cB,
+		impl.bV,
+		impl.cr,
+		impl.dh,
 		function(sendToApp, initialModel) {
-			var divertHrefToApp = impl.as && impl.as(sendToApp)
-			var view = impl.bH;
+			var divertHrefToApp = impl.ax && impl.ax(sendToApp)
+			var view = impl.b4;
 			var title = _VirtualDom_doc.title;
 			var bodyNode = _VirtualDom_doc.body;
 			var currNode = _VirtualDom_virtualize(bodyNode);
@@ -4175,12 +4192,12 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 			{
 				_VirtualDom_divertHrefToApp = divertHrefToApp;
 				var doc = view(model);
-				var nextNode = _VirtualDom_node('body')(_List_Nil)(doc.bv);
+				var nextNode = _VirtualDom_node('body')(_List_Nil)(doc.a$);
 				var patches = _VirtualDom_diff(currNode, nextNode);
 				bodyNode = _VirtualDom_applyPatches(bodyNode, currNode, patches, sendToApp);
 				currNode = nextNode;
 				_VirtualDom_divertHrefToApp = 0;
-				(title !== doc.bN) && (_VirtualDom_doc.title = title = doc.bN);
+				(title !== doc.aq) && (_VirtualDom_doc.title = title = doc.aq);
 			});
 		}
 	);
@@ -4236,12 +4253,12 @@ function _Browser_makeAnimator(model, draw)
 
 function _Browser_application(impl)
 {
-	var onUrlChange = impl.co;
-	var onUrlRequest = impl.cw;
+	var onUrlChange = impl.cZ;
+	var onUrlRequest = impl.c7;
 	var key = function() { key.a(onUrlChange(_Browser_getUrl())); };
 
 	return _Browser_document({
-		as: function(sendToApp)
+		ax: function(sendToApp)
 		{
 			key.a = sendToApp;
 			_Browser_window.addEventListener('popstate', key);
@@ -4257,9 +4274,9 @@ function _Browser_application(impl)
 					var next = $elm$url$Url$fromString(href).a;
 					sendToApp(onUrlRequest(
 						(next
-							&& curr.a9 === next.a9
-							&& curr.aK === next.aK
-							&& curr.aW.a === next.aW.a
+							&& curr.bu === next.bu
+							&& curr.a1 === next.a1
+							&& curr.bc.a === next.bc.a
 						)
 							? $elm$browser$Browser$Internal(next)
 							: $elm$browser$Browser$External(href)
@@ -4267,13 +4284,13 @@ function _Browser_application(impl)
 				}
 			});
 		},
-		bx: function(flags)
+		bV: function(flags)
 		{
-			return A3(impl.bx, flags, _Browser_getUrl(), key);
+			return A3(impl.bV, flags, _Browser_getUrl(), key);
 		},
-		bH: impl.bH,
-		b0: impl.b0,
-		cB: impl.cB
+		b4: impl.b4,
+		cr: impl.cr,
+		dh: impl.dh
 	});
 }
 
@@ -4339,17 +4356,17 @@ var _Browser_decodeEvent = F2(function(decoder, event)
 function _Browser_visibilityInfo()
 {
 	return (typeof _VirtualDom_doc.hidden !== 'undefined')
-		? { bU: 'hidden', bR: 'visibilitychange' }
+		? { ch: 'hidden', cd: 'visibilitychange' }
 		:
 	(typeof _VirtualDom_doc.mozHidden !== 'undefined')
-		? { bU: 'mozHidden', bR: 'mozvisibilitychange' }
+		? { ch: 'mozHidden', cd: 'mozvisibilitychange' }
 		:
 	(typeof _VirtualDom_doc.msHidden !== 'undefined')
-		? { bU: 'msHidden', bR: 'msvisibilitychange' }
+		? { ch: 'msHidden', cd: 'msvisibilitychange' }
 		:
 	(typeof _VirtualDom_doc.webkitHidden !== 'undefined')
-		? { bU: 'webkitHidden', bR: 'webkitvisibilitychange' }
-		: { bU: 'hidden', bR: 'visibilitychange' };
+		? { ch: 'webkitHidden', cd: 'webkitvisibilitychange' }
+		: { ch: 'hidden', cd: 'visibilitychange' };
 }
 
 
@@ -4430,12 +4447,12 @@ var _Browser_call = F2(function(functionName, id)
 function _Browser_getViewport()
 {
 	return {
-		aY: _Browser_getScene(),
-		bd: {
-			aE: _Browser_window.pageXOffset,
-			aF: _Browser_window.pageYOffset,
-			aZ: _Browser_doc.documentElement.clientWidth,
-			a_: _Browser_doc.documentElement.clientHeight
+		be: _Browser_getScene(),
+		bz: {
+			aV: _Browser_window.pageXOffset,
+			aW: _Browser_window.pageYOffset,
+			bg: _Browser_doc.documentElement.clientWidth,
+			bh: _Browser_doc.documentElement.clientHeight
 		}
 	};
 }
@@ -4445,8 +4462,8 @@ function _Browser_getScene()
 	var body = _Browser_doc.body;
 	var elem = _Browser_doc.documentElement;
 	return {
-		aZ: Math.max(body.scrollWidth, body.offsetWidth, elem.scrollWidth, elem.offsetWidth, elem.clientWidth),
-		a_: Math.max(body.scrollHeight, body.offsetHeight, elem.scrollHeight, elem.offsetHeight, elem.clientHeight)
+		bg: Math.max(body.scrollWidth, body.offsetWidth, elem.scrollWidth, elem.offsetWidth, elem.clientWidth),
+		bh: Math.max(body.scrollHeight, body.offsetHeight, elem.scrollHeight, elem.offsetHeight, elem.clientHeight)
 	};
 }
 
@@ -4469,15 +4486,15 @@ function _Browser_getViewportOf(id)
 	return _Browser_withNode(id, function(node)
 	{
 		return {
-			aY: {
-				aZ: node.scrollWidth,
-				a_: node.scrollHeight
+			be: {
+				bg: node.scrollWidth,
+				bh: node.scrollHeight
 			},
-			bd: {
-				aE: node.scrollLeft,
-				aF: node.scrollTop,
-				aZ: node.clientWidth,
-				a_: node.clientHeight
+			bz: {
+				aV: node.scrollLeft,
+				aW: node.scrollTop,
+				bg: node.clientWidth,
+				bh: node.clientHeight
 			}
 		};
 	});
@@ -4507,18 +4524,18 @@ function _Browser_getElement(id)
 		var x = _Browser_window.pageXOffset;
 		var y = _Browser_window.pageYOffset;
 		return {
-			aY: _Browser_getScene(),
-			bd: {
-				aE: x,
-				aF: y,
-				aZ: _Browser_doc.documentElement.clientWidth,
-				a_: _Browser_doc.documentElement.clientHeight
+			be: _Browser_getScene(),
+			bz: {
+				aV: x,
+				aW: y,
+				bg: _Browser_doc.documentElement.clientWidth,
+				bh: _Browser_doc.documentElement.clientHeight
 			},
-			b3: {
-				aE: x + rect.left,
-				aF: y + rect.top,
-				aZ: rect.width,
-				a_: rect.height
+			cu: {
+				aV: x + rect.left,
+				aW: y + rect.top,
+				bg: rect.width,
+				bh: rect.height
 			}
 		};
 	});
@@ -4633,40 +4650,137 @@ var $elm$core$Array$toList = function (array) {
 	return A3($elm$core$Array$foldr, $elm$core$List$cons, _List_Nil, array);
 };
 var $elm$core$Basics$GT = 2;
-var $elm$core$Maybe$Nothing = {$: 1};
-var $elm$core$Basics$apL = F2(
-	function (f, x) {
-		return f(x);
-	});
-var $elm$core$Basics$False = 1;
-var $elm$http$Http$Request = function (a) {
-	return {$: 1, a: a};
-};
-var $elm$http$Http$State = F2(
-	function (reqs, subs) {
-		return {aN: reqs, aP: subs};
-	});
-var $elm$core$Dict$RBEmpty_elm_builtin = {$: -2};
-var $elm$core$Dict$empty = $elm$core$Dict$RBEmpty_elm_builtin;
-var $elm$core$Task$succeed = _Scheduler_succeed;
-var $elm$http$Http$init = $elm$core$Task$succeed(
-	A2($elm$http$Http$State, $elm$core$Dict$empty, _List_Nil));
 var $elm$core$Basics$apR = F2(
 	function (x, f) {
 		return f(x);
 	});
-var $elm$core$Task$andThen = _Scheduler_andThen;
+var $elm$core$Basics$apL = F2(
+	function (f, x) {
+		return f(x);
+	});
+var $elm$url$Url$Parser$State = F5(
+	function (visited, unvisited, params, frag, value) {
+		return {L: frag, D: value, N: params, Q: visited, I: unvisited};
+	});
+var $elm$core$Basics$identity = function (x) {
+	return x;
+};
 var $elm$core$Maybe$Just = function (a) {
 	return {$: 0, a: a};
 };
-var $elm$core$Basics$True = 0;
-var $elm$core$Maybe$isJust = function (maybe) {
-	if (!maybe.$) {
-		return true;
+var $elm$core$Maybe$Nothing = {$: 1};
+var $elm$core$String$split = F2(
+	function (sep, string) {
+		return _List_fromArray(
+			A2(_String_split, sep, string));
+	});
+var $elm$url$Url$Parser$removeFinalEmpty = function (segments) {
+	if (!segments.b) {
+		return _List_Nil;
 	} else {
-		return false;
+		if ((segments.a === '') && (!segments.b.b)) {
+			return _List_Nil;
+		} else {
+			var segment = segments.a;
+			var rest = segments.b;
+			return A2(
+				$elm$core$List$cons,
+				segment,
+				$elm$url$Url$Parser$removeFinalEmpty(rest));
+		}
 	}
 };
+var $elm$url$Url$Parser$preparePath = function (path) {
+	var _v0 = A2($elm$core$String$split, '/', path);
+	if (_v0.b && (_v0.a === '')) {
+		var segments = _v0.b;
+		return $elm$url$Url$Parser$removeFinalEmpty(segments);
+	} else {
+		var segments = _v0;
+		return $elm$url$Url$Parser$removeFinalEmpty(segments);
+	}
+};
+var $elm$core$Dict$RBEmpty_elm_builtin = {$: -2};
+var $elm$core$Dict$empty = $elm$core$Dict$RBEmpty_elm_builtin;
+var $elm$core$Basics$gt = _Utils_gt;
+var $elm$core$Basics$add = _Basics_add;
+var $elm$core$List$foldl = F3(
+	function (func, acc, list) {
+		foldl:
+		while (true) {
+			if (!list.b) {
+				return acc;
+			} else {
+				var x = list.a;
+				var xs = list.b;
+				var $temp$func = func,
+					$temp$acc = A2(func, x, acc),
+					$temp$list = xs;
+				func = $temp$func;
+				acc = $temp$acc;
+				list = $temp$list;
+				continue foldl;
+			}
+		}
+	});
+var $elm$core$List$reverse = function (list) {
+	return A3($elm$core$List$foldl, $elm$core$List$cons, _List_Nil, list);
+};
+var $elm$core$List$foldrHelper = F4(
+	function (fn, acc, ctr, ls) {
+		if (!ls.b) {
+			return acc;
+		} else {
+			var a = ls.a;
+			var r1 = ls.b;
+			if (!r1.b) {
+				return A2(fn, a, acc);
+			} else {
+				var b = r1.a;
+				var r2 = r1.b;
+				if (!r2.b) {
+					return A2(
+						fn,
+						a,
+						A2(fn, b, acc));
+				} else {
+					var c = r2.a;
+					var r3 = r2.b;
+					if (!r3.b) {
+						return A2(
+							fn,
+							a,
+							A2(
+								fn,
+								b,
+								A2(fn, c, acc)));
+					} else {
+						var d = r3.a;
+						var r4 = r3.b;
+						var res = (ctr > 500) ? A3(
+							$elm$core$List$foldl,
+							fn,
+							acc,
+							$elm$core$List$reverse(r4)) : A4($elm$core$List$foldrHelper, fn, acc, ctr + 1, r4);
+						return A2(
+							fn,
+							a,
+							A2(
+								fn,
+								b,
+								A2(
+									fn,
+									c,
+									A2(fn, d, res))));
+					}
+				}
+			}
+		}
+	});
+var $elm$core$List$foldr = F3(
+	function (fn, acc, ls) {
+		return A4($elm$core$List$foldrHelper, fn, acc, 0, ls);
+	});
 var $elm$core$Basics$compare = _Utils_compare;
 var $elm$core$Dict$get = F2(
 	function (targetKey, dict) {
@@ -5182,26 +5296,227 @@ var $elm$core$Dict$update = F3(
 			return A2($elm$core$Dict$remove, targetKey, dictionary);
 		}
 	});
-var $elm$http$Http$BadUrl_ = function (a) {
-	return {$: 0, a: a};
-};
-var $elm$http$Http$Sending = function (a) {
-	return {$: 0, a: a};
-};
-var $elm$http$Http$Timeout_ = {$: 1};
-var $elm$http$Http$Receiving = function (a) {
-	return {$: 1, a: a};
-};
-var $elm$http$Http$BadStatus_ = F2(
-	function (a, b) {
-		return {$: 3, a: a, b: b};
+var $elm$url$Url$percentDecode = _Url_percentDecode;
+var $elm$url$Url$Parser$addToParametersHelp = F2(
+	function (value, maybeList) {
+		if (maybeList.$ === 1) {
+			return $elm$core$Maybe$Just(
+				_List_fromArray(
+					[value]));
+		} else {
+			var list = maybeList.a;
+			return $elm$core$Maybe$Just(
+				A2($elm$core$List$cons, value, list));
+		}
 	});
+var $elm$url$Url$Parser$addParam = F2(
+	function (segment, dict) {
+		var _v0 = A2($elm$core$String$split, '=', segment);
+		if ((_v0.b && _v0.b.b) && (!_v0.b.b.b)) {
+			var rawKey = _v0.a;
+			var _v1 = _v0.b;
+			var rawValue = _v1.a;
+			var _v2 = $elm$url$Url$percentDecode(rawKey);
+			if (_v2.$ === 1) {
+				return dict;
+			} else {
+				var key = _v2.a;
+				var _v3 = $elm$url$Url$percentDecode(rawValue);
+				if (_v3.$ === 1) {
+					return dict;
+				} else {
+					var value = _v3.a;
+					return A3(
+						$elm$core$Dict$update,
+						key,
+						$elm$url$Url$Parser$addToParametersHelp(value),
+						dict);
+				}
+			}
+		} else {
+			return dict;
+		}
+	});
+var $elm$url$Url$Parser$prepareQuery = function (maybeQuery) {
+	if (maybeQuery.$ === 1) {
+		return $elm$core$Dict$empty;
+	} else {
+		var qry = maybeQuery.a;
+		return A3(
+			$elm$core$List$foldr,
+			$elm$url$Url$Parser$addParam,
+			$elm$core$Dict$empty,
+			A2($elm$core$String$split, '&', qry));
+	}
+};
+var $elm$url$Url$Parser$getFirstMatch = function (states) {
+	getFirstMatch:
+	while (true) {
+		if (!states.b) {
+			return $elm$core$Maybe$Nothing;
+		} else {
+			var state = states.a;
+			var rest = states.b;
+			var _v1 = state.I;
+			if (!_v1.b) {
+				return $elm$core$Maybe$Just(state.D);
+			} else {
+				if ((_v1.a === '') && (!_v1.b.b)) {
+					return $elm$core$Maybe$Just(state.D);
+				} else {
+					var $temp$states = rest;
+					states = $temp$states;
+					continue getFirstMatch;
+				}
+			}
+		}
+	}
+};
+var $elm$url$Url$Parser$parse = F2(
+	function (_v0, url) {
+		var parser = _v0;
+		return $elm$url$Url$Parser$getFirstMatch(
+			parser(
+				A5(
+					$elm$url$Url$Parser$State,
+					_List_Nil,
+					$elm$url$Url$Parser$preparePath(url.b$),
+					$elm$url$Url$Parser$prepareQuery(url.bd),
+					url.bq,
+					$elm$core$Basics$identity)));
+	});
+var $elm$url$Url$Parser$Parser = $elm$core$Basics$identity;
+var $elm$url$Url$Parser$query = function (_v0) {
+	var queryParser = _v0;
+	return function (_v1) {
+		var value = _v1.D;
+		var frag = _v1.L;
+		var params = _v1.N;
+		var unvisited = _v1.I;
+		var visited = _v1.Q;
+		return _List_fromArray(
+			[
+				A5(
+				$elm$url$Url$Parser$State,
+				visited,
+				unvisited,
+				params,
+				frag,
+				value(
+					queryParser(params)))
+			]);
+	};
+};
+var $elm$url$Url$Parser$Internal$Parser = $elm$core$Basics$identity;
+var $elm$core$Maybe$withDefault = F2(
+	function (_default, maybe) {
+		if (!maybe.$) {
+			var value = maybe.a;
+			return value;
+		} else {
+			return _default;
+		}
+	});
+var $elm$url$Url$Parser$Query$custom = F2(
+	function (key, func) {
+		return function (dict) {
+			return func(
+				A2(
+					$elm$core$Maybe$withDefault,
+					_List_Nil,
+					A2($elm$core$Dict$get, key, dict)));
+		};
+	});
+var $elm$url$Url$Parser$Query$string = function (key) {
+	return A2(
+		$elm$url$Url$Parser$Query$custom,
+		key,
+		function (stringList) {
+			if (stringList.b && (!stringList.b.b)) {
+				var str = stringList.a;
+				return $elm$core$Maybe$Just(str);
+			} else {
+				return $elm$core$Maybe$Nothing;
+			}
+		});
+};
+var $elm$core$Maybe$andThen = F2(
+	function (callback, maybeValue) {
+		if (!maybeValue.$) {
+			var value = maybeValue.a;
+			return callback(value);
+		} else {
+			return $elm$core$Maybe$Nothing;
+		}
+	});
+var $author$project$StudentClass$CzechClass = 1;
+var $author$project$StudentClass$RadioClass = 2;
+var $author$project$StudentClass$EnglishClass = 0;
+var $author$project$StudentClass$all = _List_fromArray(
+	[0, 1, 2]);
+var $author$project$StudentClass$code = function (studentClass) {
+	switch (studentClass) {
+		case 0:
+			return 'en';
+		case 1:
+			return 'cz';
+		default:
+			return 'radio';
+	}
+};
+var $elm$core$List$head = function (list) {
+	if (list.b) {
+		var x = list.a;
+		var xs = list.b;
+		return $elm$core$Maybe$Just(x);
+	} else {
+		return $elm$core$Maybe$Nothing;
+	}
+};
+var $elm$core$List$filter = F2(
+	function (isGood, list) {
+		return A3(
+			$elm$core$List$foldr,
+			F2(
+				function (x, xs) {
+					return isGood(x) ? A2($elm$core$List$cons, x, xs) : xs;
+				}),
+			_List_Nil,
+			list);
+	});
+var $author$project$StudentClass$fromCode = function (classCode) {
+	return $elm$core$List$head(
+		A2(
+			$elm$core$List$filter,
+			function (studentClass) {
+				return _Utils_eq(
+					$author$project$StudentClass$code(studentClass),
+					classCode);
+			},
+			$author$project$StudentClass$all));
+};
+var $author$project$StudentClass$fromUrl = function (url) {
+	var classParser = $elm$url$Url$Parser$query(
+		$elm$url$Url$Parser$Query$string('class'));
+	var queryOnly = _Utils_update(
+		url,
+		{b$: '/'});
+	return A2(
+		$elm$core$Maybe$andThen,
+		$author$project$StudentClass$fromCode,
+		A2(
+			$elm$core$Maybe$withDefault,
+			$elm$core$Maybe$Nothing,
+			A2($elm$url$Url$Parser$parse, classParser, queryOnly)));
+};
 var $elm$core$Result$Ok = function (a) {
 	return {$: 0, a: a};
 };
 var $elm$core$Result$Err = function (a) {
 	return {$: 1, a: a};
 };
+var $elm$core$Basics$True = 0;
+var $elm$core$Basics$False = 1;
 var $elm$core$Result$isOk = function (result) {
 	if (!result.$) {
 		return true;
@@ -5224,28 +5539,6 @@ var $elm$json$Json$Decode$Failure = F2(
 	function (a, b) {
 		return {$: 3, a: a, b: b};
 	});
-var $elm$core$List$foldl = F3(
-	function (func, acc, list) {
-		foldl:
-		while (true) {
-			if (!list.b) {
-				return acc;
-			} else {
-				var x = list.a;
-				var xs = list.b;
-				var $temp$func = func,
-					$temp$acc = A2(func, x, acc),
-					$temp$list = xs;
-				func = $temp$func;
-				acc = $temp$acc;
-				list = $temp$list;
-				continue foldl;
-			}
-		}
-	});
-var $elm$core$List$reverse = function (list) {
-	return A3($elm$core$List$foldl, $elm$core$List$cons, _List_Nil, list);
-};
 var $elm$core$Basics$le = _Utils_le;
 var $elm$core$Basics$sub = _Basics_sub;
 var $elm$core$Elm$JsArray$empty = _JsArray_empty;
@@ -5270,8 +5563,6 @@ var $elm$core$Array$Leaf = function (a) {
 	return {$: 1, a: a};
 };
 var $elm$core$Basics$idiv = _Basics_idiv;
-var $elm$core$Basics$add = _Basics_add;
-var $elm$core$Basics$gt = _Utils_gt;
 var $elm$core$Basics$max = F2(
 	function (x, y) {
 		return (_Utils_cmp(x, y) > 0) ? x : y;
@@ -5396,11 +5687,6 @@ var $elm$core$String$join = F2(
 	});
 var $elm$core$Basics$append = _Utils_append;
 var $elm$json$Json$Encode$encode = _Json_encode;
-var $elm$core$String$split = F2(
-	function (sep, string) {
-		return _List_fromArray(
-			A2(_String_split, sep, string));
-	});
 var $elm$json$Json$Decode$indent = function (str) {
 	return A2(
 		$elm$core$String$join,
@@ -5575,6 +5861,45 @@ var $elm$json$Json$Decode$errorToStringHelp = F2(
 			}
 		}
 	});
+var $elm$core$Platform$Cmd$batch = _Platform_batch;
+var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
+var $author$project$Main$InClass = F2(
+	function (a, b) {
+		return {$: 1, a: a, b: b};
+	});
+var $author$project$Main$Loading = {$: 0};
+var $elm$http$Http$Request = function (a) {
+	return {$: 1, a: a};
+};
+var $elm$http$Http$State = F2(
+	function (reqs, subs) {
+		return {a3: reqs, a5: subs};
+	});
+var $elm$core$Task$succeed = _Scheduler_succeed;
+var $elm$http$Http$init = $elm$core$Task$succeed(
+	A2($elm$http$Http$State, $elm$core$Dict$empty, _List_Nil));
+var $elm$core$Task$andThen = _Scheduler_andThen;
+var $elm$core$Maybe$isJust = function (maybe) {
+	if (!maybe.$) {
+		return true;
+	} else {
+		return false;
+	}
+};
+var $elm$http$Http$BadUrl_ = function (a) {
+	return {$: 0, a: a};
+};
+var $elm$http$Http$Sending = function (a) {
+	return {$: 0, a: a};
+};
+var $elm$http$Http$Timeout_ = {$: 1};
+var $elm$http$Http$Receiving = function (a) {
+	return {$: 1, a: a};
+};
+var $elm$http$Http$BadStatus_ = F2(
+	function (a, b) {
+		return {$: 3, a: a, b: b};
+	});
 var $elm$core$Platform$sendToSelf = _Platform_sendToSelf;
 var $elm$http$Http$GoodStatus_ = F2(
 	function (a, b) {
@@ -5652,7 +5977,7 @@ var $elm$http$Http$onEffects = F4(
 				return $elm$core$Task$succeed(
 					A2($elm$http$Http$State, reqs, subs));
 			},
-			A3($elm$http$Http$updateReqs, router, cmds, state.aN));
+			A3($elm$http$Http$updateReqs, router, cmds, state.a3));
 	});
 var $elm$core$Task$map2 = F3(
 	function (func, taskA, taskB) {
@@ -5668,61 +5993,6 @@ var $elm$core$Task$map2 = F3(
 					taskB);
 			},
 			taskA);
-	});
-var $elm$core$List$foldrHelper = F4(
-	function (fn, acc, ctr, ls) {
-		if (!ls.b) {
-			return acc;
-		} else {
-			var a = ls.a;
-			var r1 = ls.b;
-			if (!r1.b) {
-				return A2(fn, a, acc);
-			} else {
-				var b = r1.a;
-				var r2 = r1.b;
-				if (!r2.b) {
-					return A2(
-						fn,
-						a,
-						A2(fn, b, acc));
-				} else {
-					var c = r2.a;
-					var r3 = r2.b;
-					if (!r3.b) {
-						return A2(
-							fn,
-							a,
-							A2(
-								fn,
-								b,
-								A2(fn, c, acc)));
-					} else {
-						var d = r3.a;
-						var r4 = r3.b;
-						var res = (ctr > 500) ? A3(
-							$elm$core$List$foldl,
-							fn,
-							acc,
-							$elm$core$List$reverse(r4)) : A4($elm$core$List$foldrHelper, fn, acc, ctr + 1, r4);
-						return A2(
-							fn,
-							a,
-							A2(
-								fn,
-								b,
-								A2(
-									fn,
-									c,
-									A2(fn, d, res))));
-					}
-				}
-			}
-		}
-	});
-var $elm$core$List$foldr = F3(
-	function (fn, acc, ls) {
-		return A4($elm$core$List$foldrHelper, fn, acc, 0, ls);
 	});
 var $elm$core$Task$sequence = function (tasks) {
 	return A3(
@@ -5772,7 +6042,7 @@ var $elm$http$Http$onSelfMsg = F3(
 				A2(
 					$elm$core$List$filterMap,
 					A3($elm$http$Http$maybeSend, router, tracker, progress),
-					state.aP)));
+					state.a5)));
 	});
 var $elm$http$Http$Cancel = function (a) {
 	return {$: 0, a: a};
@@ -5786,14 +6056,14 @@ var $elm$http$Http$cmdMap = F2(
 			var r = cmd.a;
 			return $elm$http$Http$Request(
 				{
-					bu: r.bu,
-					bv: r.bv,
-					bT: A2(_Http_mapExpect, func, r.bT),
+					bT: r.bT,
+					a$: r.a$,
+					cf: A2(_Http_mapExpect, func, r.cf),
 					s: r.s,
 					p: r.p,
 					t: r.t,
 					x: r.x,
-					X: r.X
+					Z: r.Z
 				});
 		}
 	});
@@ -5821,17 +6091,20 @@ var $elm$http$Http$subscription = _Platform_leaf('Http');
 var $elm$http$Http$request = function (r) {
 	return $elm$http$Http$command(
 		$elm$http$Http$Request(
-			{bu: r.bu, bv: r.bv, bT: r.bT, s: r.s, p: r.p, t: r.t, x: r.x, X: false}));
+			{bT: r.bT, a$: r.a$, cf: r.cf, s: r.s, p: r.p, t: r.t, x: r.x, Z: false}));
 };
 var $elm$http$Http$emptyBody = _Http_emptyBody;
 var $elm$http$Http$get = function (r) {
 	return $elm$http$Http$request(
-		{bu: r.bu, bv: $elm$http$Http$emptyBody, bT: r.bT, s: 'GET', p: _List_Nil, t: $elm$core$Maybe$Nothing, x: $elm$core$Maybe$Nothing});
+		{bT: r.bT, a$: $elm$http$Http$emptyBody, cf: r.cf, s: 'GET', p: _List_Nil, t: $elm$core$Maybe$Nothing, x: $elm$core$Maybe$Nothing});
 };
-var $author$project$Main$Loading = {$: 0};
-var $author$project$Main$GotExamsText = function (a) {
-	return {$: 0, a: a};
+var $author$project$StudentClass$examsFile = function (studentClass) {
+	return 'exams_' + ($author$project$StudentClass$code(studentClass) + '.json');
 };
+var $author$project$Main$GotExamsText = F2(
+	function (a, b) {
+		return {$: 2, a: a, b: b};
+	});
 var $elm$http$Http$BadUrl = function (a) {
 	return {$: 0, a: a};
 };
@@ -5868,7 +6141,7 @@ var $elm$http$Http$resolve = F2(
 			case 3:
 				var metadata = response.a;
 				return $elm$core$Result$Err(
-					$elm$http$Http$BadStatus(metadata.bh));
+					$elm$http$Http$BadStatus(metadata.bE));
 			default:
 				var body = response.b;
 				return A2(
@@ -5877,9 +6150,6 @@ var $elm$http$Http$resolve = F2(
 					toResult(body));
 		}
 	});
-var $elm$core$Basics$identity = function (x) {
-	return x;
-};
 var $elm$http$Http$expectStringResponse = F2(
 	function (toMsg, toResult) {
 		return A3(
@@ -5894,15 +6164,35 @@ var $elm$http$Http$expectString = function (toMsg) {
 		toMsg,
 		$elm$http$Http$resolve($elm$core$Result$Ok));
 };
-var $author$project$Main$init = function (_v0) {
-	return _Utils_Tuple2(
-		$author$project$Main$Loading,
-		$elm$http$Http$get(
-			{
-				bu: 'exams.json',
-				bT: $elm$http$Http$expectString($author$project$Main$GotExamsText)
-			}));
+var $author$project$Main$loadExams = function (studentClass) {
+	return $elm$http$Http$get(
+		{
+			bT: $author$project$StudentClass$examsFile(studentClass),
+			cf: $elm$http$Http$expectString(
+				$author$project$Main$GotExamsText(studentClass))
+		});
 };
+var $author$project$Main$ChoosingClass = {$: 0};
+var $author$project$Main$appForClass = function (maybeClass) {
+	if (!maybeClass.$) {
+		var studentClass = maybeClass.a;
+		return _Utils_Tuple2(
+			A2($author$project$Main$InClass, studentClass, $author$project$Main$Loading),
+			$author$project$Main$loadExams(studentClass));
+	} else {
+		return _Utils_Tuple2($author$project$Main$ChoosingClass, $elm$core$Platform$Cmd$none);
+	}
+};
+var $author$project$Main$init = F3(
+	function (_v0, url, navigationKey) {
+		var _v1 = $author$project$Main$appForClass(
+			$author$project$StudentClass$fromUrl(url));
+		var app = _v1.a;
+		var cmd = _v1.b;
+		return _Utils_Tuple2(
+			{B: app, aL: navigationKey},
+			cmd);
+	});
 var $elm$core$Platform$Sub$batch = _Platform_batch;
 var $elm$core$Platform$Sub$none = $elm$core$Platform$Sub$batch(_List_Nil);
 var $elm$json$Json$Decode$map = _Json_map1;
@@ -5920,11 +6210,6 @@ var $elm$virtual_dom$VirtualDom$toHandlerInt = function (handler) {
 			return 3;
 	}
 };
-var $elm$html$Html$p = _VirtualDom_node('p');
-var $elm$html$Html$h1 = _VirtualDom_node('h1');
-var $elm$html$Html$pre = _VirtualDom_node('pre');
-var $elm$virtual_dom$VirtualDom$text = _VirtualDom_text;
-var $elm$html$Html$text = $elm$virtual_dom$VirtualDom$text;
 var $elm$json$Json$Encode$string = _Json_wrap;
 var $elm$html$Html$Attributes$stringProperty = F2(
 	function (key, string) {
@@ -5933,10 +6218,49 @@ var $elm$html$Html$Attributes$stringProperty = F2(
 			key,
 			$elm$json$Json$Encode$string(string));
 	});
-var $elm$html$Html$Attributes$class = $elm$html$Html$Attributes$stringProperty('className');
+var $elm$html$Html$Attributes$lang = $elm$html$Html$Attributes$stringProperty('lang');
 var $elm$html$Html$main_ = _VirtualDom_node('main');
+var $author$project$Texts$htmlLang = function (language) {
+	if (!language) {
+		return 'en';
+	} else {
+		return 'cs';
+	}
+};
+var $author$project$Texts$Czech = 1;
+var $author$project$Texts$English = 0;
+var $author$project$StudentClass$language = function (studentClass) {
+	switch (studentClass) {
+		case 0:
+			return 0;
+		case 1:
+			return 1;
+		default:
+			return 1;
+	}
+};
+var $elm$html$Html$p = _VirtualDom_node('p');
+var $elm$html$Html$h1 = _VirtualDom_node('h1');
+var $elm$html$Html$pre = _VirtualDom_node('pre');
+var $elm$virtual_dom$VirtualDom$text = _VirtualDom_text;
+var $elm$html$Html$text = $elm$virtual_dom$VirtualDom$text;
+var $elm$html$Html$Attributes$class = $elm$html$Html$Attributes$stringProperty('className');
 var $elm$html$Html$h2 = _VirtualDom_node('h2');
 var $elm$html$Html$ul = _VirtualDom_node('ul');
+var $elm$core$List$map = F2(
+	function (f, xs) {
+		return A3(
+			$elm$core$List$foldr,
+			F2(
+				function (x, acc) {
+					return A2(
+						$elm$core$List$cons,
+						f(x),
+						acc);
+				}),
+			_List_Nil,
+			xs);
+	});
 var $elm$html$Html$li = _VirtualDom_node('li');
 var $elm$html$Html$button = _VirtualDom_node('button');
 var $elm$virtual_dom$VirtualDom$on = _VirtualDom_on;
@@ -5956,14 +6280,35 @@ var $elm$html$Html$Events$onClick = function (msg) {
 		'click',
 		$elm$json$Json$Decode$succeed(msg));
 };
-var $author$project$Main$examName = function (index) {
-	return 'Exam ' + $elm$core$String$fromInt(index + 1);
-};
 var $author$project$Main$StartedExam = function (a) {
-	return {$: 1, a: a};
+	return {$: 3, a: a};
+};
+var $elm$core$List$append = F2(
+	function (xs, ys) {
+		if (!ys.b) {
+			return xs;
+		} else {
+			return A3($elm$core$List$foldr, $elm$core$List$cons, ys, xs);
+		}
+	});
+var $elm$core$List$concat = function (lists) {
+	return A3($elm$core$List$foldr, $elm$core$List$append, _List_Nil, lists);
+};
+var $elm$core$List$concatMap = F2(
+	function (f, list) {
+		return $elm$core$List$concat(
+			A2($elm$core$List$map, f, list));
+	});
+var $author$project$Exam$allQuestions = function (exam) {
+	return A2(
+		$elm$core$List$concatMap,
+		function ($) {
+			return $.bD;
+		},
+		exam.ah);
 };
 var $author$project$Main$examButton = F2(
-	function (index, exam) {
+	function (texts, exam) {
 		return A2(
 			$elm$html$Html$li,
 			_List_Nil,
@@ -5979,275 +6324,171 @@ var $author$project$Main$examButton = F2(
 					_List_fromArray(
 						[
 							$elm$html$Html$text(
-							$author$project$Main$examName(index) + (' (' + ($elm$core$String$fromInt(
-								$elm$core$List$length(exam.ci)) + ' questions)')))
+							A2(
+								texts.cP,
+								exam.aq,
+								$elm$core$List$length(
+									$author$project$Exam$allQuestions(exam))))
 						]))
 				]));
 	});
-var $elm$html$Html$em = _VirtualDom_node('em');
-var $elm$html$Html$td = _VirtualDom_node('td');
 var $elm$html$Html$th = _VirtualDom_node('th');
 var $elm$html$Html$tr = _VirtualDom_node('tr');
 var $elm$html$Html$table = _VirtualDom_node('table');
 var $elm$html$Html$tbody = _VirtualDom_node('tbody');
 var $elm$html$Html$thead = _VirtualDom_node('thead');
+var $elm$core$Basics$negate = function (n) {
+	return -n;
+};
 var $elm$html$Html$section = _VirtualDom_node('section');
-var $author$project$Main$scoringExplanation = A2(
-	$elm$html$Html$section,
-	_List_fromArray(
-		[
-			$elm$html$Html$Attributes$class('scoring-rule')
-		]),
-	_List_fromArray(
-		[
-			A2(
-			$elm$html$Html$h2,
+var $elm$html$Html$td = _VirtualDom_node('td');
+var $author$project$Main$scoringRow = F4(
+	function (texts, label, correctPoints, wrongPoints) {
+		return A2(
+			$elm$html$Html$tr,
 			_List_Nil,
 			_List_fromArray(
 				[
-					$elm$html$Html$text('How the exam is scored')
-				])),
-			A2(
-			$elm$html$Html$p,
-			_List_Nil,
-			_List_fromArray(
-				[
-					$elm$html$Html$text('For each question you may tick '),
 					A2(
-					$elm$html$Html$em,
+					$elm$html$Html$th,
 					_List_Nil,
 					_List_fromArray(
 						[
-							$elm$html$Html$text('I am not sure')
+							$elm$html$Html$text(label)
 						])),
-					$elm$html$Html$text('. Points per question:')
-				])),
-			A2(
-			$elm$html$Html$table,
-			_List_Nil,
+					A2(
+					$elm$html$Html$td,
+					_List_Nil,
+					_List_fromArray(
+						[
+							$elm$html$Html$text(
+							texts.bK(correctPoints))
+						])),
+					A2(
+					$elm$html$Html$td,
+					_List_Nil,
+					_List_fromArray(
+						[
+							$elm$html$Html$text(
+							texts.bK(wrongPoints))
+						]))
+				]));
+	});
+var $author$project$Main$scoringExplanation = function (texts) {
+	return A2(
+		$elm$html$Html$section,
+		_List_fromArray(
+			[
+				$elm$html$Html$Attributes$class('scoring-rule')
+			]),
+		_Utils_ap(
 			_List_fromArray(
 				[
 					A2(
-					$elm$html$Html$thead,
+					$elm$html$Html$h2,
+					_List_Nil,
+					_List_fromArray(
+						[
+							$elm$html$Html$text(texts.dm)
+						])),
+					A2(
+					$elm$html$Html$p,
+					_List_Nil,
+					_List_fromArray(
+						[
+							$elm$html$Html$text(texts.c8)
+						])),
+					A2(
+					$elm$html$Html$table,
 					_List_Nil,
 					_List_fromArray(
 						[
 							A2(
-							$elm$html$Html$tr,
+							$elm$html$Html$thead,
 							_List_Nil,
 							_List_fromArray(
 								[
 									A2(
-									$elm$html$Html$th,
+									$elm$html$Html$tr,
 									_List_Nil,
 									_List_fromArray(
 										[
-											$elm$html$Html$text('')
-										])),
-									A2(
-									$elm$html$Html$th,
-									_List_Nil,
-									_List_fromArray(
-										[
-											$elm$html$Html$text('Answer correct')
-										])),
-									A2(
-									$elm$html$Html$th,
-									_List_Nil,
-									_List_fromArray(
-										[
-											$elm$html$Html$text('Answer wrong')
-										]))
-								]))
-						])),
-					A2(
-					$elm$html$Html$tbody,
-					_List_Nil,
-					_List_fromArray(
-						[
-							A2(
-							$elm$html$Html$tr,
-							_List_Nil,
-							_List_fromArray(
-								[
-									A2(
-									$elm$html$Html$th,
-									_List_Nil,
-									_List_fromArray(
-										[
-											$elm$html$Html$text('Sure (box not ticked)')
-										])),
-									A2(
-									$elm$html$Html$td,
-									_List_Nil,
-									_List_fromArray(
-										[
-											$elm$html$Html$text('+1')
-										])),
-									A2(
-									$elm$html$Html$td,
-									_List_Nil,
-									_List_fromArray(
-										[
-											$elm$html$Html$text('−0.5')
+											A2(
+											$elm$html$Html$th,
+											_List_Nil,
+											_List_fromArray(
+												[
+													$elm$html$Html$text('')
+												])),
+											A2(
+											$elm$html$Html$th,
+											_List_Nil,
+											_List_fromArray(
+												[
+													$elm$html$Html$text(texts.db)
+												])),
+											A2(
+											$elm$html$Html$th,
+											_List_Nil,
+											_List_fromArray(
+												[
+													$elm$html$Html$text(texts.cV)
+												]))
 										]))
 								])),
 							A2(
-							$elm$html$Html$tr,
+							$elm$html$Html$tbody,
 							_List_Nil,
 							_List_fromArray(
 								[
-									A2(
-									$elm$html$Html$th,
-									_List_Nil,
-									_List_fromArray(
-										[
-											$elm$html$Html$text('Not sure (box ticked)')
-										])),
-									A2(
-									$elm$html$Html$td,
-									_List_Nil,
-									_List_fromArray(
-										[
-											$elm$html$Html$text('+0.5')
-										])),
-									A2(
-									$elm$html$Html$td,
-									_List_Nil,
-									_List_fromArray(
-										[
-											$elm$html$Html$text('0')
-										]))
+									A4($author$project$Main$scoringRow, texts, texts.cM, 2, -1),
+									A4($author$project$Main$scoringRow, texts, texts.dc, 1, 0)
 								]))
 						]))
-				])),
-			A2(
-			$elm$html$Html$p,
-			_List_Nil,
-			_List_fromArray(
-				[
-					$elm$html$Html$text('An answer is correct only if exactly the right options are ticked. '),
-					$elm$html$Html$text('In a question with several correct options, every option must be ticked or left unticked correctly. '),
-					$elm$html$Html$text('Leaving a question blank counts as an answer like any other.')
-				])),
-			A2(
-			$elm$html$Html$p,
-			_List_Nil,
-			_List_fromArray(
-				[
-					$elm$html$Html$text('Answering as “sure” pays off on average exactly when your chance of being right is above 50%.')
-				])),
-			A2(
-			$elm$html$Html$p,
-			_List_Nil,
-			_List_fromArray(
-				[
-					$elm$html$Html$text('As in the real exam, you see your results only after submitting the whole exam.')
-				]))
-		]));
-var $author$project$Main$startView = function (examSet) {
-	return _List_fromArray(
-		[
-			A2(
-			$elm$html$Html$h1,
-			_List_Nil,
-			_List_fromArray(
-				[
-					$elm$html$Html$text(examSet.bN)
-				])),
-			$author$project$Main$scoringExplanation,
-			A2(
-			$elm$html$Html$h2,
-			_List_Nil,
-			_List_fromArray(
-				[
-					$elm$html$Html$text('Choose an exam')
-				])),
-			A2(
-			$elm$html$Html$ul,
-			_List_fromArray(
-				[
-					$elm$html$Html$Attributes$class('exam-list')
 				]),
-			A2($elm$core$List$indexedMap, $author$project$Main$examButton, examSet.bJ))
-		]);
-};
-var $elm$core$List$map = F2(
-	function (f, xs) {
-		return A3(
-			$elm$core$List$foldr,
-			F2(
-				function (x, acc) {
-					return A2(
-						$elm$core$List$cons,
-						f(x),
-						acc);
-				}),
-			_List_Nil,
-			xs);
-	});
-var $elm$core$Maybe$map = F2(
-	function (f, maybe) {
-		if (!maybe.$) {
-			var value = maybe.a;
-			return $elm$core$Maybe$Just(
-				f(value));
-		} else {
-			return $elm$core$Maybe$Nothing;
-		}
-	});
-var $elm$core$List$head = function (list) {
-	if (list.b) {
-		var x = list.a;
-		var xs = list.b;
-		return $elm$core$Maybe$Just(x);
-	} else {
-		return $elm$core$Maybe$Nothing;
-	}
-};
-var $elm$core$Tuple$pair = F2(
-	function (a, b) {
-		return _Utils_Tuple2(a, b);
-	});
-var $elm$core$List$filter = F2(
-	function (isGood, list) {
-		return A3(
-			$elm$core$List$foldr,
-			F2(
-				function (x, xs) {
-					return isGood(x) ? A2($elm$core$List$cons, x, xs) : xs;
-				}),
-			_List_Nil,
-			list);
-	});
-var $elm$core$Maybe$withDefault = F2(
-	function (_default, maybe) {
-		if (!maybe.$) {
-			var value = maybe.a;
-			return value;
-		} else {
-			return _default;
-		}
-	});
-var $author$project$Main$examNameOf = F2(
-	function (examSet, exam) {
-		return A2(
-			$elm$core$Maybe$withDefault,
-			exam.bs,
 			A2(
-				$elm$core$Maybe$map,
-				function (_v1) {
-					var index = _v1.a;
-					return $author$project$Main$examName(index);
+				$elm$core$List$map,
+				function (note) {
+					return A2(
+						$elm$html$Html$p,
+						_List_Nil,
+						_List_fromArray(
+							[
+								$elm$html$Html$text(note)
+							]));
 				},
-				$elm$core$List$head(
-					A2(
-						$elm$core$List$filter,
-						function (_v0) {
-							var e = _v0.b;
-							return _Utils_eq(e.bs, exam.bs);
-						},
-						A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, examSet.bJ)))));
+				texts.c9)));
+};
+var $author$project$Main$startView = F2(
+	function (texts, examSet) {
+		return _List_fromArray(
+			[
+				A2(
+				$elm$html$Html$h1,
+				_List_Nil,
+				_List_fromArray(
+					[
+						$elm$html$Html$text(examSet.aq)
+					])),
+				$author$project$Main$scoringExplanation(texts),
+				A2(
+				$elm$html$Html$h2,
+				_List_Nil,
+				_List_fromArray(
+					[
+						$elm$html$Html$text(texts.cN)
+					])),
+				A2(
+				$elm$html$Html$ul,
+				_List_fromArray(
+					[
+						$elm$html$Html$Attributes$class('exam-list')
+					]),
+				A2(
+					$elm$core$List$map,
+					$author$project$Main$examButton(texts),
+					examSet.b6))
+			]);
 	});
 var $elm$html$Html$div = _VirtualDom_node('div');
 var $elm$virtual_dom$VirtualDom$attribute = F2(
@@ -6258,39 +6499,69 @@ var $elm$virtual_dom$VirtualDom$attribute = F2(
 			_VirtualDom_noJavaScriptOrHtmlUri(value));
 	});
 var $elm$html$Html$Attributes$attribute = $elm$virtual_dom$VirtualDom$attribute;
-var $author$project$Main$PressedGoBack = {$: 5};
-var $author$project$Main$PressedSubmit = {$: 4};
-var $author$project$Main$ConfirmedSubmit = {$: 6};
-var $author$project$Main$blankQuestionsText = function (numbers) {
-	if (numbers.b && (!numbers.b.b)) {
-		var number = numbers.a;
-		return 'You have not answered question ' + ($elm$core$String$fromInt(number) + '.');
+var $author$project$Main$PressedGoBack = {$: 7};
+var $author$project$Main$PressedSubmit = {$: 6};
+var $author$project$Main$blankInSection = function (section) {
+	return _Utils_Tuple2(
+		section.aq,
+		A2(
+			$elm$core$List$map,
+			function ($) {
+				return $.ae;
+			},
+			section.bD));
+};
+var $author$project$Main$ConfirmedSubmit = {$: 8};
+var $elm$core$Basics$not = _Basics_not;
+var $elm$core$List$isEmpty = function (xs) {
+	if (!xs.b) {
+		return true;
 	} else {
-		return 'You have not answered questions ' + (A2(
-			$elm$core$String$join,
-			', ',
-			A2($elm$core$List$map, $elm$core$String$fromInt, numbers)) + '.');
+		return false;
 	}
 };
 var $author$project$Scoring$Sure = 0;
 var $elm$core$Set$Set_elm_builtin = $elm$core$Basics$identity;
 var $elm$core$Set$empty = $elm$core$Dict$empty;
-var $author$project$Scoring$emptyResponse = {O: $elm$core$Set$empty, ck: 0};
+var $author$project$Scoring$emptyResponse = {P: $elm$core$Set$empty, cO: 0};
 var $author$project$Attempt$responseFor = F2(
-	function (number, attempt) {
+	function (id, attempt) {
 		return A2(
 			$elm$core$Maybe$withDefault,
 			$author$project$Scoring$emptyResponse,
-			A2($elm$core$Dict$get, number, attempt.ae));
+			A2($elm$core$Dict$get, id, attempt.ai));
 	});
-var $author$project$Attempt$numberedQuestions = function (attempt) {
-	return A2(
-		$elm$core$List$indexedMap,
-		F2(
-			function (index, question) {
-				return _Utils_Tuple2(index + 1, question);
-			}),
-		attempt.aq.ci);
+var $elm$core$Tuple$second = function (_v0) {
+	var y = _v0.b;
+	return y;
+};
+var $author$project$Attempt$numberedSections = function (attempt) {
+	var step = F2(
+		function (section, _v0) {
+			var questionsBefore = _v0.a;
+			var done = _v0.b;
+			return _Utils_Tuple2(
+				questionsBefore + $elm$core$List$length(section.bD),
+				A2(
+					$elm$core$List$cons,
+					{
+						aq: section.aq,
+						bD: A2(
+							$elm$core$List$indexedMap,
+							F2(
+								function (index, question) {
+									return {aX: (questionsBefore + index) + 1, ae: index + 1, bv: question};
+								}),
+							section.bD)
+					},
+					done));
+		});
+	return $elm$core$List$reverse(
+		A3(
+			$elm$core$List$foldl,
+			step,
+			_Utils_Tuple2(0, _List_Nil),
+			attempt.ao.ah).b);
 };
 var $elm$core$Dict$isEmpty = function (dict) {
 	if (dict.$ === -2) {
@@ -6306,27 +6577,34 @@ var $elm$core$Set$isEmpty = function (_v0) {
 var $author$project$Exam$SingleChoice = 0;
 var $author$project$Scoring$isBlankSingleChoice = F2(
 	function (question, response) {
-		return (!question.bl) && $elm$core$Set$isEmpty(response.O);
+		return (!question.bJ) && $elm$core$Set$isEmpty(response.P);
 	});
-var $author$project$Attempt$blankSingleChoiceNumbers = function (attempt) {
+var $author$project$Attempt$blankSingleChoice = function (attempt) {
+	var isBlank = function (numbered) {
+		return A2(
+			$author$project$Scoring$isBlankSingleChoice,
+			numbered.bv,
+			A2($author$project$Attempt$responseFor, numbered.aX, attempt));
+	};
 	return A2(
-		$elm$core$List$map,
-		$elm$core$Tuple$first,
+		$elm$core$List$filter,
+		function (section) {
+			return !$elm$core$List$isEmpty(section.bD);
+		},
 		A2(
-			$elm$core$List$filter,
-			function (_v0) {
-				var number = _v0.a;
-				var question = _v0.b;
-				return A2(
-					$author$project$Scoring$isBlankSingleChoice,
-					question,
-					A2($author$project$Attempt$responseFor, number, attempt));
+			$elm$core$List$map,
+			function (section) {
+				return _Utils_update(
+					section,
+					{
+						bD: A2($elm$core$List$filter, isBlank, section.bD)
+					});
 			},
-			$author$project$Attempt$numberedQuestions(attempt)));
+			$author$project$Attempt$numberedSections(attempt)));
 };
-var $author$project$Main$submitArea = F2(
-	function (attempt, stage) {
-		var blank = $author$project$Attempt$blankSingleChoiceNumbers(attempt);
+var $author$project$Main$submitArea = F3(
+	function (texts, attempt, stage) {
+		var blank = $author$project$Attempt$blankSingleChoice(attempt);
 		var _v0 = _Utils_Tuple2(stage, blank);
 		if ((_v0.a === 1) && _v0.b.b) {
 			var _v1 = _v0.a;
@@ -6346,8 +6624,8 @@ var $author$project$Main$submitArea = F2(
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								$author$project$Main$blankQuestionsText(blank)),
-								$elm$html$Html$text(' A blank answer to such a question counts always as a wrong answer.')
+								texts.c0(
+									A2($elm$core$List$map, $author$project$Main$blankInSection, blank)))
 							])),
 						A2(
 						$elm$html$Html$button,
@@ -6357,7 +6635,7 @@ var $author$project$Main$submitArea = F2(
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text('Submit anyway')
+								$elm$html$Html$text(texts.da)
 							])),
 						$elm$html$Html$text(' '),
 						A2(
@@ -6368,7 +6646,7 @@ var $author$project$Main$submitArea = F2(
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text('Go back')
+								$elm$html$Html$text(texts.cg)
 							]))
 					]));
 		} else {
@@ -6388,11 +6666,39 @@ var $author$project$Main$submitArea = F2(
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text('Submit')
+								$elm$html$Html$text(texts.co)
 							]))
 					]));
 		}
 	});
+var $author$project$Main$sectionView = F2(
+	function (viewQuestion, section) {
+		var heading = function () {
+			var _v0 = section.aq;
+			if (!_v0.$) {
+				var title = _v0.a;
+				return _List_fromArray(
+					[
+						A2(
+						$elm$html$Html$h2,
+						_List_fromArray(
+							[
+								$elm$html$Html$Attributes$class('section-title')
+							]),
+						_List_fromArray(
+							[
+								$elm$html$Html$text(title)
+							]))
+					]);
+			} else {
+				return _List_Nil;
+			}
+		}();
+		return _Utils_ap(
+			heading,
+			A2($elm$core$List$map, viewQuestion, section.bD));
+	});
+var $elm$html$Html$h3 = _VirtualDom_node('h3');
 var $elm$virtual_dom$VirtualDom$node = function (tag) {
 	return _VirtualDom_node(
 		_VirtualDom_noScript(tag));
@@ -6419,6 +6725,7 @@ var $author$project$ExamHtml$view = function (fragment) {
 			]),
 		_List_Nil);
 };
+var $elm$html$Html$em = _VirtualDom_node('em');
 var $elm$html$Html$input = _VirtualDom_node('input');
 var $elm$html$Html$label = _VirtualDom_node('label');
 var $elm$html$Html$Attributes$type_ = $elm$html$Html$Attributes$stringProperty('type');
@@ -6453,8 +6760,8 @@ var $elm$html$Html$Attributes$disabled = $elm$html$Html$Attributes$boolProperty(
 var $author$project$QuestionView$confidenceFromCheckbox = function (isChecked) {
 	return isChecked ? 1 : 0;
 };
-var $author$project$QuestionView$unsureBox = F2(
-	function (mode, response) {
+var $author$project$QuestionView$unsureBox = F3(
+	function (texts, mode, response) {
 		return A2(
 			$elm$html$Html$label,
 			_List_fromArray(
@@ -6469,7 +6776,7 @@ var $author$project$QuestionView$unsureBox = F2(
 						_List_fromArray(
 							[
 								$elm$html$Html$Attributes$type_('checkbox'),
-								$elm$html$Html$Attributes$checked(response.ck === 1)
+								$elm$html$Html$Attributes$checked(response.cO === 1)
 							]),
 						function () {
 							if (!mode.$) {
@@ -6478,7 +6785,7 @@ var $author$project$QuestionView$unsureBox = F2(
 									[
 										$elm$html$Html$Events$onCheck(
 										function (isChecked) {
-											return handlers.cv(
+											return handlers.c6(
 												$author$project$QuestionView$confidenceFromCheckbox(isChecked));
 										})
 									]);
@@ -6495,7 +6802,7 @@ var $author$project$QuestionView$unsureBox = F2(
 					_List_Nil,
 					_List_fromArray(
 						[
-							$elm$html$Html$text('I am not sure.')
+							$elm$html$Html$text(texts.aB)
 						]))
 				]));
 	});
@@ -6515,25 +6822,26 @@ var $elm$core$Set$member = F2(
 		var dict = _v0;
 		return A2($elm$core$Dict$member, key, dict);
 	});
-var $author$project$QuestionView$markLabel = function (mark) {
-	switch (mark) {
-		case 0:
-			return _Utils_Tuple2('✓ ticked, correct', 'mark-ticked-correctly');
-		case 1:
-			return _Utils_Tuple2('✗ ticked, but wrong', 'mark-ticked-wrongly');
-		case 2:
-			return _Utils_Tuple2('✗ not ticked, but correct', 'mark-missed');
-		default:
-			return _Utils_Tuple2('✓ not ticked, wrong option', 'mark-left-alone');
-	}
-};
+var $author$project$QuestionView$markLabel = F2(
+	function (texts, mark) {
+		switch (mark) {
+			case 0:
+				return _Utils_Tuple2(texts.aT, 'mark-ticked-correctly');
+			case 1:
+				return _Utils_Tuple2(texts.aR, 'mark-ticked-wrongly');
+			case 2:
+				return _Utils_Tuple2(texts.aH, 'mark-missed');
+			default:
+				return _Utils_Tuple2(texts.aK, 'mark-left-alone');
+		}
+	});
 var $author$project$Scoring$Missed = 2;
 var $author$project$Scoring$TickedWrongly = 1;
 var $author$project$Scoring$TickedCorrectly = 0;
 var $author$project$Scoring$LeftAloneCorrectly = 3;
 var $author$project$Scoring$choiceMark = F2(
 	function (choice, isTicked) {
-		var _v0 = _Utils_Tuple2(isTicked, choice.a2);
+		var _v0 = _Utils_Tuple2(isTicked, choice.bl);
 		if (_v0.a) {
 			if (_v0.b) {
 				return 0;
@@ -6582,9 +6890,6 @@ var $elm$core$List$member = F2(
 var $elm$core$String$toLower = _String_toLower;
 var $elm$core$String$endsWith = _String_endsWith;
 var $elm$core$String$slice = _String_slice;
-var $elm$core$Basics$negate = function (n) {
-	return -n;
-};
 var $elm$core$String$dropRight = F2(
 	function (n, string) {
 		return (n < 1) ? string : A3($elm$core$String$slice, 0, -n, string);
@@ -6601,7 +6906,7 @@ var $author$project$Exam$isTrivialExplanation = function (explanation) {
 	return A2($elm$core$List$member, word, $author$project$Exam$trivialExplanationWords);
 };
 var $author$project$QuestionView$choiceExplanation = function (choice) {
-	var _v0 = choice.ax;
+	var _v0 = choice.aE;
 	if (!_v0.$) {
 		var explanation = _v0.a;
 		return $author$project$Exam$isTrivialExplanation(explanation) ? $elm$html$Html$text('') : A2(
@@ -6618,8 +6923,8 @@ var $author$project$QuestionView$choiceExplanation = function (choice) {
 		return $elm$html$Html$text('');
 	}
 };
-var $author$project$QuestionView$choiceView = F6(
-	function (mode, number, questionType, response, index, choice) {
+var $author$project$QuestionView$choiceView = F7(
+	function (texts, mode, id, questionType, response, index, choice) {
 		var inputType = function () {
 			if (!questionType) {
 				return 'radio';
@@ -6627,7 +6932,7 @@ var $author$project$QuestionView$choiceView = F6(
 				return 'checkbox';
 			}
 		}();
-		var isTicked = A2($elm$core$Set$member, index, response.O);
+		var isTicked = A2($elm$core$Set$member, index, response.P);
 		var input = A2(
 			$elm$html$Html$input,
 			_Utils_ap(
@@ -6635,7 +6940,7 @@ var $author$project$QuestionView$choiceView = F6(
 					[
 						$elm$html$Html$Attributes$type_(inputType),
 						$elm$html$Html$Attributes$name(
-						'question-' + $elm$core$String$fromInt(number)),
+						'question-' + $elm$core$String$fromInt(id)),
 						$elm$html$Html$Attributes$checked(isTicked)
 					]),
 				function () {
@@ -6644,7 +6949,7 @@ var $author$project$QuestionView$choiceView = F6(
 						return _List_fromArray(
 							[
 								$elm$html$Html$Events$onCheck(
-								handlers.bX(index))
+								handlers.ck(index))
 							]);
 					} else {
 						return _List_fromArray(
@@ -6677,12 +6982,14 @@ var $author$project$QuestionView$choiceView = F6(
 									]),
 								_List_fromArray(
 									[
-										$author$project$ExamHtml$view(choice.bG)
+										$author$project$ExamHtml$view(choice.b3)
 									]))
 							]))
 					]));
 		} else {
-			var _v1 = $author$project$QuestionView$markLabel(
+			var _v1 = A2(
+				$author$project$QuestionView$markLabel,
+				texts,
 				A2($author$project$Scoring$choiceMark, choice, isTicked));
 			var label = _v1.a;
 			var markClass = _v1.b;
@@ -6711,7 +7018,7 @@ var $author$project$QuestionView$choiceView = F6(
 									]),
 								_List_fromArray(
 									[
-										$author$project$ExamHtml$view(choice.bG),
+										$author$project$ExamHtml$view(choice.b3),
 										A2(
 										$elm$html$Html$span,
 										_List_fromArray(
@@ -6728,12 +7035,7 @@ var $author$project$QuestionView$choiceView = F6(
 					]));
 		}
 	});
-var $elm$core$Basics$not = _Basics_not;
 var $elm$html$Html$strong = _VirtualDom_node('strong');
-var $elm$core$Tuple$second = function (_v0) {
-	var y = _v0.b;
-	return y;
-};
 var $elm$html$Html$Attributes$classList = function (classes) {
 	return $elm$html$Html$Attributes$class(
 		A2(
@@ -6761,40 +7063,20 @@ var $author$project$Scoring$correctIndices = function (question) {
 				$elm$core$List$indexedMap,
 				F2(
 					function (index, choice) {
-						return choice.a2 ? $elm$core$Maybe$Just(index) : $elm$core$Maybe$Nothing;
+						return choice.bl ? $elm$core$Maybe$Just(index) : $elm$core$Maybe$Nothing;
 					}),
-				question.am)));
+				question.as)));
 };
 var $author$project$Scoring$isCorrect = F2(
 	function (question, response) {
 		return _Utils_eq(
-			response.O,
+			response.P,
 			$author$project$Scoring$correctIndices(question));
 	});
-var $elm$core$Basics$abs = function (n) {
-	return (n < 0) ? (-n) : n;
-};
-var $elm$core$Basics$modBy = _Basics_modBy;
-var $author$project$Scoring$unsignedPointsToString = function (halfPoints) {
-	var wholePoints = $elm$core$String$fromInt((halfPoints / 2) | 0);
-	return (A2($elm$core$Basics$modBy, 2, halfPoints) === 1) ? (wholePoints + '.5') : wholePoints;
-};
-var $author$project$Scoring$pointsToString = function (halfPoints) {
-	return (halfPoints < 0) ? ('−' + $author$project$Scoring$unsignedPointsToString(
-		$elm$core$Basics$abs(halfPoints))) : $author$project$Scoring$unsignedPointsToString(halfPoints);
-};
-var $author$project$Scoring$signedPointsToString = function (halfPoints) {
-	return (halfPoints > 0) ? ('+' + $author$project$Scoring$pointsToString(halfPoints)) : $author$project$Scoring$pointsToString(halfPoints);
-};
-var $author$project$QuestionView$pointsText = function (points) {
-	return _Utils_ap(
-		$author$project$Scoring$signedPointsToString(points),
-		($elm$core$Basics$abs(points) === 2) ? ' point' : ' points');
-};
 var $author$project$Scoring$scoreQuestion = F2(
 	function (question, response) {
 		var _v0 = _Utils_Tuple2(
-			response.ck,
+			response.cO,
 			A2($author$project$Scoring$isCorrect, question, response));
 		if (!_v0.a) {
 			if (_v0.b) {
@@ -6814,8 +7096,8 @@ var $author$project$Scoring$scoreQuestion = F2(
 			}
 		}
 	});
-var $author$project$QuestionView$resultSummary = F3(
-	function (mode, question, response) {
+var $author$project$QuestionView$resultSummary = F4(
+	function (texts, mode, question, response) {
 		if (!mode.$) {
 			return $elm$html$Html$text('');
 		} else {
@@ -6841,32 +7123,24 @@ var $author$project$QuestionView$resultSummary = F3(
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								correct ? 'Correct' : 'Wrong')
+								correct ? texts.bl : texts.az)
 							])),
 						$elm$html$Html$text(
-						function () {
-							var _v1 = response.ck;
-							if (!_v1) {
-								return ', answered as sure: ';
-							} else {
-								return ', answered as not sure: ';
-							}
-						}()),
+						texts.aG(response.cO)),
 						A2(
 						$elm$html$Html$strong,
 						_List_Nil,
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								$author$project$QuestionView$pointsText(points))
+								texts.aU(points))
 							]))
 					]));
 		}
 	});
-var $elm$html$Html$h3 = _VirtualDom_node('h3');
-var $author$project$QuestionView$generalSolution = F2(
-	function (mode, question) {
-		var _v0 = _Utils_Tuple2(mode, question.ax);
+var $author$project$QuestionView$generalSolution = F3(
+	function (texts, mode, question) {
+		var _v0 = _Utils_Tuple2(mode, question.aE);
 		if ((_v0.a.$ === 1) && (!_v0.b.$)) {
 			var _v1 = _v0.a;
 			var solution = _v0.b.a;
@@ -6885,7 +7159,7 @@ var $author$project$QuestionView$generalSolution = F2(
 							_List_Nil,
 							_List_fromArray(
 								[
-									$elm$html$Html$text('Solution')
+									$elm$html$Html$text(texts.aE)
 								])),
 							$author$project$ExamHtml$view(solution)
 						]))
@@ -6894,15 +7168,18 @@ var $author$project$QuestionView$generalSolution = F2(
 			return _List_Nil;
 		}
 	});
-var $author$project$QuestionView$correctCountHint = function (questionType) {
-	if (!questionType) {
-		return 'Exactly ONE option is correct.';
-	} else {
-		return 'ZERO to ALL options are correct.';
-	}
-};
-var $author$project$QuestionView$view = F4(
-	function (mode, number, question, response) {
+var $author$project$QuestionView$correctCountHint = F2(
+	function (texts, questionType) {
+		if (!questionType) {
+			return texts.aP;
+		} else {
+			return texts.aS;
+		}
+	});
+var $author$project$QuestionView$view = F5(
+	function (texts, mode, _v0, question, response) {
+		var number = _v0.ae;
+		var id = _v0.aX;
 		return A2(
 			$elm$html$Html$section,
 			_List_fromArray(
@@ -6921,16 +7198,16 @@ var $author$project$QuestionView$view = F4(
 						_List_fromArray(
 							[
 								A2(
-								$elm$html$Html$h2,
+								$elm$html$Html$h3,
 								_List_Nil,
 								_List_fromArray(
 									[
 										$elm$html$Html$text(
-										'Question ' + $elm$core$String$fromInt(number))
+										texts.aN(number))
 									])),
-								A2($author$project$QuestionView$unsureBox, mode, response)
+								A3($author$project$QuestionView$unsureBox, texts, mode, response)
 							])),
-						A3($author$project$QuestionView$resultSummary, mode, question, response),
+						A4($author$project$QuestionView$resultSummary, texts, mode, question, response),
 						A2(
 						$elm$html$Html$div,
 						_List_fromArray(
@@ -6939,7 +7216,7 @@ var $author$project$QuestionView$view = F4(
 							]),
 						_List_fromArray(
 							[
-								$author$project$ExamHtml$view(question.bF)
+								$author$project$ExamHtml$view(question.b2)
 							])),
 						A2(
 						$elm$html$Html$p,
@@ -6950,11 +7227,11 @@ var $author$project$QuestionView$view = F4(
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								$author$project$QuestionView$correctCountHint(question.bl))
+								A2($author$project$QuestionView$correctCountHint, texts, question.bJ))
 							]))
 					]),
 				_Utils_ap(
-					A2($author$project$QuestionView$generalSolution, mode, question),
+					A3($author$project$QuestionView$generalSolution, texts, mode, question),
 					_List_fromArray(
 						[
 							A2(
@@ -6965,38 +7242,37 @@ var $author$project$QuestionView$view = F4(
 								]),
 							A2(
 								$elm$core$List$indexedMap,
-								A4($author$project$QuestionView$choiceView, mode, number, question.bl, response),
-								question.am))
+								A5($author$project$QuestionView$choiceView, texts, mode, id, question.bJ, response),
+								question.as))
 						]))));
 	});
 var $author$project$Main$Ticked = F3(
 	function (a, b, c) {
-		return {$: 2, a: a, b: b, c: c};
+		return {$: 4, a: a, b: b, c: c};
 	});
 var $author$project$QuestionView$Answering = function (a) {
 	return {$: 0, a: a};
 };
 var $author$project$Main$ConfidenceChanged = F2(
 	function (a, b) {
-		return {$: 3, a: a, b: b};
+		return {$: 5, a: a, b: b};
 	});
-var $author$project$Main$questionView = F2(
-	function (attempt, _v0) {
-		var number = _v0.a;
-		var question = _v0.b;
-		return A4(
+var $author$project$Main$questionView = F3(
+	function (texts, attempt, numbered) {
+		return A5(
 			$author$project$QuestionView$view,
+			texts,
 			$author$project$QuestionView$Answering(
 				{
-					bX: $author$project$Main$Ticked(number),
-					cv: $author$project$Main$ConfidenceChanged(number)
+					ck: $author$project$Main$Ticked(numbered.aX),
+					c6: $author$project$Main$ConfidenceChanged(numbered.aX)
 				}),
-			number,
-			question,
-			A2($author$project$Attempt$responseFor, number, attempt));
+			{aX: numbered.aX, ae: numbered.ae},
+			numbered.bv,
+			A2($author$project$Attempt$responseFor, numbered.aX, attempt));
 	});
-var $author$project$Main$takingView = F3(
-	function (examSet, attempt, stage) {
+var $author$project$Main$takingView = F4(
+	function (texts, examSet, attempt, stage) {
 		return _Utils_ap(
 			_List_fromArray(
 				[
@@ -7005,20 +7281,96 @@ var $author$project$Main$takingView = F3(
 					_List_Nil,
 					_List_fromArray(
 						[
-							$elm$html$Html$text(
-							examSet.bN + (': ' + A2($author$project$Main$examNameOf, examSet, attempt.aq)))
+							$elm$html$Html$text(examSet.aq + (': ' + attempt.ao.aq))
 						]))
 				]),
 			_Utils_ap(
 				A2(
-					$elm$core$List$map,
-					$author$project$Main$questionView(attempt),
-					$author$project$Attempt$numberedQuestions(attempt)),
+					$elm$core$List$concatMap,
+					$author$project$Main$sectionView(
+						A2($author$project$Main$questionView, texts, attempt)),
+					$author$project$Attempt$numberedSections(attempt)),
 				_List_fromArray(
 					[
-						A2($author$project$Main$submitArea, attempt, stage)
+						A3($author$project$Main$submitArea, texts, attempt, stage)
 					])));
 	});
+var $elm$html$Html$nav = _VirtualDom_node('nav');
+var $author$project$StudentClass$name = function (studentClass) {
+	switch (studentClass) {
+		case 0:
+			return 'General medicine - English';
+		case 1:
+			return 'Všeobecné lékařství - Čeština';
+		default:
+			return 'Radiologická asistence';
+	}
+};
+var $elm$html$Html$a = _VirtualDom_node('a');
+var $elm$html$Html$Attributes$href = function (url) {
+	return A2(
+		$elm$html$Html$Attributes$stringProperty,
+		'href',
+		_VirtualDom_noJavaScriptUri(url));
+};
+var $author$project$Main$classLink = function (studentClass) {
+	return A2(
+		$elm$html$Html$a,
+		_List_fromArray(
+			[
+				$elm$html$Html$Attributes$href(
+				'?class=' + $author$project$StudentClass$code(studentClass)),
+				$elm$html$Html$Attributes$lang(
+				$author$project$Texts$htmlLang(
+					$author$project$StudentClass$language(studentClass)))
+			]),
+		_List_fromArray(
+			[
+				$elm$html$Html$text(
+				$author$project$StudentClass$name(studentClass))
+			]));
+};
+var $author$project$Main$classSwitchItem = F2(
+	function (current, studentClass) {
+		return _Utils_eq(studentClass, current) ? A2(
+			$elm$html$Html$span,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$class('current-class'),
+					A2($elm$html$Html$Attributes$attribute, 'aria-current', 'true')
+				]),
+			_List_fromArray(
+				[
+					$elm$html$Html$text(
+					$author$project$StudentClass$name(studentClass))
+				])) : $author$project$Main$classLink(studentClass);
+	});
+var $author$project$Main$classSwitch = F2(
+	function (texts, current) {
+		return A2(
+			$elm$html$Html$nav,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$class('class-switch'),
+					A2($elm$html$Html$Attributes$attribute, 'aria-label', texts.dn)
+				]),
+			A2(
+				$elm$core$List$map,
+				$author$project$Main$classSwitchItem(current),
+				$author$project$StudentClass$all));
+	});
+var $author$project$StudentClass$Graded = 1;
+var $author$project$StudentClass$PassOrFail = 0;
+var $author$project$StudentClass$examOutcome = function (studentClass) {
+	switch (studentClass) {
+		case 0:
+			return 0;
+		case 1:
+			return 0;
+		default:
+			return 1;
+	}
+};
 var $elm$core$List$sum = function (numbers) {
 	return A3($elm$core$List$foldl, $elm$core$Basics$add, 0, numbers);
 };
@@ -7046,37 +7398,48 @@ var $elm$core$List$drop = F2(
 			}
 		}
 	});
-var $author$project$Attempt$questionNumbered = F2(
-	function (number, attempt) {
+var $author$project$Attempt$questionWithId = F2(
+	function (id, attempt) {
 		return $elm$core$List$head(
-			A2($elm$core$List$drop, number - 1, attempt.aq.ci));
+			A2(
+				$elm$core$List$drop,
+				id - 1,
+				$author$project$Exam$allQuestions(attempt.ao)));
 	});
 var $author$project$Attempt$questionScore = F2(
-	function (number, attempt) {
-		var _v0 = A2($author$project$Attempt$questionNumbered, number, attempt);
+	function (id, attempt) {
+		var _v0 = A2($author$project$Attempt$questionWithId, id, attempt);
 		if (!_v0.$) {
 			var question = _v0.a;
 			return A2(
 				$author$project$Scoring$scoreQuestion,
 				question,
-				A2($author$project$Attempt$responseFor, number, attempt));
+				A2($author$project$Attempt$responseFor, id, attempt));
 		} else {
 			return 0;
 		}
 	});
+var $author$project$Attempt$numberedQuestions = function (attempt) {
+	return A2(
+		$elm$core$List$concatMap,
+		function ($) {
+			return $.bD;
+		},
+		$author$project$Attempt$numberedSections(attempt));
+};
 var $author$project$Attempt$total = function (attempt) {
 	return $author$project$Scoring$examTotal(
 		A2(
 			$elm$core$List$map,
-			function (_v0) {
-				var number = _v0.a;
-				return A2($author$project$Attempt$questionScore, number, attempt);
+			function (numbered) {
+				return A2($author$project$Attempt$questionScore, numbered.aX, attempt);
 			},
 			$author$project$Attempt$numberedQuestions(attempt)));
 };
 var $author$project$Scoring$maxQuestionScore = 2;
 var $author$project$Attempt$maxTotal = function (attempt) {
-	return $author$project$Scoring$maxQuestionScore * $elm$core$List$length(attempt.aq.ci);
+	return $author$project$Scoring$maxQuestionScore * $elm$core$List$length(
+		$author$project$Exam$allQuestions(attempt.ao));
 };
 var $elm$core$Basics$ge = _Utils_ge;
 var $author$project$Scoring$Failed = {$: 2};
@@ -7093,94 +7456,148 @@ var $author$project$Scoring$percentage = F2(
 	function (total, maxTotal) {
 		return ((100 * total) / maxTotal) | 0;
 	});
-var $author$project$Main$passResultText = function (result) {
-	switch (result.$) {
+var $author$project$Scoring$Grade1 = 0;
+var $author$project$Scoring$Grade2 = 1;
+var $author$project$Scoring$Grade3 = 2;
+var $author$project$Scoring$allGrades = _List_fromArray(
+	[0, 1, 2]);
+var $author$project$Scoring$gradeMargin = function (grade) {
+	switch (grade) {
 		case 0:
-			return 'You would have passed the exam.';
+			return 4;
 		case 1:
-			var bonus = result.a;
-			return 'With ' + ($elm$core$String$fromInt(bonus) + ' bonus points from extra activities you would have passed.');
+			return 2;
 		default:
-			return 'You would have failed the exam, even with the maximum of ' + ($elm$core$String$fromInt($author$project$Scoring$maxBonus) + ' bonus points.');
+			return 0;
 	}
 };
-var $author$project$Main$totalView = function (attempt) {
-	var maxTotal = $author$project$Attempt$maxTotal(attempt);
-	var total = $author$project$Attempt$total(attempt);
-	var percent = A2($author$project$Scoring$percentage, total, maxTotal);
+var $author$project$Scoring$minimumBonus = F3(
+	function (total, maxTotal, margin) {
+		var missing = (($author$project$Scoring$passThreshold * maxTotal) + (100 * margin)) - (100 * total);
+		return (missing <= 0) ? 0 : ((((missing + maxTotal) - 1) / maxTotal) | 0);
+	});
+var $author$project$Scoring$gradedResult = F2(
+	function (total, maxTotal) {
+		var bonusFor = function (grade) {
+			return A3(
+				$author$project$Scoring$minimumBonus,
+				total,
+				maxTotal,
+				$author$project$Scoring$gradeMargin(grade));
+		};
+		return {
+			X: A2(
+				$elm$core$List$filter,
+				function (_v0) {
+					var bonus = _v0.a;
+					return (bonus > 0) && (_Utils_cmp(bonus, $author$project$Scoring$maxBonus) < 1);
+				},
+				A2(
+					$elm$core$List$map,
+					function (grade) {
+						return _Utils_Tuple2(
+							bonusFor(grade),
+							grade);
+					},
+					$elm$core$List$reverse($author$project$Scoring$allGrades))),
+			bL: $elm$core$List$head(
+				A2(
+					$elm$core$List$filter,
+					function (grade) {
+						return !bonusFor(grade);
+					},
+					$author$project$Scoring$allGrades))
+		};
+	});
+var $author$project$Scoring$minQuestionsForExamOutcome = 15;
+var $author$project$Scoring$showsExamOutcome = function (questionCount) {
+	return _Utils_cmp(questionCount, $author$project$Scoring$minQuestionsForExamOutcome) > -1;
+};
+var $author$project$Main$totalView = F3(
+	function (texts, outcome, attempt) {
+		var maxTotal = $author$project$Attempt$maxTotal(attempt);
+		var total = $author$project$Attempt$total(attempt);
+		var percent = A2($author$project$Scoring$percentage, total, maxTotal);
+		return A2(
+			$elm$html$Html$div,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$class('total')
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$elm$html$Html$p,
+					_List_Nil,
+					_List_fromArray(
+						[
+							$elm$html$Html$text(texts.cT),
+							A2(
+							$elm$html$Html$strong,
+							_List_Nil,
+							_List_fromArray(
+								[
+									$elm$html$Html$text(
+									A3(texts.bo, total, maxTotal, percent))
+								]))
+						])),
+					$author$project$Scoring$showsExamOutcome(
+					$elm$core$List$length(
+						$author$project$Exam$allQuestions(attempt.ao))) ? A2(
+					$elm$html$Html$p,
+					_List_fromArray(
+						[
+							$elm$html$Html$Attributes$class('pass-result')
+						]),
+					_List_fromArray(
+						[
+							$elm$html$Html$text(
+							function () {
+								if (!outcome) {
+									return texts.cR(
+										$author$project$Scoring$passResult(percent));
+								} else {
+									return texts.c1(
+										A2($author$project$Scoring$gradedResult, total, maxTotal));
+								}
+							}())
+						])) : $elm$html$Html$text('')
+				]));
+	});
+var $author$project$Main$RetookExam = {$: 10};
+var $author$project$Main$WentToStart = {$: 9};
+var $author$project$Main$resultButtons = function (texts) {
 	return A2(
-		$elm$html$Html$div,
+		$elm$html$Html$p,
 		_List_fromArray(
 			[
-				$elm$html$Html$Attributes$class('total')
+				$elm$html$Html$Attributes$class('result-buttons')
 			]),
 		_List_fromArray(
 			[
 				A2(
-				$elm$html$Html$p,
-				_List_Nil,
+				$elm$html$Html$button,
 				_List_fromArray(
 					[
-						$elm$html$Html$text('Your score: '),
-						A2(
-						$elm$html$Html$strong,
-						_List_Nil,
-						_List_fromArray(
-							[
-								$elm$html$Html$text(
-								$author$project$Scoring$pointsToString(total) + (' of ' + ($author$project$Scoring$pointsToString(maxTotal) + (' points (' + ($elm$core$String$fromInt(percent) + '%)')))))
-							]))
-					])),
-				A2(
-				$elm$html$Html$p,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class('pass-result')
+						$elm$html$Html$Events$onClick($author$project$Main$RetookExam)
 					]),
 				_List_fromArray(
 					[
-						$elm$html$Html$text(
-						$author$project$Main$passResultText(
-							$author$project$Scoring$passResult(percent)))
+						$elm$html$Html$text(texts.cm)
+					])),
+				$elm$html$Html$text(' '),
+				A2(
+				$elm$html$Html$button,
+				_List_fromArray(
+					[
+						$elm$html$Html$Events$onClick($author$project$Main$WentToStart)
+					]),
+				_List_fromArray(
+					[
+						$elm$html$Html$text(texts.cW)
 					]))
 			]));
 };
-var $author$project$Main$RetookExam = {$: 8};
-var $author$project$Main$WentToStart = {$: 7};
-var $author$project$Main$resultButtons = A2(
-	$elm$html$Html$p,
-	_List_fromArray(
-		[
-			$elm$html$Html$Attributes$class('result-buttons')
-		]),
-	_List_fromArray(
-		[
-			A2(
-			$elm$html$Html$button,
-			_List_fromArray(
-				[
-					$elm$html$Html$Events$onClick($author$project$Main$RetookExam)
-				]),
-			_List_fromArray(
-				[
-					$elm$html$Html$text('Retake this exam')
-				])),
-			$elm$html$Html$text(' '),
-			A2(
-			$elm$html$Html$button,
-			_List_fromArray(
-				[
-					$elm$html$Html$Events$onClick($author$project$Main$WentToStart)
-				]),
-			_List_fromArray(
-				[
-					$elm$html$Html$text('Try another exam')
-				]))
-		]));
-var $author$project$Main$countText = F3(
-	function (label, count, correct) {
-		return 'Answers marked ' + (label + (': ' + ($elm$core$String$fromInt(count) + (', of which ' + ($elm$core$String$fromInt(correct) + ' correct.')))));
-	});
 var $author$project$Scoring$calibration = function (answers) {
 	var countCorrect = function (list) {
 		return $elm$core$List$length(
@@ -7206,23 +7623,20 @@ var $author$project$Scoring$calibration = function (answers) {
 			$elm$core$List$filter,
 			function (_v0) {
 				var response = _v0.b;
-				return _Utils_eq(response.ck, confidence);
+				return _Utils_eq(response.cO, confidence);
 			},
 			counted);
 	};
 	return {
-		cj: $elm$core$List$length(
+		cL: $elm$core$List$length(
 			withConfidence(0)),
-		cq: countCorrect(
+		c$: countCorrect(
 			withConfidence(0)),
-		cu: $elm$core$List$length(
+		c5: $elm$core$List$length(
 			withConfidence(1)),
-		cF: countCorrect(
+		dl: countCorrect(
 			withConfidence(1))
 	};
-};
-var $author$project$Main$blankNoticeText = function (count) {
-	return 'You didn\u0027t answer ' + ($elm$core$String$fromInt(count) + (((count === 1) ? ' single-choice question' : ' single-choice questions') + ('. For single-choice questions it is always better to answer and tick “I am not sure” than to leave the question blank.' + ' (These are not included in the counts above.)')));
 };
 var $author$project$Scoring$Reversed = 2;
 var $author$project$Scoring$TooCertain = 0;
@@ -7231,119 +7645,166 @@ var $author$project$Scoring$TooUncertain = 1;
 var $author$project$Scoring$NotEnoughAnswers = 4;
 var $author$project$Scoring$minAnswersForFeedback = 3;
 var $author$project$Scoring$certaintyFeedback = function (counts) {
-	var notSureJudged = _Utils_cmp(counts.cu, $author$project$Scoring$minAnswersForFeedback) > -1;
-	var tooUncertain = notSureJudged && (_Utils_cmp(2 * counts.cF, counts.cu) > 0);
-	var sureJudged = _Utils_cmp(counts.cj, $author$project$Scoring$minAnswersForFeedback) > -1;
-	var tooCertain = sureJudged && (_Utils_cmp(2 * counts.cq, counts.cj) < 0);
+	var notSureJudged = _Utils_cmp(counts.c5, $author$project$Scoring$minAnswersForFeedback) > -1;
+	var tooUncertain = notSureJudged && (_Utils_cmp(2 * counts.dl, counts.c5) > 0);
+	var sureJudged = _Utils_cmp(counts.cL, $author$project$Scoring$minAnswersForFeedback) > -1;
+	var tooCertain = sureJudged && (_Utils_cmp(2 * counts.c$, counts.cL) < 0);
 	return (tooCertain && tooUncertain) ? 2 : (tooCertain ? 0 : (tooUncertain ? 1 : ((sureJudged || notSureJudged) ? 3 : 4)));
-};
-var $author$project$Main$certaintyFeedbackText = function (feedback) {
-	switch (feedback) {
-		case 0:
-			return $elm$core$Maybe$Just('You would probably score better if you ticked “I am not sure” more often.');
-		case 1:
-			return $elm$core$Maybe$Just('You would probably score better if you ticked “I am not sure” less often.');
-		case 2:
-			return $elm$core$Maybe$Just('Your answers marked “not sure” were more often correct than the ones you were sure about.');
-		case 3:
-			return $elm$core$Maybe$Just('Your use of “I am not sure” suited this scoring well.');
-		default:
-			return $elm$core$Maybe$Nothing;
-	}
 };
 var $author$project$Attempt$questionsWithResponses = function (attempt) {
 	return A2(
 		$elm$core$List$map,
-		function (_v0) {
-			var number = _v0.a;
-			var question = _v0.b;
+		function (numbered) {
 			return _Utils_Tuple2(
-				question,
-				A2($author$project$Attempt$responseFor, number, attempt));
+				numbered.bv,
+				A2($author$project$Attempt$responseFor, numbered.aX, attempt));
 		},
 		$author$project$Attempt$numberedQuestions(attempt));
 };
-var $author$project$Main$calibrationView = function (attempt) {
-	var blankCount = $elm$core$List$length(
-		$author$project$Attempt$blankSingleChoiceNumbers(attempt));
-	var blankItems = (blankCount > 0) ? _List_fromArray(
-		[
+var $author$project$Main$calibrationView = F2(
+	function (texts, attempt) {
+		var blankCount = $elm$core$List$length(
 			A2(
-			$elm$html$Html$li,
-			_List_Nil,
-			_List_fromArray(
-				[
-					$elm$html$Html$text(
-					$author$project$Main$blankNoticeText(blankCount))
-				]))
-		]) : _List_Nil;
-	var answers = $author$project$Attempt$questionsWithResponses(attempt);
-	var counts = $author$project$Scoring$calibration(answers);
-	var countItems = _List_fromArray(
-		[
-			A2(
-			$elm$html$Html$li,
-			_List_Nil,
-			_List_fromArray(
-				[
-					$elm$html$Html$text(
-					A3($author$project$Main$countText, 'sure', counts.cj, counts.cq))
-				])),
-			A2(
-			$elm$html$Html$li,
-			_List_Nil,
-			_List_fromArray(
-				[
-					$elm$html$Html$text(
-					A3($author$project$Main$countText, 'not sure', counts.cu, counts.cF))
-				]))
-		]);
-	var feedbackItems = function () {
-		var _v0 = $author$project$Main$certaintyFeedbackText(
-			$author$project$Scoring$certaintyFeedback(counts));
-		if (!_v0.$) {
-			var text = _v0.a;
-			return _List_fromArray(
-				[
-					A2(
-					$elm$html$Html$li,
-					_List_fromArray(
-						[
-							$elm$html$Html$Attributes$class('certainty-feedback')
-						]),
-					_List_fromArray(
-						[
-							$elm$html$Html$text(text)
-						]))
-				]);
-		} else {
-			return _List_Nil;
-		}
-	}();
-	return A2(
-		$elm$html$Html$ul,
-		_List_fromArray(
+				$elm$core$List$concatMap,
+				function ($) {
+					return $.bD;
+				},
+				$author$project$Attempt$blankSingleChoice(attempt)));
+		var blankItems = (blankCount > 0) ? _List_fromArray(
 			[
-				$elm$html$Html$Attributes$class('calibration')
-			]),
-		_Utils_ap(
-			feedbackItems,
-			_Utils_ap(countItems, blankItems)));
-};
-var $author$project$QuestionView$Reviewing = {$: 1};
-var $author$project$Main$reviewedQuestionView = F2(
-	function (attempt, _v0) {
-		var number = _v0.a;
-		var question = _v0.b;
-		return A4(
-			$author$project$QuestionView$view,
-			$author$project$QuestionView$Reviewing,
-			number,
-			question,
-			A2($author$project$Attempt$responseFor, number, attempt));
+				A2(
+				$elm$html$Html$li,
+				_List_Nil,
+				_List_fromArray(
+					[
+						$elm$html$Html$text(
+						texts.cY(blankCount))
+					]))
+			]) : _List_Nil;
+		var counts = $author$project$Scoring$calibration(
+			$author$project$Attempt$questionsWithResponses(attempt));
+		var countItems = _List_fromArray(
+			[
+				A2(
+				$elm$html$Html$li,
+				_List_Nil,
+				_List_fromArray(
+					[
+						$elm$html$Html$text(
+						A3(texts.bH, 0, counts.cL, counts.c$))
+					])),
+				A2(
+				$elm$html$Html$li,
+				_List_Nil,
+				_List_fromArray(
+					[
+						$elm$html$Html$text(
+						A3(texts.bH, 1, counts.c5, counts.dl))
+					]))
+			]);
+		var feedbackItems = function () {
+			var _v0 = texts.dp(
+				$author$project$Scoring$certaintyFeedback(counts));
+			if (!_v0.$) {
+				var text = _v0.a;
+				return _List_fromArray(
+					[
+						A2(
+						$elm$html$Html$li,
+						_List_fromArray(
+							[
+								$elm$html$Html$Attributes$class('certainty-feedback')
+							]),
+						_List_fromArray(
+							[
+								$elm$html$Html$text(text)
+							]))
+					]);
+			} else {
+				return _List_Nil;
+			}
+		}();
+		return A2(
+			$elm$html$Html$ul,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$class('calibration')
+				]),
+			_Utils_ap(
+				feedbackItems,
+				_Utils_ap(countItems, blankItems)));
 	});
-var $author$project$Main$resultsView = F2(
-	function (examSet, attempt) {
+var $author$project$Attempt$sectionScores = function (attempt) {
+	var sectionScore = function (section) {
+		return {
+			bf: $author$project$Scoring$examTotal(
+				A2(
+					$elm$core$List$map,
+					function (numbered) {
+						return A2($author$project$Attempt$questionScore, numbered.aX, attempt);
+					},
+					section.bD)),
+			aq: A2($elm$core$Maybe$withDefault, '', section.aq),
+			bs: $author$project$Scoring$maxQuestionScore * $elm$core$List$length(section.bD)
+		};
+	};
+	var sections = $author$project$Attempt$numberedSections(attempt);
+	return ($elm$core$List$length(sections) > 1) ? A2($elm$core$List$map, sectionScore, sections) : _List_Nil;
+};
+var $author$project$Main$sectionScoreItem = F2(
+	function (texts, section) {
+		return A2(
+			$elm$html$Html$li,
+			_List_Nil,
+			_List_fromArray(
+				[
+					$elm$html$Html$text(section.aq + ': '),
+					A2(
+					$elm$html$Html$strong,
+					_List_Nil,
+					_List_fromArray(
+						[
+							$elm$html$Html$text(
+							A3(
+								texts.bo,
+								section.bf,
+								section.bs,
+								A2($author$project$Scoring$percentage, section.bf, section.bs)))
+						]))
+				]));
+	});
+var $author$project$Main$sectionScoresView = F2(
+	function (texts, attempt) {
+		var _v0 = $author$project$Attempt$sectionScores(attempt);
+		if (!_v0.b) {
+			return $elm$html$Html$text('');
+		} else {
+			var scores = _v0;
+			return A2(
+				$elm$html$Html$ul,
+				_List_fromArray(
+					[
+						$elm$html$Html$Attributes$class('section-scores')
+					]),
+				A2(
+					$elm$core$List$map,
+					$author$project$Main$sectionScoreItem(texts),
+					scores));
+		}
+	});
+var $author$project$QuestionView$Reviewing = {$: 1};
+var $author$project$Main$reviewedQuestionView = F3(
+	function (texts, attempt, numbered) {
+		return A5(
+			$author$project$QuestionView$view,
+			texts,
+			$author$project$QuestionView$Reviewing,
+			{aX: numbered.aX, ae: numbered.ae},
+			numbered.bv,
+			A2($author$project$Attempt$responseFor, numbered.aX, attempt));
+	});
+var $author$project$Main$resultsView = F4(
+	function (texts, outcome, examSet, attempt) {
 		return _Utils_ap(
 			_List_fromArray(
 				[
@@ -7352,169 +7813,532 @@ var $author$project$Main$resultsView = F2(
 					_List_Nil,
 					_List_fromArray(
 						[
-							$elm$html$Html$text(
-							examSet.bN + (': ' + A2($author$project$Main$examNameOf, examSet, attempt.aq)))
+							$elm$html$Html$text(examSet.aq + (': ' + attempt.ao.aq))
 						])),
-					$author$project$Main$totalView(attempt),
-					$author$project$Main$calibrationView(attempt),
-					$author$project$Main$resultButtons
+					A3($author$project$Main$totalView, texts, outcome, attempt),
+					A2($author$project$Main$sectionScoresView, texts, attempt),
+					A2($author$project$Main$calibrationView, texts, attempt),
+					$author$project$Main$resultButtons(texts)
 				]),
 			_Utils_ap(
 				A2(
-					$elm$core$List$map,
-					$author$project$Main$reviewedQuestionView(attempt),
-					$author$project$Attempt$numberedQuestions(attempt)),
+					$elm$core$List$concatMap,
+					$author$project$Main$sectionView(
+						A2($author$project$Main$reviewedQuestionView, texts, attempt)),
+					$author$project$Attempt$numberedSections(attempt)),
 				_List_fromArray(
-					[$author$project$Main$resultButtons])));
+					[
+						$author$project$Main$resultButtons(texts)
+					])));
 	});
-var $author$project$Main$view = function (model) {
-	return A2(
-		$elm$html$Html$main_,
-		_List_Nil,
-		function () {
-			switch (model.$) {
-				case 0:
-					return _List_fromArray(
-						[
-							A2(
-							$elm$html$Html$p,
-							_List_Nil,
-							_List_fromArray(
-								[
-									$elm$html$Html$text('Loading exams…')
-								]))
-						]);
-				case 1:
-					var message = model.a;
-					return _List_fromArray(
-						[
-							A2(
-							$elm$html$Html$h1,
-							_List_Nil,
-							_List_fromArray(
-								[
-									$elm$html$Html$text('Could not load the exams')
-								])),
-							A2(
-							$elm$html$Html$pre,
-							_List_fromArray(
-								[
-									$elm$html$Html$Attributes$class('error')
-								]),
-							_List_fromArray(
-								[
-									$elm$html$Html$text(message)
-								]))
-						]);
-				default:
-					switch (model.b.$) {
-						case 0:
-							var examSet = model.a;
-							var _v1 = model.b;
-							return $author$project$Main$startView(examSet);
-						case 1:
-							var examSet = model.a;
-							var _v2 = model.b;
-							var attempt = _v2.a;
-							var stage = _v2.b;
-							return A3($author$project$Main$takingView, examSet, attempt, stage);
-						default:
-							var examSet = model.a;
-							var attempt = model.b.a;
-							return A2($author$project$Main$resultsView, examSet, attempt);
-					}
-			}
-		}());
-};
-var $elm$core$Platform$Cmd$batch = _Platform_batch;
-var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
-var $author$project$Main$Start = {$: 0};
-var $author$project$Main$Failed = function (a) {
-	return {$: 1, a: a};
-};
-var $author$project$Main$Loaded = F2(
-	function (a, b) {
-		return {$: 2, a: a, b: b};
-	});
-var $author$project$Attempt$start = function (exam) {
-	return {aq: exam, ae: $elm$core$Dict$empty};
-};
-var $author$project$Main$Taking = F2(
-	function (a, b) {
-		return {$: 1, a: a, b: b};
-	});
-var $elm$core$List$isEmpty = function (xs) {
-	if (!xs.b) {
-		return true;
-	} else {
-		return false;
-	}
-};
-var $elm$core$Set$remove = F2(
-	function (key, _v0) {
-		var dict = _v0;
-		return A2($elm$core$Dict$remove, key, dict);
-	});
-var $elm$core$Dict$singleton = F2(
-	function (key, value) {
-		return A5($elm$core$Dict$RBNode_elm_builtin, 1, key, value, $elm$core$Dict$RBEmpty_elm_builtin, $elm$core$Dict$RBEmpty_elm_builtin);
-	});
-var $elm$core$Set$singleton = function (key) {
-	return A2($elm$core$Dict$singleton, key, 0);
-};
-var $author$project$Scoring$setTick = F4(
-	function (questionType, index, isTicked, response) {
-		var ticked = function () {
-			var _v0 = _Utils_Tuple2(questionType, isTicked);
-			if (_v0.b) {
-				if (!_v0.a) {
-					var _v1 = _v0.a;
-					return $elm$core$Set$singleton(index);
-				} else {
-					var _v2 = _v0.a;
-					return A2($elm$core$Set$insert, index, response.O);
+var $author$project$Main$stateView = F3(
+	function (texts, studentClass, state) {
+		switch (state.$) {
+			case 0:
+				return _List_fromArray(
+					[
+						A2(
+						$elm$html$Html$p,
+						_List_Nil,
+						_List_fromArray(
+							[
+								$elm$html$Html$text(texts.cv)
+							]))
+					]);
+			case 1:
+				var message = state.a;
+				return _List_fromArray(
+					[
+						A2(
+						$elm$html$Html$h1,
+						_List_Nil,
+						_List_fromArray(
+							[
+								$elm$html$Html$text(texts.cQ)
+							])),
+						A2(
+						$elm$html$Html$pre,
+						_List_fromArray(
+							[
+								$elm$html$Html$Attributes$class('error')
+							]),
+						_List_fromArray(
+							[
+								$elm$html$Html$text(message)
+							]))
+					]);
+			default:
+				switch (state.b.$) {
+					case 0:
+						var examSet = state.a;
+						var _v1 = state.b;
+						return A2(
+							$elm$core$List$cons,
+							A2($author$project$Main$classSwitch, texts, studentClass),
+							A2($author$project$Main$startView, texts, examSet));
+					case 1:
+						var examSet = state.a;
+						var _v2 = state.b;
+						var attempt = _v2.a;
+						var stage = _v2.b;
+						return A4($author$project$Main$takingView, texts, examSet, attempt, stage);
+					default:
+						var examSet = state.a;
+						var attempt = state.b.a;
+						return A4(
+							$author$project$Main$resultsView,
+							texts,
+							$author$project$StudentClass$examOutcome(studentClass),
+							examSet,
+							attempt);
 				}
-			} else {
-				return A2($elm$core$Set$remove, index, response.O);
-			}
-		}();
-		return _Utils_update(
-			response,
-			{O: ticked});
-	});
-var $author$project$Attempt$updateResponse = F3(
-	function (number, change, attempt) {
-		return _Utils_update(
-			attempt,
-			{
-				ae: A3(
-					$elm$core$Dict$insert,
-					number,
-					change(
-						A2($author$project$Attempt$responseFor, number, attempt)),
-					attempt.ae)
-			});
-	});
-var $author$project$Attempt$setTick = F4(
-	function (number, choiceIndex, isTicked, attempt) {
-		var _v0 = A2($author$project$Attempt$questionNumbered, number, attempt);
-		if (!_v0.$) {
-			var question = _v0.a;
-			return A3(
-				$author$project$Attempt$updateResponse,
-				number,
-				A3($author$project$Scoring$setTick, question.bl, choiceIndex, isTicked),
-				attempt);
-		} else {
-			return attempt;
 		}
 	});
-var $author$project$Main$Answering = 0;
-var $author$project$Main$Submitted = function (a) {
-	return {$: 2, a: a};
+var $author$project$Texts$czechPlural = F4(
+	function (count, one, twoToFour, many) {
+		return (count === 1) ? one : (((count >= 2) && (count <= 4)) ? twoToFour : many);
+	});
+var $elm$core$Basics$abs = function (n) {
+	return (n < 0) ? (-n) : n;
 };
-var $author$project$Main$Confirming = 1;
-var $author$project$Main$NoOp = {$: 9};
+var $elm$core$Basics$modBy = _Basics_modBy;
+var $author$project$Scoring$unsignedPointsToString = function (halfPoints) {
+	var wholePoints = $elm$core$String$fromInt((halfPoints / 2) | 0);
+	return (A2($elm$core$Basics$modBy, 2, halfPoints) === 1) ? (wholePoints + '.5') : wholePoints;
+};
+var $author$project$Scoring$pointsToString = function (halfPoints) {
+	return (halfPoints < 0) ? ('−' + $author$project$Scoring$unsignedPointsToString(
+		$elm$core$Basics$abs(halfPoints))) : $author$project$Scoring$unsignedPointsToString(halfPoints);
+};
+var $elm$core$String$replace = F3(
+	function (before, after, string) {
+		return A2(
+			$elm$core$String$join,
+			after,
+			A2($elm$core$String$split, before, string));
+	});
+var $author$project$Texts$czechDecimalComma = function (text) {
+	return A3($elm$core$String$replace, '.', ',', text);
+};
+var $author$project$Texts$czechPoints = function (halfPoints) {
+	return $author$project$Texts$czechDecimalComma(
+		$author$project$Scoring$pointsToString(halfPoints));
+};
+var $author$project$Texts$czechPointsUnit = function (halfPoints) {
+	return (A2($elm$core$Basics$modBy, 2, halfPoints) === 1) ? 'bodu' : A4(
+		$author$project$Texts$czechPlural,
+		($elm$core$Basics$abs(halfPoints) / 2) | 0,
+		'bod',
+		'body',
+		'bodů');
+};
+var $author$project$Texts$gradeNumber = function (grade) {
+	switch (grade) {
+		case 0:
+			return '1';
+		case 1:
+			return '2';
+		default:
+			return '3';
+	}
+};
+var $elm$core$String$concat = function (strings) {
+	return A2($elm$core$String$join, '', strings);
+};
+var $author$project$Texts$czechWithBonus = function (options) {
+	if (!options.b) {
+		return '';
+	} else {
+		var _v1 = options.a;
+		var bonus = _v1.a;
+		var grade = _v1.b;
+		var others = options.b;
+		return ' S alespoň ' + ($elm$core$String$fromInt(bonus) + (((bonus === 1) ? ' bonusovým bodem' : ' bonusovými body') + (' byste dosáhli hodnocení ' + ($author$project$Texts$gradeNumber(grade) + ($elm$core$String$concat(
+			A2(
+				$elm$core$List$map,
+				function (_v2) {
+					var otherBonus = _v2.a;
+					var otherGrade = _v2.b;
+					return ', s alespoň ' + ($elm$core$String$fromInt(otherBonus) + (' hodnocení ' + $author$project$Texts$gradeNumber(otherGrade)));
+				},
+				others)) + '.')))));
+	}
+};
+var $author$project$Texts$czechGradedResult = function (result) {
+	var _v0 = _Utils_Tuple2(result.bL, result.X);
+	if (!_v0.a.$) {
+		var grade = _v0.a.a;
+		return 'I bez bonusových bodů byste test složili s hodnocením ' + ($author$project$Texts$gradeNumber(grade) + ('.' + $author$project$Texts$czechWithBonus(result.X)));
+	} else {
+		if (!_v0.b.b) {
+			var _v1 = _v0.a;
+			return 'Test byste nesložili ani s maximem ' + ($elm$core$String$fromInt($author$project$Scoring$maxBonus) + ' bonusových bodů.');
+		} else {
+			var _v2 = _v0.a;
+			return 'Bez bonusových bodů byste test nesložili.' + $author$project$Texts$czechWithBonus(result.X);
+		}
+	}
+};
+var $author$project$Texts$czechBlankInSection = function (_v0) {
+	var title = _v0.a;
+	var numbers = _v0.b;
+	var questionsText = _Utils_ap(
+		A4(
+			$author$project$Texts$czechPlural,
+			$elm$core$List$length(numbers),
+			'otázku ',
+			'otázky ',
+			'otázky '),
+		A2(
+			$elm$core$String$join,
+			', ',
+			A2($elm$core$List$map, $elm$core$String$fromInt, numbers)));
+	if (!title.$) {
+		var sectionTitle = title.a;
+		return questionsText + (' v části ' + sectionTitle);
+	} else {
+		return questionsText;
+	}
+};
+var $author$project$Scoring$signedPointsToString = function (halfPoints) {
+	return (halfPoints > 0) ? ('+' + $author$project$Scoring$pointsToString(halfPoints)) : $author$project$Scoring$pointsToString(halfPoints);
+};
+var $author$project$Texts$czech = {
+	az: 'Špatně',
+	cg: 'Zpět k testu',
+	cm: 'Zopakovat tento test',
+	co: 'Odevzdat',
+	bl: 'Správně',
+	cv: 'Načítám testy…',
+	aB: 'Odpovědí si nejsem jistý/á.',
+	bo: F3(
+		function (score, maxScore, percentValue) {
+			return $author$project$Texts$czechPoints(score) + (' z ' + ($author$project$Texts$czechPoints(maxScore) + (((maxScore === 2) ? ' bodu' : ' bodů') + (' (' + ($elm$core$String$fromInt(percentValue) + '\u00A0%)')))));
+		}),
+	aE: 'Řešení',
+	cK: 'Cvičné testy',
+	cM: 'Jsem si jistý/á (políčko nezaškrtnuto)',
+	aG: function (confidence) {
+		if (!confidence) {
+			return ', odpověď s jistotou: ';
+		} else {
+			return ', odpověď bez jistoty: ';
+		}
+	},
+	cN: 'Vyberte test',
+	cP: F2(
+		function (examTitle, questionCount) {
+			return examTitle + (' (' + ($elm$core$String$fromInt(questionCount) + (' ' + (A4($author$project$Texts$czechPlural, questionCount, 'otázka', 'otázky', 'otázek') + ')'))));
+		}),
+	cQ: 'Testy se nepodařilo načíst',
+	aH: '✗ nezaškrtnuto, ale je to správná možnost',
+	cR: function (result) {
+		switch (result.$) {
+			case 0:
+				return 'Test byste složili.';
+			case 1:
+				var bonus = result.a;
+				return 'S ' + ($elm$core$String$fromInt(bonus) + (((bonus === 1) ? ' bonusovým bodem' : ' bonusovými body') + ' za další aktivity byste test složili.'));
+			default:
+				return 'Test byste nesložili ani s maximem ' + ($elm$core$String$fromInt($author$project$Scoring$maxBonus) + ' bonusových bodů.');
+		}
+	},
+	cT: 'Vaše skóre: ',
+	cV: 'Špatná odpověď',
+	cW: 'Zkusit jiný test',
+	cY: function (count) {
+		return 'Neodpověděli jste na ' + ($elm$core$String$fromInt(count) + (' ' + (A4($author$project$Texts$czechPlural, count, 'otázku', 'otázky', 'otázek') + ' s jednou správnou odpovědí. U takových otázek je vždy lepší odpovědět a zaškrtnout „Odpovědí si nejsem jistý/á“, než otázku nechat nevyplněnou. (Tyto otázky nejsou započítané v počtech výše.)')));
+	},
+	bH: F3(
+		function (confidence, count, correctCount) {
+			return 'Odpovědi označené jako ' + (function () {
+				if (!confidence) {
+					return 'jisté';
+				} else {
+					return 'nejisté';
+				}
+			}() + (': ' + ($elm$core$String$fromInt(count) + (', z toho správně ' + ($elm$core$String$fromInt(correctCount) + '.')))));
+		}),
+	c0: function (sections) {
+		return 'Neodpověděli jste na ' + (A2(
+			$elm$core$String$join,
+			' a na ',
+			A2($elm$core$List$map, $author$project$Texts$czechBlankInSection, sections)) + '. Nevyplněná odpověď na takovou otázku se vždy počítá jako špatná.');
+	},
+	c1: $author$project$Texts$czechGradedResult,
+	c8: 'U každé otázky můžete zaškrtnout „Odpovědí si nejsem jistý/á“. Body za otázku:',
+	c9: _List_fromArray(
+		['Odpověď je správná, jen když jsou zaškrtnuté přesně ty správné možnosti. U otázky s více správnými možnostmi musí být každá možnost správně zaškrtnutá, nebo správně nezaškrtnutá. Nevyplněná otázka se hodnotí stejně jako jakákoli jiná odpověď.', 'Odpovídat jako „jistý/á“ se v průměru vyplatí právě tehdy, když je šance, že odpovídáte správně, vyšší než 50 %.', 'Stejně jako u skutečného testu uvidíte výsledky až po odevzdání celého testu.']),
+	bK: function (halfPoints) {
+		return $author$project$Texts$czechDecimalComma(
+			$author$project$Scoring$signedPointsToString(halfPoints));
+	},
+	da: 'Přesto odevzdat',
+	db: 'Správná odpověď',
+	dc: 'Nejsem si jistý/á (políčko zaškrtnuto)',
+	aK: '✓ nezaškrtnuto, špatná možnost',
+	dm: 'Jak se test boduje',
+	aN: function (number) {
+		return 'Otázka ' + $elm$core$String$fromInt(number);
+	},
+	dn: 'Kruh',
+	aP: 'Právě JEDNA možnost je správně.',
+	dp: function (feedback) {
+		switch (feedback) {
+			case 0:
+				return $elm$core$Maybe$Just('Pravděpodobně byste dosáhli lepšího skóre, kdybyste „Odpovědí si nejsem jistý/á“ zaškrtávali častěji.');
+			case 1:
+				return $elm$core$Maybe$Just('Pravděpodobně byste dosáhli lepšího skóre, kdybyste „Odpovědí si nejsem jistý/á“ zaškrtávali méně často.');
+			case 2:
+				return $elm$core$Maybe$Just('Odpovědi označené „nejsem si jistý/á“ byly častěji správně než ty, kterými jste si byli jistí.');
+			case 3:
+				return $elm$core$Maybe$Just('Políčko „Odpovědí si nejsem jistý/á“ jste vzhledem k tomuto bodování používali celkem dobře.');
+			default:
+				return $elm$core$Maybe$Nothing;
+		}
+	},
+	aR: '✗ zaškrtnuto, ale špatně',
+	aS: 'NULA až VŠECHNY možnosti jsou správně.',
+	aT: '✓ zaškrtnuto, správně',
+	aU: function (halfPoints) {
+		return $author$project$Texts$czechDecimalComma(
+			$author$project$Scoring$signedPointsToString(halfPoints)) + (' ' + $author$project$Texts$czechPointsUnit(halfPoints));
+	}
+};
+var $author$project$Texts$englishPlural = F3(
+	function (count, singular, plural) {
+		return (count === 1) ? singular : plural;
+	});
+var $author$project$Texts$englishWithBonus = function (options) {
+	if (!options.b) {
+		return '';
+	} else {
+		var _v1 = options.a;
+		var bonus = _v1.a;
+		var grade = _v1.b;
+		var others = options.b;
+		return ' With at least ' + ($elm$core$String$fromInt(bonus) + (A3($author$project$Texts$englishPlural, bonus, ' bonus point', ' bonus points') + (' you would have reached grade ' + ($author$project$Texts$gradeNumber(grade) + ($elm$core$String$concat(
+			A2(
+				$elm$core$List$map,
+				function (_v2) {
+					var otherBonus = _v2.a;
+					var otherGrade = _v2.b;
+					return ', with at least ' + ($elm$core$String$fromInt(otherBonus) + (' grade ' + $author$project$Texts$gradeNumber(otherGrade)));
+				},
+				others)) + '.')))));
+	}
+};
+var $author$project$Texts$englishGradedResult = function (result) {
+	var _v0 = _Utils_Tuple2(result.bL, result.X);
+	if (!_v0.a.$) {
+		var grade = _v0.a.a;
+		return 'You would have passed with grade ' + ($author$project$Texts$gradeNumber(grade) + ('.' + $author$project$Texts$englishWithBonus(result.X)));
+	} else {
+		if (!_v0.b.b) {
+			var _v1 = _v0.a;
+			return 'You would have failed the exam, even with the maximum of ' + ($elm$core$String$fromInt($author$project$Scoring$maxBonus) + ' bonus points.');
+		} else {
+			var _v2 = _v0.a;
+			return 'Without bonus points you would have failed the exam.' + $author$project$Texts$englishWithBonus(result.X);
+		}
+	}
+};
+var $author$project$Texts$englishBlankInSection = function (_v0) {
+	var title = _v0.a;
+	var numbers = _v0.b;
+	var questionsText = _Utils_ap(
+		A3(
+			$author$project$Texts$englishPlural,
+			$elm$core$List$length(numbers),
+			'question ',
+			'questions '),
+		A2(
+			$elm$core$String$join,
+			', ',
+			A2($elm$core$List$map, $elm$core$String$fromInt, numbers)));
+	if (!title.$) {
+		var sectionTitle = title.a;
+		return questionsText + (' in ' + sectionTitle);
+	} else {
+		return questionsText;
+	}
+};
+var $author$project$Texts$english = {
+	az: 'Wrong',
+	cg: 'Go back',
+	cm: 'Retake this exam',
+	co: 'Submit',
+	bl: 'Correct',
+	cv: 'Loading exams…',
+	aB: 'I am not sure.',
+	bo: F3(
+		function (score, maxScore, percentValue) {
+			return $author$project$Scoring$pointsToString(score) + (' of ' + ($author$project$Scoring$pointsToString(maxScore) + (' points (' + ($elm$core$String$fromInt(percentValue) + '%)'))));
+		}),
+	aE: 'Solution',
+	cK: 'Practice exams',
+	cM: 'Sure (box not ticked)',
+	aG: function (confidence) {
+		if (!confidence) {
+			return ', answered as sure: ';
+		} else {
+			return ', answered as not sure: ';
+		}
+	},
+	cN: 'Choose an exam',
+	cP: F2(
+		function (examTitle, questionCount) {
+			return examTitle + (' (' + ($elm$core$String$fromInt(questionCount) + (A3($author$project$Texts$englishPlural, questionCount, ' question', ' questions') + ')')));
+		}),
+	cQ: 'Could not load the exams',
+	aH: '✗ not ticked, but correct',
+	cR: function (result) {
+		switch (result.$) {
+			case 0:
+				return 'You would have passed the exam.';
+			case 1:
+				var bonus = result.a;
+				return 'With ' + ($elm$core$String$fromInt(bonus) + (A3($author$project$Texts$englishPlural, bonus, ' bonus point', ' bonus points') + ' from extra activities you would have passed.'));
+			default:
+				return 'You would have failed the exam, even with the maximum of ' + ($elm$core$String$fromInt($author$project$Scoring$maxBonus) + ' bonus points.');
+		}
+	},
+	cT: 'Your score: ',
+	cV: 'Answer wrong',
+	cW: 'Try another exam',
+	cY: function (count) {
+		return 'You didn\u0027t answer ' + ($elm$core$String$fromInt(count) + (A3($author$project$Texts$englishPlural, count, ' single-choice question', ' single-choice questions') + '. For single-choice questions it is always better to answer and tick “I am not sure” than to leave the question blank. (These are not included in the counts above.)'));
+	},
+	bH: F3(
+		function (confidence, count, correctCount) {
+			return 'Answers marked ' + (function () {
+				if (!confidence) {
+					return 'sure';
+				} else {
+					return 'not sure';
+				}
+			}() + (': ' + ($elm$core$String$fromInt(count) + (', of which ' + ($elm$core$String$fromInt(correctCount) + ' correct.')))));
+		}),
+	c0: function (sections) {
+		return 'You have not answered ' + (A2(
+			$elm$core$String$join,
+			' and ',
+			A2($elm$core$List$map, $author$project$Texts$englishBlankInSection, sections)) + '. A blank answer to such a question counts always as a wrong answer.');
+	},
+	c1: $author$project$Texts$englishGradedResult,
+	c8: 'For each question you may tick “I am not sure”. Points per question:',
+	c9: _List_fromArray(
+		['An answer is correct only if exactly the right options are ticked. In a question with several correct options, every option must be ticked or left unticked correctly. Leaving a question blank counts as an answer like any other.', 'Answering as “sure” pays off on average exactly when your chance of being right is above 50%.', 'As in the real exam, you see your results only after submitting the whole exam.']),
+	bK: $author$project$Scoring$signedPointsToString,
+	da: 'Submit anyway',
+	db: 'Answer correct',
+	dc: 'Not sure (box ticked)',
+	aK: '✓ not ticked, wrong option',
+	dm: 'How the exam is scored',
+	aN: function (number) {
+		return 'Question ' + $elm$core$String$fromInt(number);
+	},
+	dn: 'Class',
+	aP: 'Exactly ONE option is correct.',
+	dp: function (feedback) {
+		switch (feedback) {
+			case 0:
+				return $elm$core$Maybe$Just('You would probably score better if you ticked “I am not sure” more often.');
+			case 1:
+				return $elm$core$Maybe$Just('You would probably score better if you ticked “I am not sure” less often.');
+			case 2:
+				return $elm$core$Maybe$Just('Your answers marked “not sure” were more often correct than the ones you were sure about.');
+			case 3:
+				return $elm$core$Maybe$Just('Your use of “I am not sure” suited this reasonably scoring well.');
+			default:
+				return $elm$core$Maybe$Nothing;
+		}
+	},
+	aR: '✗ ticked, but wrong',
+	aS: 'ZERO to ALL options are correct.',
+	aT: '✓ ticked, correct',
+	aU: function (halfPoints) {
+		return _Utils_ap(
+			$author$project$Scoring$signedPointsToString(halfPoints),
+			($elm$core$Basics$abs(halfPoints) === 2) ? ' point' : ' points');
+	}
+};
+var $author$project$Texts$forLanguage = function (language) {
+	if (!language) {
+		return $author$project$Texts$english;
+	} else {
+		return $author$project$Texts$czech;
+	}
+};
+var $author$project$Texts$landingHeading = 'Practice exams · Cvičné testy';
+var $author$project$Main$landingView = _List_fromArray(
+	[
+		A2(
+		$elm$html$Html$h1,
+		_List_Nil,
+		_List_fromArray(
+			[
+				$elm$html$Html$text($author$project$Texts$landingHeading)
+			])),
+		A2(
+		$elm$html$Html$ul,
+		_List_fromArray(
+			[
+				$elm$html$Html$Attributes$class('class-choice')
+			]),
+		A2(
+			$elm$core$List$map,
+			function (studentClass) {
+				return A2(
+					$elm$html$Html$li,
+					_List_Nil,
+					_List_fromArray(
+						[
+							$author$project$Main$classLink(studentClass)
+						]));
+			},
+			$author$project$StudentClass$all))
+	]);
+var $author$project$Main$view = function (model) {
+	var _v0 = model.B;
+	if (!_v0.$) {
+		return {
+			a$: _List_fromArray(
+				[
+					A2($elm$html$Html$main_, _List_Nil, $author$project$Main$landingView)
+				]),
+			aq: $author$project$Texts$landingHeading
+		};
+	} else {
+		var studentClass = _v0.a;
+		var state = _v0.b;
+		var language = $author$project$StudentClass$language(studentClass);
+		var texts = $author$project$Texts$forLanguage(language);
+		return {
+			a$: _List_fromArray(
+				[
+					A2(
+					$elm$html$Html$main_,
+					_List_fromArray(
+						[
+							$elm$html$Html$Attributes$lang(
+							$author$project$Texts$htmlLang(language))
+						]),
+					A3($author$project$Main$stateView, texts, studentClass, state))
+				]),
+			aq: texts.cK
+		};
+	}
+};
+var $elm$core$Basics$never = function (_v0) {
+	never:
+	while (true) {
+		var nvr = _v0;
+		var $temp$_v0 = nvr;
+		_v0 = $temp$_v0;
+		continue never;
+	}
+};
 var $elm$core$Task$map = F2(
 	function (func, taskA) {
 		return A2(
@@ -7565,15 +8389,6 @@ var $elm$core$Task$perform = F2(
 		return $elm$core$Task$command(
 			A2($elm$core$Task$map, toMessage, task));
 	});
-var $elm$core$Basics$never = function (_v0) {
-	never:
-	while (true) {
-		var nvr = _v0;
-		var $temp$_v0 = nvr;
-		_v0 = $temp$_v0;
-		continue never;
-	}
-};
 var $elm$browser$Browser$External = function (a) {
 	return {$: 1, a: a};
 };
@@ -7603,7 +8418,7 @@ var $elm$core$String$isEmpty = function (string) {
 };
 var $elm$url$Url$Url = F6(
 	function (protocol, host, port_, path, query, fragment) {
-		return {aK: host, aL: path, aW: port_, aX: query, a6: fragment, a9: protocol};
+		return {a1: host, b$: path, bc: port_, bd: query, bq: fragment, bu: protocol};
 	});
 var $elm$core$String$toInt = _String_toInt;
 var $elm$core$String$contains = _String_contains;
@@ -7709,6 +8524,129 @@ var $elm$url$Url$fromString = function (str) {
 		1,
 		A2($elm$core$String$dropLeft, 8, str)) : $elm$core$Maybe$Nothing);
 };
+var $elm$browser$Browser$Navigation$load = _Browser_load;
+var $author$project$Main$Loaded = F2(
+	function (a, b) {
+		return {$: 2, a: a, b: b};
+	});
+var $elm$browser$Browser$Navigation$pushUrl = _Browser_pushUrl;
+var $elm$url$Url$addPort = F2(
+	function (maybePort, starter) {
+		if (maybePort.$ === 1) {
+			return starter;
+		} else {
+			var port_ = maybePort.a;
+			return starter + (':' + $elm$core$String$fromInt(port_));
+		}
+	});
+var $elm$url$Url$addPrefixed = F3(
+	function (prefix, maybeSegment, starter) {
+		if (maybeSegment.$ === 1) {
+			return starter;
+		} else {
+			var segment = maybeSegment.a;
+			return _Utils_ap(
+				starter,
+				_Utils_ap(prefix, segment));
+		}
+	});
+var $elm$url$Url$toString = function (url) {
+	var http = function () {
+		var _v0 = url.bu;
+		if (!_v0) {
+			return 'http://';
+		} else {
+			return 'https://';
+		}
+	}();
+	return A3(
+		$elm$url$Url$addPrefixed,
+		'#',
+		url.bq,
+		A3(
+			$elm$url$Url$addPrefixed,
+			'?',
+			url.bd,
+			_Utils_ap(
+				A2(
+					$elm$url$Url$addPort,
+					url.bc,
+					_Utils_ap(http, url.a1)),
+				url.b$)));
+};
+var $author$project$Main$Start = {$: 0};
+var $author$project$Attempt$start = function (exam) {
+	return {ao: exam, ai: $elm$core$Dict$empty};
+};
+var $author$project$Main$Taking = F2(
+	function (a, b) {
+		return {$: 1, a: a, b: b};
+	});
+var $elm$core$Set$remove = F2(
+	function (key, _v0) {
+		var dict = _v0;
+		return A2($elm$core$Dict$remove, key, dict);
+	});
+var $elm$core$Dict$singleton = F2(
+	function (key, value) {
+		return A5($elm$core$Dict$RBNode_elm_builtin, 1, key, value, $elm$core$Dict$RBEmpty_elm_builtin, $elm$core$Dict$RBEmpty_elm_builtin);
+	});
+var $elm$core$Set$singleton = function (key) {
+	return A2($elm$core$Dict$singleton, key, 0);
+};
+var $author$project$Scoring$setTick = F4(
+	function (questionType, index, isTicked, response) {
+		var ticked = function () {
+			var _v0 = _Utils_Tuple2(questionType, isTicked);
+			if (_v0.b) {
+				if (!_v0.a) {
+					var _v1 = _v0.a;
+					return $elm$core$Set$singleton(index);
+				} else {
+					var _v2 = _v0.a;
+					return A2($elm$core$Set$insert, index, response.P);
+				}
+			} else {
+				return A2($elm$core$Set$remove, index, response.P);
+			}
+		}();
+		return _Utils_update(
+			response,
+			{P: ticked});
+	});
+var $author$project$Attempt$updateResponse = F3(
+	function (id, change, attempt) {
+		return _Utils_update(
+			attempt,
+			{
+				ai: A3(
+					$elm$core$Dict$insert,
+					id,
+					change(
+						A2($author$project$Attempt$responseFor, id, attempt)),
+					attempt.ai)
+			});
+	});
+var $author$project$Attempt$setTick = F4(
+	function (id, choiceIndex, isTicked, attempt) {
+		var _v0 = A2($author$project$Attempt$questionWithId, id, attempt);
+		if (!_v0.$) {
+			var question = _v0.a;
+			return A3(
+				$author$project$Attempt$updateResponse,
+				id,
+				A3($author$project$Scoring$setTick, question.bJ, choiceIndex, isTicked),
+				attempt);
+		} else {
+			return attempt;
+		}
+	});
+var $author$project$Main$Answering = 0;
+var $author$project$Main$Submitted = function (a) {
+	return {$: 2, a: a};
+};
+var $author$project$Main$Confirming = 1;
+var $author$project$Main$NoOp = {$: 11};
 var $elm$browser$Browser$Dom$setViewport = _Browser_setViewport;
 var $author$project$Main$scrollToTop = A2(
 	$elm$core$Task$perform,
@@ -7717,14 +8655,14 @@ var $author$project$Main$scrollToTop = A2(
 	},
 	A2($elm$browser$Browser$Dom$setViewport, 0, 0));
 var $author$project$Attempt$setConfidence = F3(
-	function (number, confidence, attempt) {
+	function (id, confidence, attempt) {
 		return A3(
 			$author$project$Attempt$updateResponse,
-			number,
+			id,
 			function (response) {
 				return _Utils_update(
 					response,
-					{ck: confidence});
+					{cO: confidence});
 			},
 			attempt);
 	});
@@ -7734,7 +8672,7 @@ var $author$project$Main$updatePage = F2(
 		_v0$8:
 		while (true) {
 			switch (_v0.a.$) {
-				case 1:
+				case 3:
 					if (!_v0.b.$) {
 						var exam = _v0.a.a;
 						var _v1 = _v0.b;
@@ -7747,10 +8685,10 @@ var $author$project$Main$updatePage = F2(
 					} else {
 						break _v0$8;
 					}
-				case 2:
+				case 4:
 					if (_v0.b.$ === 1) {
 						var _v2 = _v0.a;
-						var number = _v2.a;
+						var id = _v2.a;
 						var choiceIndex = _v2.b;
 						var isTicked = _v2.c;
 						var _v3 = _v0.b;
@@ -7759,16 +8697,16 @@ var $author$project$Main$updatePage = F2(
 						return _Utils_Tuple2(
 							A2(
 								$author$project$Main$Taking,
-								A4($author$project$Attempt$setTick, number, choiceIndex, isTicked, attempt),
+								A4($author$project$Attempt$setTick, id, choiceIndex, isTicked, attempt),
 								stage),
 							$elm$core$Platform$Cmd$none);
 					} else {
 						break _v0$8;
 					}
-				case 3:
+				case 5:
 					if (_v0.b.$ === 1) {
 						var _v4 = _v0.a;
-						var number = _v4.a;
+						var id = _v4.a;
 						var confidence = _v4.b;
 						var _v5 = _v0.b;
 						var attempt = _v5.a;
@@ -7776,19 +8714,19 @@ var $author$project$Main$updatePage = F2(
 						return _Utils_Tuple2(
 							A2(
 								$author$project$Main$Taking,
-								A3($author$project$Attempt$setConfidence, number, confidence, attempt),
+								A3($author$project$Attempt$setConfidence, id, confidence, attempt),
 								stage),
 							$elm$core$Platform$Cmd$none);
 					} else {
 						break _v0$8;
 					}
-				case 4:
+				case 6:
 					if (_v0.b.$ === 1) {
 						var _v6 = _v0.a;
 						var _v7 = _v0.b;
 						var attempt = _v7.a;
 						return $elm$core$List$isEmpty(
-							$author$project$Attempt$blankSingleChoiceNumbers(attempt)) ? _Utils_Tuple2(
+							$author$project$Attempt$blankSingleChoice(attempt)) ? _Utils_Tuple2(
 							$author$project$Main$Submitted(attempt),
 							$author$project$Main$scrollToTop) : _Utils_Tuple2(
 							A2($author$project$Main$Taking, attempt, 1),
@@ -7796,7 +8734,7 @@ var $author$project$Main$updatePage = F2(
 					} else {
 						break _v0$8;
 					}
-				case 5:
+				case 7:
 					if (_v0.b.$ === 1) {
 						var _v8 = _v0.a;
 						var _v9 = _v0.b;
@@ -7807,7 +8745,7 @@ var $author$project$Main$updatePage = F2(
 					} else {
 						break _v0$8;
 					}
-				case 6:
+				case 8:
 					if (_v0.b.$ === 1) {
 						var _v10 = _v0.a;
 						var _v11 = _v0.b;
@@ -7818,20 +8756,20 @@ var $author$project$Main$updatePage = F2(
 					} else {
 						break _v0$8;
 					}
-				case 8:
+				case 10:
 					if (_v0.b.$ === 2) {
 						var _v12 = _v0.a;
 						var attempt = _v0.b.a;
 						return _Utils_Tuple2(
 							A2(
 								$author$project$Main$Taking,
-								$author$project$Attempt$start(attempt.aq),
+								$author$project$Attempt$start(attempt.ao),
 								0),
 							$author$project$Main$scrollToTop);
 					} else {
 						break _v0$8;
 					}
-				case 7:
+				case 9:
 					var _v13 = _v0.a;
 					return _Utils_Tuple2($author$project$Main$Start, $author$project$Main$scrollToTop);
 				default:
@@ -7840,6 +8778,9 @@ var $author$project$Main$updatePage = F2(
 		}
 		return _Utils_Tuple2(page, $elm$core$Platform$Cmd$none);
 	});
+var $author$project$Main$Failed = function (a) {
+	return {$: 1, a: a};
+};
 var $elm$json$Json$Decode$decodeString = _Json_runOnString;
 var $author$project$Exam$errorToStringAt = F2(
 	function (path, error) {
@@ -7883,7 +8824,7 @@ var $author$project$Exam$errorToString = function (error) {
 var $elm$json$Json$Decode$int = _Json_decodeInt;
 var $elm$json$Json$Decode$andThen = _Json_andThen;
 var $elm$json$Json$Decode$fail = _Json_fail;
-var $author$project$Exam$supportedFormatVersion = 1;
+var $author$project$Exam$supportedFormatVersion = 3;
 var $author$project$Exam$checkFormatVersion = function (version) {
 	return _Utils_eq(version, $author$project$Exam$supportedFormatVersion) ? $elm$json$Json$Decode$succeed(0) : $elm$json$Json$Decode$fail(
 		'This app reads exams.json format version ' + ($elm$core$String$fromInt($author$project$Exam$supportedFormatVersion) + (', but the file has version ' + ($elm$core$String$fromInt(version) + '.'))));
@@ -7892,11 +8833,11 @@ var $elm$json$Json$Decode$map3 = _Json_map3;
 var $elm$json$Json$Decode$string = _Json_decodeString;
 var $author$project$Exam$ExamSet = F3(
 	function (title, generated, exams) {
-		return {bJ: exams, bN: title, ce: generated};
+		return {b6: exams, aq: title, cG: generated};
 	});
-var $author$project$Exam$Exam = F2(
-	function (id, questions) {
-		return {bs: id, ci: questions};
+var $author$project$Exam$Exam = F3(
+	function (id, title, sections) {
+		return {aX: id, aq: title, ah: sections};
 	});
 var $elm$json$Json$Decode$list = _Json_decodeList;
 var $author$project$Exam$nonEmptyList = F2(
@@ -7908,10 +8849,9 @@ var $author$project$Exam$nonEmptyList = F2(
 			},
 			$elm$json$Json$Decode$list(itemDecoder));
 	});
-var $elm$json$Json$Decode$map7 = _Json_map7;
-var $author$project$Exam$Question = F7(
-	function (position, file, name, questionType, stem, choices, solution) {
-		return {aJ: file, bA: name, bF: stem, am: choices, cc: position, ax: solution, bl: questionType};
+var $author$project$Exam$Section = F2(
+	function (title, questions) {
+		return {aq: title, bD: questions};
 	});
 var $elm$json$Json$Decode$null = _Json_decodeNull;
 var $elm$json$Json$Decode$oneOf = _Json_oneOf;
@@ -7923,24 +8863,29 @@ var $elm$json$Json$Decode$nullable = function (decoder) {
 				A2($elm$json$Json$Decode$map, $elm$core$Maybe$Just, decoder)
 			]));
 };
+var $elm$json$Json$Decode$map7 = _Json_map7;
+var $author$project$Exam$Question = F7(
+	function (position, file, name, questionType, stem, choices, solution) {
+		return {a0: file, bY: name, b2: stem, as: choices, cE: position, aE: solution, bJ: questionType};
+	});
 var $elm$core$Basics$neq = _Utils_notEqual;
 var $author$project$Exam$questionProblem = function (question) {
 	var explanationCount = $elm$core$List$length(
 		A2(
 			$elm$core$List$filterMap,
 			function ($) {
-				return $.ax;
+				return $.aE;
 			},
-			question.am));
+			question.as));
 	var correctCount = $elm$core$List$length(
 		A2(
 			$elm$core$List$filter,
 			function ($) {
-				return $.a2;
+				return $.bl;
 			},
-			question.am));
-	var choiceCount = $elm$core$List$length(question.am);
-	return (!choiceCount) ? $elm$core$Maybe$Just('it has no choices.') : (((!question.bl) && (correctCount !== 1)) ? $elm$core$Maybe$Just(
+			question.as));
+	var choiceCount = $elm$core$List$length(question.as);
+	return (!choiceCount) ? $elm$core$Maybe$Just('it has no choices.') : (((!question.bJ) && (correctCount !== 1)) ? $elm$core$Maybe$Just(
 		'a single-choice question must have exactly one correct choice, but it has ' + ($elm$core$String$fromInt(correctCount) + '.')) : (((!(!explanationCount)) && (!_Utils_eq(explanationCount, choiceCount))) ? $elm$core$Maybe$Just(
 		'either every choice must have an explanation or none, but ' + ($elm$core$String$fromInt(explanationCount) + (' of ' + ($elm$core$String$fromInt(choiceCount) + ' have one.')))) : $elm$core$Maybe$Nothing));
 };
@@ -7950,12 +8895,12 @@ var $author$project$Exam$checkQuestion = function (question) {
 		return $elm$json$Json$Decode$succeed(question);
 	} else {
 		var problem = _v0.a;
-		return $elm$json$Json$Decode$fail('Question from exercise \u0022' + (question.aJ + ('\u0022: ' + problem)));
+		return $elm$json$Json$Decode$fail('Question from exercise \u0022' + (question.a0 + ('\u0022: ' + problem)));
 	}
 };
 var $author$project$Exam$Choice = F3(
 	function (text, correct, solution) {
-		return {bG: text, a2: correct, ax: solution};
+		return {b3: text, bl: correct, aE: solution};
 	});
 var $author$project$Exam$choiceDecoder = A4(
 	$elm$json$Json$Decode$map3,
@@ -8002,14 +8947,41 @@ var $author$project$Exam$questionDecoder = A2(
 			$elm$json$Json$Decode$field,
 			'solution',
 			$elm$json$Json$Decode$nullable($elm$json$Json$Decode$string))));
-var $author$project$Exam$examDecoder = A3(
+var $author$project$Exam$sectionDecoder = A3(
 	$elm$json$Json$Decode$map2,
-	$author$project$Exam$Exam,
-	A2($elm$json$Json$Decode$field, 'id', $elm$json$Json$Decode$string),
+	$author$project$Exam$Section,
+	A2(
+		$elm$json$Json$Decode$field,
+		'title',
+		$elm$json$Json$Decode$nullable($elm$json$Json$Decode$string)),
 	A2(
 		$elm$json$Json$Decode$field,
 		'questions',
-		A2($author$project$Exam$nonEmptyList, 'An exam has no questions.', $author$project$Exam$questionDecoder)));
+		A2($author$project$Exam$nonEmptyList, 'A section has no questions.', $author$project$Exam$questionDecoder)));
+var $author$project$Exam$checkSectionTitles = function (exam) {
+	var untitled = A2(
+		$elm$core$List$filter,
+		function (section) {
+			return _Utils_eq(section.aq, $elm$core$Maybe$Nothing);
+		},
+		exam.ah);
+	return (($elm$core$List$length(exam.ah) > 1) && (!$elm$core$List$isEmpty(untitled))) ? $elm$json$Json$Decode$fail(
+		'Exam \u0022' + (exam.aX + ('\u0022 has ' + ($elm$core$String$fromInt(
+			$elm$core$List$length(exam.ah)) + (' sections, so every section needs a title, but ' + ($elm$core$String$fromInt(
+			$elm$core$List$length(untitled)) + ' have none.')))))) : $elm$json$Json$Decode$succeed(exam);
+};
+var $author$project$Exam$examDecoder = A2(
+	$elm$json$Json$Decode$andThen,
+	$author$project$Exam$checkSectionTitles,
+	A4(
+		$elm$json$Json$Decode$map3,
+		$author$project$Exam$Exam,
+		A2($elm$json$Json$Decode$field, 'id', $elm$json$Json$Decode$string),
+		A2($elm$json$Json$Decode$field, 'title', $elm$json$Json$Decode$string),
+		A2(
+			$elm$json$Json$Decode$field,
+			'sections',
+			A2($author$project$Exam$nonEmptyList, 'An exam has no sections.', $author$project$Exam$sectionDecoder))));
 var $author$project$Exam$examSetFieldsDecoder = A4(
 	$elm$json$Json$Decode$map3,
 	$author$project$Exam$ExamSet,
@@ -8028,70 +9000,147 @@ var $author$project$Exam$examSetDecoder = A2(
 		$elm$json$Json$Decode$andThen,
 		$author$project$Exam$checkFormatVersion,
 		A2($elm$json$Json$Decode$field, 'formatVersion', $elm$json$Json$Decode$int)));
-var $author$project$Main$httpErrorToString = function (error) {
-	switch (error.$) {
-		case 0:
-			var url = error.a;
-			return 'Bad URL: ' + url;
-		case 1:
-			return 'Loading exams.json timed out.';
-		case 2:
-			return 'Network error while loading exams.json.';
-		case 3:
-			var status = error.a;
-			return 'Could not load exams.json (HTTP status ' + ($elm$core$String$fromInt(status) + ').');
-		default:
-			var message = error.a;
-			return 'Unexpected response when loading exams.json: ' + message;
+var $author$project$Main$httpErrorToString = F2(
+	function (file, error) {
+		switch (error.$) {
+			case 0:
+				var url = error.a;
+				return 'Bad URL: ' + url;
+			case 1:
+				return 'Loading ' + (file + ' timed out.');
+			case 2:
+				return 'Network error while loading ' + (file + '.');
+			case 3:
+				var status = error.a;
+				return 'Could not load ' + (file + (' (HTTP status ' + ($elm$core$String$fromInt(status) + ').')));
+			default:
+				var message = error.a;
+				return 'Unexpected response when loading ' + (file + (': ' + message));
+		}
+	});
+var $author$project$Main$loadedState = F2(
+	function (studentClass, result) {
+		var file = $author$project$StudentClass$examsFile(studentClass);
+		if (!result.$) {
+			var text = result.a;
+			var _v1 = A2($elm$json$Json$Decode$decodeString, $author$project$Exam$examSetDecoder, text);
+			if (!_v1.$) {
+				var examSet = _v1.a;
+				return A2($author$project$Main$Loaded, examSet, $author$project$Main$Start);
+			} else {
+				var error = _v1.a;
+				return $author$project$Main$Failed(
+					file + (' is not valid.\u000A\u000A' + $author$project$Exam$errorToString(error)));
+			}
+		} else {
+			var error = result.a;
+			return $author$project$Main$Failed(
+				A2($author$project$Main$httpErrorToString, file, error));
+		}
+	});
+var $author$project$Main$currentClass = function (app) {
+	if (!app.$) {
+		return $elm$core$Maybe$Nothing;
+	} else {
+		var studentClass = app.a;
+		return $elm$core$Maybe$Just(studentClass);
 	}
 };
 var $author$project$Main$update = F2(
 	function (msg, model) {
-		if (model.$ === 2) {
-			var examSet = model.a;
-			var page = model.b;
-			var _v1 = A2($author$project$Main$updatePage, msg, page);
-			var newPage = _v1.a;
-			var cmd = _v1.b;
-			return _Utils_Tuple2(
-				A2($author$project$Main$Loaded, examSet, newPage),
-				cmd);
-		} else {
-			if (!msg.$) {
+		switch (msg.$) {
+			case 0:
 				if (!msg.a.$) {
-					var text = msg.a.a;
-					var _v3 = A2($elm$json$Json$Decode$decodeString, $author$project$Exam$examSetDecoder, text);
-					if (!_v3.$) {
-						var examSet = _v3.a;
-						return _Utils_Tuple2(
-							A2($author$project$Main$Loaded, examSet, $author$project$Main$Start),
-							$elm$core$Platform$Cmd$none);
-					} else {
-						var error = _v3.a;
-						return _Utils_Tuple2(
-							$author$project$Main$Failed(
-								'exams.json is not valid.\u000A\u000A' + $author$project$Exam$errorToString(error)),
-							$elm$core$Platform$Cmd$none);
-					}
-				} else {
-					var error = msg.a.a;
+					var url = msg.a.a;
 					return _Utils_Tuple2(
-						$author$project$Main$Failed(
-							$author$project$Main$httpErrorToString(error)),
-						$elm$core$Platform$Cmd$none);
+						model,
+						A2(
+							$elm$browser$Browser$Navigation$pushUrl,
+							model.aL,
+							$elm$url$Url$toString(url)));
+				} else {
+					var href = msg.a.a;
+					return _Utils_Tuple2(
+						model,
+						$elm$browser$Browser$Navigation$load(href));
 				}
-			} else {
-				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
-			}
+			case 1:
+				var url = msg.a;
+				if (_Utils_eq(
+					$author$project$StudentClass$fromUrl(url),
+					$author$project$Main$currentClass(model.B))) {
+					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+				} else {
+					var _v1 = $author$project$Main$appForClass(
+						$author$project$StudentClass$fromUrl(url));
+					var app = _v1.a;
+					var cmd = _v1.b;
+					return _Utils_Tuple2(
+						_Utils_update(
+							model,
+							{B: app}),
+						cmd);
+				}
+			case 2:
+				var studentClass = msg.a;
+				var result = msg.b;
+				var _v2 = model.B;
+				if ((_v2.$ === 1) && (!_v2.b.$)) {
+					var current = _v2.a;
+					var _v3 = _v2.b;
+					return _Utils_eq(studentClass, current) ? _Utils_Tuple2(
+						_Utils_update(
+							model,
+							{
+								B: A2(
+									$author$project$Main$InClass,
+									current,
+									A2($author$project$Main$loadedState, studentClass, result))
+							}),
+						$elm$core$Platform$Cmd$none) : _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+				} else {
+					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+				}
+			default:
+				var _v4 = model.B;
+				if ((_v4.$ === 1) && (_v4.b.$ === 2)) {
+					var studentClass = _v4.a;
+					var _v5 = _v4.b;
+					var examSet = _v5.a;
+					var page = _v5.b;
+					var _v6 = A2($author$project$Main$updatePage, msg, page);
+					var newPage = _v6.a;
+					var cmd = _v6.b;
+					return _Utils_Tuple2(
+						_Utils_update(
+							model,
+							{
+								B: A2(
+									$author$project$Main$InClass,
+									studentClass,
+									A2($author$project$Main$Loaded, examSet, newPage))
+							}),
+						cmd);
+				} else {
+					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+				}
 		}
 	});
-var $elm$browser$Browser$element = _Browser_element;
-var $author$project$Main$main = $elm$browser$Browser$element(
+var $author$project$Main$UrlChanged = function (a) {
+	return {$: 1, a: a};
+};
+var $author$project$Main$LinkClicked = function (a) {
+	return {$: 0, a: a};
+};
+var $elm$browser$Browser$application = _Browser_application;
+var $author$project$Main$main = $elm$browser$Browser$application(
 	{
-		bx: $author$project$Main$init,
-		bH: $author$project$Main$view,
-		b0: $author$project$Main$update,
-		cB: function (_v0) {
+		bV: $author$project$Main$init,
+		b4: $author$project$Main$view,
+		cr: $author$project$Main$update,
+		cZ: $author$project$Main$UrlChanged,
+		c7: $author$project$Main$LinkClicked,
+		dh: function (_v0) {
 			return $elm$core$Platform$Sub$none;
 		}
 	});

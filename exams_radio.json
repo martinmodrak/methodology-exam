@@ -1,0 +1,859 @@
+{
+  "formatVersion": 3,
+  "title": "Cvičné testy",
+  "generated": "2026-12-05T00:38:49+0000",
+  "exams": [
+    {
+      "id": "exam-01",
+      "title": "Mini verze",
+      "sections": [
+        {
+          "title": "A1 - Věda",
+          "questions": [
+            {
+              "position": 1,
+              "file": "a-veda/baseline_institucionalni-financovani",
+              "name": "baseline-institucionalni",
+              "type": "schoice",
+              "question": "Přidělení finančních prostředků vědecké instituci na obecné užití bez závazku ke konkrétním cílům označujeme jako:",
+              "choices": [
+                {
+                  "text": "Institucionální financování",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Grantové financování",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Volné financování",
+                  "correct": false,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 2,
+              "file": "a-veda/baseline_expression-of-concern",
+              "name": "baseline-expression-of-concern",
+              "type": "schoice",
+              "question": "“Expression of concern” je:",
+              "choices": [
+                {
+                  "text": "Neoficiální vyjádření ochoty podílet se na recenzním řízení článku.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Oficiální oznámení o zatím neprokázaném podezření na neplatnost či jiný zásadní problém publikovaného článku.",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Neoficiální blog zabývající se problémy ve vědě.",
+                  "correct": false,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 3,
+              "file": "a-veda/easy_bik-manipulace",
+              "name": "bik-manipulace",
+              "type": "schoice",
+              "question": "Jaká část článků v biologii/biomedicíně obsahuje dle Elizabeth Bik obrázky, které jsou jasně problematické (například obsahují duplikované části v místech, kde by duplikace měly být vyloučeny)?",
+              "choices": [
+                {
+                  "text": "Zhruba 27%",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Zhruba 4%",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Zhruba 0.6%",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Zhruba 0.01%",
+                  "correct": false,
+                  "solution": null
+                }
+              ],
+              "solution": "Ano, jsou to skutečně skoro 4% z toho alespoň polovina (tj. cca 2% všech článků) vykazuje znaky úmyslné manipulace . Zdroj: https://journals.asm.org/doi/10.1128/mBio.00809-16"
+            }
+          ]
+        },
+        {
+          "title": "A2 - Statistika",
+          "questions": [
+            {
+              "position": 4,
+              "file": "b-statistika/baseline_falsifikace-v-med-vyzkumu",
+              "name": "baseline-falsifikace-v-med-vyzkumu",
+              "type": "schoice",
+              "question": "V čem je největší rozdíl mezi falsifikací prováděnou v běžném medicínském výzkumu a vědeckou metodou dle Poppera?",
+              "choices": [
+                {
+                  "text": "V medicínském výzkumu často zamítáme hypotézy, které ve skutečnosti platí a není to považováno za problém",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "V medicínském výzkumu je nastaven přísnější limit pro falsifikaci hypotézy než doporučuje Popper",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "V medicínském výzkumu se často pokoušíme zamítnout hypotézu, která nás sama o sobě nezajímá (např. “mezi skupinami není rozdíl”) a z úspěšného zamítnutí vyvozujeme úspěch léčiva/metody/…",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 5,
+              "file": "b-statistika/baseline_ci",
+              "name": "baseline-ci",
+              "type": "schoice",
+              "question": "<p>Jak můžeme interpretovat 95% konfidenční interval (CI) prakticky?<\/p>\n<p><em>Jde o zjednodušující formulaci zmíněnou na přednášce, žádná z možností níže není přesná technická definice CI. Předpokládáme, že máme model dobře odpovídající realitě.<\/em><\/p>",
+              "choices": [
+                {
+                  "text": "Rozpětí hodnot, které nemůžeme ignorovat, když interpretujeme velikost efektu (či jiné měřené veličiny).",
+                  "correct": true,
+                  "solution": "Ano, toto je správná praktická interpretace (ač není technicky zcela správně)."
+                },
+                {
+                  "text": "Rozpětí velikostí efektu kompatibilních s nulovou hypotézou.",
+                  "correct": false,
+                  "solution": "Ne, toto je jen směs slov bez jasného významu."
+                },
+                {
+                  "text": "Rozsah hodnot, které je vhodné ignorovat při interpretaci nulové hypotézy.",
+                  "correct": false,
+                  "solution": "Ne, toto je jen směs slov bez jasného významu."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 6,
+              "file": "b-statistika/easy_ci-interpret",
+              "name": "easy-ci",
+              "type": "mchoice",
+              "question": "V dobře provedené randomizované klinické studii nám vyšlo, že 95% konfidenční interval pro změnu hladiny cholesterolu v procentech mezi léčenou a kontrolní skupinou je (-5%, +6%).\nCo z toho můžeme vyvodit s VELKOU PRAVDĚPODOBNOSTÍ (technicky: připustíme-li 5% riziko chybného závěru)?",
+              "choices": [
+                {
+                  "text": "Mezi skupinami NENÍ ŽÁDNÝ rozdíl.",
+                  "correct": false,
+                  "solution": "Ne. V tomto případě jsou data konzistentní s žádným rozdílem. Ale situaci, že není skutečně žádný rozdíl nemůžeme z dat nikdy zcela potvrdit - někdy se můžeme dobrat toho, že rozdíl nemůže být velký, ale kdykoliv jsou data konzistentní s tím, že není rozdíl, tak také nemůžeme vyloučit rozdíl, který je strašně malý, ale nenulový."
+                },
+                {
+                  "text": "V léčené skupině došlo ke ZVÝŠENÍ hladiny cholesterolu oproti kontrolní skupině.",
+                  "correct": false,
+                  "solution": "Ptáme se, zda konfidenční interval obsahuje POUZE hodnoty odpovídající ZVÝŠENÍ, tj. pouze kladné změny v procentech. Zde je odpověď ne."
+                },
+                {
+                  "text": "Můžeme VYLOUČIT NÁRŮST hladiny cholesterolu v léčené skupině o 150% nebo více oproti kontrolní skupině.",
+                  "correct": true,
+                  "solution": "Ptáme se, zda všechny hodnoty větší než +150% leží MIMO konfidenční interval a lze je tedy vyloučit. Zde je odpověď ano."
+                }
+              ],
+              "solution": "<p>Celkově zde jde o Popperovskou interpretaci konfidenčního intervalu - vše, co je mimo konfidenční interval můžeme s velkou pravděpodobností vyloučit.\nV tomto případě jde o úzký konfidenční interval zahrnující drobné zlepšení i drobné zhoršení a tudíž víme, že rozdíl mezi skupinami nemůže být velký.<\/p>\n<p>Jak přeložit jednotlivá tvrzení do řeči konfidenčních intervalů?<\/p>"
+            }
+          ]
+        },
+        {
+          "title": "B - Bioinformatika a umělá inteligence",
+          "questions": [
+            {
+              "position": 7,
+              "file": "c-bioinfo/baseline_cluster",
+              "name": "baseline-cluster",
+              "type": "schoice",
+              "question": "V kontextu strojového učení termínem <em>cluster (shluk)<\/em> rozumíme:",
+              "choices": [
+                {
+                  "text": "Kombinace více příbuzných metod v jednom predikčním/klasifikačním modelu.",
+                  "correct": false,
+                  "solution": "Ne, o tomto jsme se na přednášce nebavili, ale označovalo by se to jako “ensemble”"
+                },
+                {
+                  "text": "Několik datových sad, které jsou vždy zpracovávány dohromady.",
+                  "correct": false,
+                  "solution": "Ne, pro toto neexistuje žádné označení (a ani opodstatnění)"
+                },
+                {
+                  "text": "Skupina datových bodů, které si jsou v nějakém smyslu blízké.",
+                  "correct": true,
+                  "solution": "Ano"
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 8,
+              "file": "c-bioinfo/easy_redukce-dimenzionality",
+              "name": "redukce-dimensionality",
+              "type": "mchoice",
+              "question": "O redukci dimenzionality lze obecně říci:",
+              "choices": [
+                {
+                  "text": "Je přikladem supervised (učení s učitelem) analýzy dat",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Je vhodná pro exploraci dat",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Používá se tam, kde je potřeba vidět strukturu/variabilitu dat v jediném obrázku",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": "Redukce dimenzionality je metoda učení bez učitele užitečná pro exploraci, porovnání a vizualizaci dat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exam-02",
+      "title": "Celá písemka",
+      "sections": [
+        {
+          "title": "A1 - Věda",
+          "questions": [
+            {
+              "position": 1,
+              "file": "exercises/a-veda/baseline_impakt-faktor",
+              "name": "baseline-impakt-faktor",
+              "type": "schoice",
+              "question": "Impakt faktor je přibližně roven:",
+              "choices": [
+                {
+                  "text": "Průměrnému počtu citací konkrétního článku za rok v rámci sledovaného dané období",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Průměrnému počtu citací článků konkrétního autora za dané období.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Průměrnému počtu citací článků konkrétního časopisu za dané období.",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": "<p>Zde jde hlavně o to si uvědomit, že impakt faktor je metrika přiřazovaná článkům.<\/p>\n<p>Ač lze v principu počítat impakt faktor libovolné skupiny článků, impakt\nfaktor je téměř výlučně přiřazován časopisům a je zhruba průměrem počtu citací\njednotlivých článků. Impakt faktor, který je běžně přiřazován časopisům (hodnocen firmou Clarivate) ale není přesně průměrem: přesnější popis je, že jde o podíl\npočtu citací celého obsahu časopisu děleno počtem “skutečných článků” (poměrně vágně definováno), tj. například\neditorialy nebo krátké komentáře se nemusí počítat do jmenovatele, ale pokud jsou citovány,\ntak jejich citace jsou součástí čitatele.<\/p>"
+            },
+            {
+              "position": 2,
+              "file": "exercises/a-veda/baseline_peer-review",
+              "name": "baseline-peer-review",
+              "type": "schoice",
+              "question": "Peer review (recenzní řízení) článku je:",
+              "choices": [
+                {
+                  "text": "Decentralizovaný systém (blockchain) zajišťující důvěryhodnost a dostupnost vědeckých dat obsažených v článku.",
+                  "correct": false,
+                  "solution": "Ne, technologie blockchain není u vědeckého publikování nijak využívána (a blockchain s uvedenými vlastnostmi pravděpdobně nelze vytvořit)"
+                },
+                {
+                  "text": "Zhodnocení článku vědci z daného oboru, nejčastěji pro posouzení zda má být článek publikován ve vědeckém časopise.",
+                  "correct": true,
+                  "solution": "Ano."
+                },
+                {
+                  "text": "Veřejná diskuze o článku vedená mezi zástupci relevantních vědeckých společností a organizací.",
+                  "correct": false,
+                  "solution": "Ne, nic takového se systematicky neděje."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 3,
+              "file": "exercises/a-veda/baseline_vedecke-role-inv",
+              "name": "baseline-vedecke-role-inv",
+              "type": "schoice",
+              "question": "V kontextu vědy je pracovník, který se podílí na provedení experimentů, ale typicky ne na jejich designu či na vědeckých publikacích označován:",
+              "choices": [
+                {
+                  "text": "laborant",
+                  "correct": true,
+                  "solution": "Ano"
+                },
+                {
+                  "text": "doktorand",
+                  "correct": false,
+                  "solution": "Ne, doktorand je student s již ukončeným vysokoškolským vzděláním směřující k vědecké kariéře/vědeckému vzdělání. A PhD student is not expected to perform research completely independently and is supervised by an advisor"
+                },
+                {
+                  "text": "principal investigator",
+                  "correct": false,
+                  "solution": "Ne, principal investigator je vedoucí vědeckého týmu"
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 4,
+              "file": "exercises/a-veda/baseline_grantove-financovani",
+              "name": "baseline-granty",
+              "type": "schoice",
+              "question": "Přidělení finančních prostředků vědecké instituci na konkrétní, časově omezený projekt s přislíbením konkrétních výstupů označujeme jako:",
+              "choices": [
+                {
+                  "text": "Outcome-driven financování",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Grantové financování",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Institucionální financování",
+                  "correct": false,
+                  "solution": null
+                }
+              ],
+              "solution": "Přestože jsme zvyklí mluvit o vědci jako o žadateli o grant, peníze ve všech běžných grantových programech jsou přiděleny instituci, která žadatele zaměstnává."
+            },
+            {
+              "position": 5,
+              "file": "exercises/a-veda/baseline_preprint",
+              "name": "baseline-preprint",
+              "type": "schoice",
+              "question": "Preprint je:",
+              "choices": [
+                {
+                  "text": "Označení pro fázi vědeckého procesu mezi dokončením experimentů a jejich sepsáním do vědeckého článku.",
+                  "correct": false,
+                  "solution": "Ne, tato fáze žádný ustálený název nemá."
+                },
+                {
+                  "text": "Označení pro články vydané v internetové verzi časopisu, které ale ještě nebyly zveřejněny v tištěné verzi časopisu.",
+                  "correct": false,
+                  "solution": "Ne, to je verze, která již prošla recenzním řízením, označuje se často jako “early access”, ale tento termín není úplně ustálen."
+                },
+                {
+                  "text": "Verze vědeckého článku zveřejněná na internetu, která neprošla recenzním řízením v časopise.",
+                  "correct": true,
+                  "solution": "Ano."
+                }
+              ],
+              "solution": "Pro preprinty je definující vlastností, že jde o články, které ještě nemusely projít recenzním řízením.\nNěkdy jsou na preprintové servery nahrávány i verze článků po recenzním řízení, jako další, často snáze dostupná kopie článku, ale pak již nejde o preprint v běžně používaném smysl toho slova (občas se používá výraz “author version” aby se zdůraznilo, že tato verze typicky nemá formátování a další drobné úpravy od vydavatele)."
+            },
+            {
+              "position": 6,
+              "file": "exercises/a-veda/baseline_falsifikace",
+              "name": "baseline-falsification",
+              "type": "schoice",
+              "question": "V kontextu vědecké metody <em>falzifikací<\/em> rozumíme:",
+              "choices": [
+                {
+                  "text": "Rozšíření teorie/hypotézy o nové axiomy takovým způsobem, že výsledná teorie/hypotéza odporuje sama sobě.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Pozorování, že naprostá většina teorií/hypotéz v historii vědy je z dnešního pohledu prokazatelně chybná a tudíž jsou nejspíš nesprávné i současné teorie/hypotézy.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Důkaz, že konkrétní teorie/hypotéza je nesprávná.",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 7,
+              "file": "exercises/a-veda/baseline_vedecke-pojmy-inv",
+              "name": "baseline-vedecke-pojmy-inv",
+              "type": "schoice",
+              "question": "Standardní způsob vedení záznamů o průběhu a výsledku experimentů nazýváme:",
+              "choices": [
+                {
+                  "text": "Retrakce",
+                  "correct": false,
+                  "solution": "Retrakce je oficiální “zpětvzetí” článku časopisem. Typicky k němu dochází, pokud článek obsahoval podvod nebo naprosto zásadní chybu."
+                },
+                {
+                  "text": "Laboratorní deník",
+                  "correct": true,
+                  "solution": "Laboratorní deník slouží k podrobnému zápisu průběhu a výsledku všeho experimentálního počínání. Je to standardní způsob (už dlouhou dobu) vedení záznamů. Je to často pro instituci (která ho ostatně formálně vlastní) oficiální dokument s očíslovanými stránkami, které se nesmějí trhat."
+                },
+                {
+                  "text": "Peer review",
+                  "correct": false,
+                  "solution": "Peer review je typicky neveřejné zhodnocení článku několika experty, které k tomuto účelu pozve editor časopisu, kam byl článek odeslán."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 8,
+              "file": "exercises/a-veda/easy_sekce-clanku-poznej",
+              "name": "easy-sekce-clanku-poznej",
+              "type": "mchoice",
+              "question": "<p>Mezi typické části vědeckého článku patří:<\/p>\n<p><em>Jako samostatnou část uvažujeme vše, co má svůj samostatný nadpis.<\/em><\/p>",
+              "choices": [
+                {
+                  "text": "Institutional statement (Vyjádření instituce)",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Vocabulary (Slovníček)",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Abstract (Abstrakt)",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Funding body agreement (Souhlas poskytovatele prostředků)",
+                  "correct": false,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 9,
+              "file": "exercises/a-veda/easy_rychlost-reakce",
+              "name": "easy_rychlost-reakce",
+              "type": "mchoice",
+              "question": "Které z následujících informačních kanálů OBVYKLE umožňují zveřejnění kritik či komentářů k publikovaným článkům v rámci jednotek dnů nebo rychleji:",
+              "choices": [
+                {
+                  "text": "Sociální sítě (Bluesky, Mastodon, Twitter/X…)",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Server Pubpeer",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Expression of concern",
+                  "correct": false,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 10,
+              "file": "exercises/a-veda/easy_podvody",
+              "name": "easy-podvody",
+              "type": "mchoice",
+              "question": "V materiálech jsme zmiňovali práce E. Bik a J.B. Carlisle o vědeckých podvodech. Co z nich vyplývá o míře podvodů v biomedicínských vědách?",
+              "choices": [
+                {
+                  "text": "Jsou dobré důvody se domnívat, že podíl výrazně problematických či zcela podvodných článků publikovaných v recenzovaných časopisech je alespoň 5%.",
+                  "correct": true,
+                  "solution": "Ano. Nemáme úplnou jistotu, ale 4% dle Bik jsou do jisté míry dolní hranice."
+                },
+                {
+                  "text": "Lze očekávat, že při čtení medicínských článků v recenzovaných časopisech se jen vzácně (nejvýše u 1% článků) setkáme s výsledky, které jsou podvodné/smyšlené",
+                  "correct": false,
+                  "solution": "Ne, prevalence podvodů je dle Bik minimálně jednotky procent."
+                },
+                {
+                  "text": "Jsou dobré důvody se domnívat, že většina článků publikovaných v recenzovaných časopisech NENÍ podvodná.",
+                  "correct": true,
+                  "solution": "Ano. Nemáme úplnou jistotu, ale 44% dle Carlisle lze brát jako horní odhad."
+                }
+              ],
+              "solution": "<p>Obecně je těžké prokázat podvod a je jen tenká hranice mezi velkou nedbalostí a úmyslnou manipulací, nicméně je jasné, že podvody nejsou výjimečné. Primární zdroje:<\/p>\n<ul>\n<li>Bik: https://doi.org/10.1128%2FmBio.00809-16<\/li>\n<li>Carlisle: https://doi.org/10.1111/anae.15263<\/li>\n<\/ul>\n<p>Dle Bik jen jeden druh zásadního problému či podvodu (duplikace částí obrázků) postihuje 2% - 4% biomedicínských publikací, které již prošly recenzním řízením. To musí být v jistém smyslu dolní hranice, protože je mnoho druhů podvodů, které nejsou duplikace obrázků. Carlisle sleduje randomizované studie <em>před<\/em> recenzním řízením v jednom konkrétním časopise a uvádí že 14% - 44% studií mělo nějaký problém v datech a 8% - 26% jich bylo zásadně problematických. To jsou do jisté míry horní odhady - ne všechny tyto studie budou nakonec někde publikovány (ač Carlisle uvádí, že alespoň třetina jím identifikovaných problematických studií byla nakonec publikována jinde)<\/p>"
+            }
+          ]
+        },
+        {
+          "title": "A2 - Statistika",
+          "questions": [
+            {
+              "position": 11,
+              "file": "exercises/b-statistika/baseline_co-rika-phodnota",
+              "name": "baseline-co-rika-phodnota",
+              "type": "schoice",
+              "question": "Předpokládejme, že používáme matematický model vhodný pro naši otázku a změříme kvalitní, relevantní data.\nSpočítaná p-hodnota vyjadřuje:",
+              "choices": [
+                {
+                  "text": "Jak moc je výsledek vědecky relevantní",
+                  "correct": false,
+                  "solution": "Ne, vědecká relevance nikdy nevyplývá z čistě statistických výsledků (musíme kupříkladu vůbec mít dobrou otázku). Zároveň p-hodnota v typické medicínské studii souvisí jen velmi komplikovaně s velikostí rozdílu ve výsledcích léčby mezi zkoumanými skupinami — ač právě velikost rozdílu je pro klinickou interpretaci zásadní."
+                },
+                {
+                  "text": "Jak velkou roli hraje v datech náhodný šum",
+                  "correct": false,
+                  "solution": "Ne, velikost šumu hraje pro výpočet p-hodnoty roli, ale z p-hodnoty samotné nemůžeme o množství šumu nic usuzovat."
+                },
+                {
+                  "text": "Jak moc jsou data v rozporu s nulovou hypotézou",
+                  "correct": true,
+                  "solution": "Ano, čím nižší p-hodnota, tím větší nesoulad."
+                }
+              ],
+              "solution": "<p>Definice p-hodnoty (ve verzi z přednášky) je: Pro pozorovaná data spočítáme nějakou míru nesouladu <span class=\"math inline\">\\(d\\)<\/span> od nulové hypotézy. P-hodnota je pravděpodobnost, že bychom viděli nesoulad rovný nebo větší než <span class=\"math inline\">\\(d\\)<\/span>, kdyby platila nulová hypotéza.<\/p>\n<p>Zde “nulová hypotéza” je technický termín pro hypotézu, kterou testujeme (typicky, že “není žádný rozdíl”).<\/p>"
+            },
+            {
+              "position": 12,
+              "file": "exercises/b-statistika/baseline_ci-popper",
+              "name": "baseline-ci-popper",
+              "type": "schoice",
+              "question": "<p>V kontextu vědecké metody dle Poppera můžeme 95% konfidenční interval (CI) interpretovat přibližně jako:<\/p>\n<p><em>Předpokládáme, že máme model dobře odpovídající realitě.<\/em><\/p>",
+              "choices": [
+                {
+                  "text": "Teorie, které vyžadují umístění 95% konfidečního intervalu mimo nulovou hypotézu můžeme považovat za vyvrácené s rizikem chyby 5%.",
+                  "correct": false,
+                  "solution": "Ne, toto je jen směs slov bez jasného významu. Zejména je dobré si všimnout, že konfideční interval je výstup statistické analýzy, ne předpoklad teorie."
+                },
+                {
+                  "text": "Teorie vyžadující hodnoty parametru MIMO 95% CI můžeme považovat za vyvrácené, s rizikem chyby 5%.",
+                  "correct": true,
+                  "solution": "Ano, toto je jeden ze způsobů jak jsme konfidenční intervaly interpretovali na přednášce, není to technicky úplně 100% přesně, ale pro praxi to postačí."
+                },
+                {
+                  "text": "Je-li 95% konfidenční interval široký, pak byla nulová hypotéza vystavena těžkému (severe) testu.",
+                  "correct": false,
+                  "solution": "Ne, to jak těžký byl test pro hypotézu závisí na více věcech než jen šířce konfidenčního intervalu. Zároveň široký konfidenční interval odpovídá slabému testu, který je snadné splnit."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 13,
+              "file": "exercises/b-statistika/baseline_statisticke-vedecke",
+              "name": "baseline-statisticke-vedecke",
+              "type": "schoice",
+              "question": "Jaký je ve vědě vztah mezi statistickými a vědeckými hypotézami?",
+              "choices": [
+                {
+                  "text": "Vědecké hypotéze OBVYKLE odpovídá větší množství statistických hypotéz a volba konkrétní statisické hypotézy pro test není vědeckou otázkou přesně určena",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Vědecká hypotéza OBVYKLE přesně určuje volbu statistické hypotézy",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Volba statistické hypotézy jednoznačně určuje volbu vědecké hypotézy a TÉMĚŘ VŽDY je statistická hypotéza zvolena dříve než vědecká.",
+                  "correct": false,
+                  "solution": null
+                }
+              ],
+              "solution": "Obykle musíme upřesnit celou řadu detailů, abychom se dostali od vědecké hypotézy jako “lék X pomáhá na nemoc Y” ke statistické hypotéze jako “pacienti, kteří berou X budou mít větší podíl přežití do 28 dne než kontrolní skupina” a tyto detaily lze zvolit celou řadou způsobů (např. by bylo též možné testovat celkové přežití, nebo měřit efekt na nějakém biomarkeru místo přímo přežití). Vědecký záměr by měl určovat (a obvyklé také určuje) volbu statistických nástrojů a ne naopak. Navíce není vždy možné vědeckou hypotézu zrekonstruovat jen z formulace statistické hypotézy — například testovat rozdíl v hladině krevního cukru mezi dvěma skupinami může být proveden kvůli vědecké hypotéze jako “lék X pomáhá při diabetu” nebo pro vědeckou hypotézu jako “lék X ovlivňuje metabolismus cukrů”."
+            },
+            {
+              "position": 14,
+              "file": "exercises/b-statistika/baseline_modely-golemove",
+              "name": "Modely golemove",
+              "type": "schoice",
+              "question": "Co lze říci o matematických modelech obecně? (nápověda: také to platí o golemech)",
+              "choices": [
+                {
+                  "text": "Nemají žádnou “moudrost” nebo “selský rozum”, aby poznali, když po nich chcete nesmysl.",
+                  "correct": true,
+                  "solution": "Ano, model v podstatě vždy spočítá nějaké číslo. To, jestli to číslo dává nějaký smysl v reálném světě, ale není vůbec zaručené."
+                },
+                {
+                  "text": "Udělají vždy to, co CHCETE",
+                  "correct": false,
+                  "solution": "Ne, matematický model (ani golem) nijak neumí zkontrolovat, že to, co počítáme je smysluplné pro problém, který řešíme (viz příklad s délkou skladby a hudbeníky z přednášky)"
+                },
+                {
+                  "text": "Jejich použití VŽDY vyžaduje detailní odborné znalosti",
+                  "correct": false,
+                  "solution": "Ne, jednoduché matematické modely (jako například výpočet průměru) vyžadují jen velmi omezené znalosti. A díky široké dostupnosti různých nástrojů je možné používat i dost složité modely téměř bez jakékoliv expertizy. Mít alespoň hrubou představu o předpokladech a omezeních modelu je důležité, abychom ho dokázali použít <em>správně<\/em>, ale pro mnoho modelů je takovéto úrovně porozumění celkem snadné dosáhnout."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 15,
+              "file": "exercises/b-statistika/baseline_typy-grafu",
+              "name": "baseline_typy-grafu",
+              "type": "schoice",
+              "question": "<p>Graf na obrázku se nazývá:<\/p>\n<div class=\"float\">\n<img src=\"data:image/png;base64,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\" alt=\"Obrázek s grafem.\" />\n<div class=\"figcaption\">Obrázek s grafem.<\/div>\n<\/div>",
+              "choices": [
+                {
+                  "text": "Scatter-plot (bodový graf)",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Kaplan-Meier",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Histogram",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 16,
+              "file": "exercises/b-statistika/baseline_kauzalita",
+              "name": "baseline-kauzalita",
+              "type": "schoice",
+              "question": "<em>Kauzalita<\/em> je:",
+              "choices": [
+                {
+                  "text": "Měřítko asociace mezi dvěma proměnnými.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Schopnost statistické metody odhalit skutečné příčiny jevů/dat/asociací.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Vztah příčiny a následku.",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 17,
+              "file": "exercises/b-statistika/baseline_extremni-phodnota",
+              "name": "baseline-extremni-phodnota",
+              "type": "schoice",
+              "question": "Předpokládejme, že používáme matematický model vhodný pro naši otázku a změříme kvalitní, relevantní data.\nCo bude znamenat VYSOKÁ (řekněme &gt; 0.963) p-hodnota?",
+              "choices": [
+                {
+                  "text": "Data vykazují poměrně velký nesoulad s nulovou hypotézou.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Testovaná hypotéza je do velké míry potvrzena.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Výsledek nelze snadno interpretovat, potřebujeme vědět více (například konfidenční interval)..",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 18,
+              "file": "exercises/b-statistika/easy_proc-modely-pro-falsifikaci",
+              "name": "easy_proc_modely_pro_falsifikaci",
+              "type": "mchoice",
+              "question": "Jakou roli hrají matematické modely ve statistické falsifikaci hypotéz?",
+              "choices": [
+                {
+                  "text": "S pomocí modelu a pozorovaných dat můžeme VŽDY rozhodnout, že hypotézu buď zamítneme nebo přijmeme jako platnou",
+                  "correct": false,
+                  "solution": "Ne, hypotézu můžeme pouze zamítnout, nikdy ji nemůžeme zcela přijmout. Zároveň nám často data nedají jasnou odpoveď (například, když pozorujeme jen jednoho pacienta, tak o hypotéze většinou nebudeme moci říct téměř nic)"
+                },
+                {
+                  "text": "Umožňují spočítat pravděpodobnost, že pozorovaná data budou mít nějakou vlastnost, pokud hypotéza platí",
+                  "correct": true,
+                  "solution": "Ano, typicky počítáme pravděpodonost, že pozorujeme data v nějakém smyslu “stejná nebo horší” pro naší hypotézu."
+                },
+                {
+                  "text": "Umožňují spočítat pravděpodobnost, že hypotéza je pravdivá",
+                  "correct": false,
+                  "solution": "Ne, pravděpodobnost, že hypotéza je pravdivá je obecně v podstatě nemožné spočítat pro prakticky relevantní problémy (a obecně víme, že ve vědách o živé přírodě naše hypotézy nejsou <em>přesně<\/em> pravdivé tak jako tak)"
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 19,
+              "file": "exercises/b-statistika/easy_boxplot",
+              "name": "easy-boxplot",
+              "type": "mchoice",
+              "question": "<div class=\"float\">\n<img src=\"data:image/png;base64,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\" alt=\"Velmi hezký obrázek.\" />\n<div class=\"figcaption\">Velmi hezký obrázek.<\/div>\n<\/div>\n<p>O obrázku “Velmi hezký obrázek” (viz výše) URČITĚ platí:<\/p>",
+              "choices": [
+                {
+                  "text": "Všechny hodnoty <span class=\"math inline\">\\(x\\)<\/span> jsou větší než 5.5",
+                  "correct": false,
+                  "solution": "Ne, vidíme, že hodnota 5.5 je jasně uvnitř rozsahu data (“fousy” a případné tečky)."
+                },
+                {
+                  "text": "<span class=\"math inline\">\\(x\\)<\/span> má zhruba normální rozložení.",
+                  "correct": false,
+                  "solution": "Ne, z boxplotu nelze nikdy jasně určit přesný tvar rozložení. Kupříkladu nelze vyloučit, že rozložení má více jak jeden “vrcholek” (peak) uvnitř “krabice”."
+                },
+                {
+                  "text": "Více než polovina hodnot <span class=\"math inline\">\\(x\\)<\/span> je menší než 6.5",
+                  "correct": false,
+                  "solution": "Ne, medián (“prostřední čára v krabici”, dělí data na dvě stejně velké poloviny) je větší než 6.5"
+                }
+              ],
+              "solution": "Jedná se o boxplot, tj. “krabice” ukazuje 1. a 3. kvartil (25% a 75% v rozložení dat),\nprostřední čára v “krabici” je medián a “fousy” jsou buď dlouhé jako 1.5 krát interkvartilová vzdálenost (rozdíl 3. a 1. kvartilu)\nnebo sahají až na minimum/maximum dat (co je blíže středu). Obvykle se tečkami vyznačují jednotlivé body, které leži mimo “fousy”."
+            },
+            {
+              "position": 20,
+              "file": "exercises/b-statistika/easy_ci-interpret",
+              "name": "easy-ci",
+              "type": "mchoice",
+              "question": "V dobře provedené randomizované klinické studii nám vyšlo, že 95% konfidenční interval pro změnu hladiny cholesterolu v procentech mezi léčenou a kontrolní skupinou je (-7%, +4%).\nCo z toho můžeme vyvodit s VELKOU PRAVDĚPODOBNOSTÍ (technicky: připustíme-li 5% riziko chybného závěru)?",
+              "choices": [
+                {
+                  "text": "V léčené skupině došlo ke SNÍŽENÍ hladiny cholesterolu oproti kontrolní skupině..",
+                  "correct": false,
+                  "solution": "Ptáme se, zda konfidenční interval obsahuje POUZE hodnoty odpovídající SNÍŽENÍ, tj. pouze záporné změny v procentech. Zde je odpověď ne."
+                },
+                {
+                  "text": "Mezi skupinami se hladina cholesterolu NELIŠÍ o více jak 10%.",
+                  "correct": true,
+                  "solution": "Ptáme se na to, zda konfidenční interval obsahuje pouze hodnoty v intervalu -10% až +10%, tj. zda můžeme vyloučit větší relativní změny. Zde je odpověď ano."
+                },
+                {
+                  "text": "Mezi skupinami NENÍ ŽÁDNÝ rozdíl.",
+                  "correct": false,
+                  "solution": "Ne. V tomto případě jsou data konzistentní s žádným rozdílem. Ale situaci, že není skutečně žádný rozdíl nemůžeme z dat nikdy zcela potvrdit - někdy se můžeme dobrat toho, že rozdíl nemůže být velký, ale kdykoliv jsou data konzistentní s tím, že není rozdíl, tak také nemůžeme vyloučit rozdíl, který je strašně malý, ale nenulový."
+                }
+              ],
+              "solution": "<p>Celkově zde jde o Popperovskou interpretaci konfidenčního intervalu - vše, co je mimo konfidenční interval můžeme s velkou pravděpodobností vyloučit.\nV tomto případě jde o úzký konfidenční interval zahrnující drobné zlepšení i drobné zhoršení a tudíž víme, že rozdíl mezi skupinami nemůže být velký.<\/p>\n<p>Jak přeložit jednotlivá tvrzení do řeči konfidenčních intervalů?<\/p>"
+            },
+            {
+              "position": 21,
+              "file": "exercises/b-statistika/easy_prob-null",
+              "name": "easy-prob-null",
+              "type": "mchoice",
+              "question": "Jaká je souvislost mezi p-hodnotou a pravděpodobností, že nulová hypotéza je pravdivá?",
+              "choices": [
+                {
+                  "text": "VYSOKOU p-hodnotu dostaneme vždy, když je VELKÁ pravděpodobnost, že nulová hypotéza je pravdivá",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Pravděpodobnost, že nulová hypotéza je pravdivá je vždy rovna 1 - p-hodnota",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Není zde žádná přímočará souvislot.",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": "<p>Není zde žádná přímočará souvislost - přesvědčení, že spolu tyto hodnoty souvisí je jedna z nejčastějších <strong>chybných interpretací<\/strong> p-hodnoty. Zejména platí, že vysokou p-hodnotu můžeme dostat i když nulová hypotéza neplatí - typickým “zdrojem” vysokých p-hodnot je malá velikost vzorku. Vysoká p-hodnota také může vyjít když jsme nepoužili dobrý statistický model. Je také možné, že nulová hypotéza neplatí, ale náš konkrétní test/experiment/model není citlivý na konkrétní způsob, kterým nulová hypotéza neplatí v našem případě. Když je nulová hypotéza pravdivá, bude p-hodnota rovnoměrně rozložena mezi 0 a 1 a tudíž málokdy uvidíme nízké p-hodnoty, ale málokdy také uvidíme velmi vysoké p-hodnoty - pokud nulová hypotéza platí, tak v polovině experimentů uvidíme p-hodnotu menší než 0.5.<\/p>\n<p>Dále tu jsou filozofické problémy — koncept “pravděpodobnost, že nulová hypotéza je pravdivá” ve frekventistické statistice (tj. té, kde se používají p-hodnoty) vůbec není definován, nemá žádný smysluplný obsah. Posouzení pravděpodobnosti také nutně musí zahrnovat i věci mimo konkrétní data a konkrétní statistický model: například, když nulová hypotéza je “léčebné krystaly nemají vliv na HIV”, a dostaneme p = 0.03, může být rozumné považovat nulovou hypotézu stále za pravděpodobně pravdivou. Zatímco když nulová hypotéza je “lék X nemá vliv na HIV”, kde X má dobře prozkoumaný mechanismus účinku a prokázanou účinost v laboratních podmínkách a na zvířecích modelech, tak může být rozumné při stejné p-hodnotě říct, že nulová hypotéza je velmi pravděpodobně nepravdivá.<\/p>"
+            }
+          ]
+        },
+        {
+          "title": "B - Bioinformatika a umělá inteligence",
+          "questions": [
+            {
+              "position": 22,
+              "file": "exercises/c-bioinfo/baseline_klasifikace",
+              "name": "klasifikace",
+              "type": "schoice",
+              "question": "V kontextu strojového učení (machine learning) slovem “klasifikace” označujeme:",
+              "choices": [
+                {
+                  "text": "Vědecké porovnání různých algoritmů a jejich kategorizace",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Přípravu trénovacích dat pro logistickou regresi",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Metodu, která zařazuje vstupní data do několika oddělených kategorií",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 23,
+              "file": "exercises/c-bioinfo/baseline_redukce-dimenzionality",
+              "name": "baseline-redukce-dimenzionality",
+              "type": "schoice",
+              "question": "V kontextu strojového učení termínem <em>redukce dimenzionality<\/em> rozumíme:",
+              "choices": [
+                {
+                  "text": "Transformaci dat z vysokorozměrného prostoru do nízkorozměrného prostoru tak, aby nízkorozměrná reprezentace zachovala některé důležité vlastnosti původních dat.",
+                  "correct": true,
+                  "solution": "Ano"
+                },
+                {
+                  "text": "Nalezení počtu dimenzí ve kterém se analytický problém dá plně převést na konfiguraci vyskytující se v testovacích datech.",
+                  "correct": false,
+                  "solution": "Ne, to je jen změť slov bez jasného významu.."
+                },
+                {
+                  "text": "Vytvoření menší, ale jinak plně reprezentativní datové sady náhodným výběrem části datových bodů.",
+                  "correct": false,
+                  "solution": "Ne, tomuto se obvykle říká subsampling (česky vzácně “podvzorkování”) a na přednášce jsme se o tom nebavili."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 24,
+              "file": "exercises/c-bioinfo/easy_co-je-cluster",
+              "name": "cluster",
+              "type": "mchoice",
+              "question": "O shluku (anglicky cluster) platí:",
+              "choices": [
+                {
+                  "text": "Máme-li k dispozici dendrogram, pak lze obvykle vhodné shluky vybrat z větví dendrogramu.",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Shluk je označení pro skupinu datových bodů (biologické vzorky/geny/pacienti/…), které si jsou navzájem podobné",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Při hierarchické shlukové analýze (HCA) vybíráme shluky s využitím heatmapy, nikoliv z dendrogramu",
+                  "correct": false,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

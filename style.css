@@ -38,7 +38,7 @@ h1 {
   padding-bottom: 0.25rem;
 }
 
-.question-header h2 {
+.question-header h3 {
   font-size: 1.2rem;
   margin: 0;
 }
@@ -318,4 +318,58 @@ li.mark-missed {
 
 .calibration li {
   margin: 0.2rem 0;
+}
+
+/* ---- Sections ---------------------------------------------------------- */
+
+.section-title {
+  margin: 2.5rem 0 0;
+  padding-bottom: 0.2rem;
+  border-bottom: 2px solid #111;
+}
+
+.section-scores {
+  padding-left: 1.3rem;
+  margin: 0.3rem 0 0.8rem;
+}
+
+.section-scores li {
+  margin: 0.2rem 0;
+}
+
+/* ---- Class: landing page and switch on the start screen ---------------- */
+
+.class-choice {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.class-choice a {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #f2f2f2;
+  color: inherit;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.class-choice a:hover {
+  background: #e4e4e4;
+}
+
+.class-switch {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.class-switch .current-class {
+  font-weight: bold;
 }

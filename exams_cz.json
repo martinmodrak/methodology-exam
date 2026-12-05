@@ -1,0 +1,859 @@
+{
+  "formatVersion": 3,
+  "title": "Cvičné testy",
+  "generated": "2026-12-05T00:38:48+0000",
+  "exams": [
+    {
+      "id": "exam-01",
+      "title": "Mini verze",
+      "sections": [
+        {
+          "title": "Věda",
+          "questions": [
+            {
+              "position": 1,
+              "file": "a-veda/baseline_peer-review",
+              "name": "baseline-peer-review",
+              "type": "schoice",
+              "question": "Peer review (recenzní řízení) článku je:",
+              "choices": [
+                {
+                  "text": "Zhodnocení článku vědci z daného oboru, nejčastěji pro posouzení zda má být článek publikován ve vědeckém časopise.",
+                  "correct": true,
+                  "solution": "Ano."
+                },
+                {
+                  "text": "Veřejná diskuze o článku vedená mezi zástupci relevantních vědeckých společností a organizací.",
+                  "correct": false,
+                  "solution": "Ne, nic takového se systematicky neděje."
+                },
+                {
+                  "text": "Decentralizovaný systém (blockchain) zajišťující důvěryhodnost a dostupnost vědeckých dat obsažených v článku.",
+                  "correct": false,
+                  "solution": "Ne, technologie blockchain není u vědeckého publikování nijak využívána (a blockchain s uvedenými vlastnostmi pravděpdobně nelze vytvořit)"
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 2,
+              "file": "a-veda/baseline_vedecka-metoda",
+              "name": "baseline-vedecka-metoda",
+              "type": "schoice",
+              "question": "Základním stavebním kamenem vědecké metody dle Poppera (to je ta z úvodní přednášky, a obecně ta, co se nejčastějí učí) je:",
+              "choices": [
+                {
+                  "text": "Použití lineárních modelů.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Peer review (recenzní řízení) vědeckých článků.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Pokus o falsifikaci (vyvrácení) teorie či hypotézy, kterou zkoumáme.",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": "<p>Pro Poppera (a v důsledku pro velkou část moderní vědy) je falsifikace zásadní pojem.\nVe velké zkratce tvrdí, že jediný způsob jak potvrdit nějakou teorii, je vystavit tuto teorii těžkým zkouškám\na pokud tyto zkoušky překoná, můžeme ji považovat za dočasně vyhovující. Více např. viz https://plato.stanford.edu/entries/scientific-method/#PopFal<\/p>\n<p>Recenzní řízení je relativně nový (posledních několik desítek let) přídavek do mechanismů\nvědeckého publikování. Ale je nepochybné, že dobrá metoda není závislá na tom, jak (nebo jestli vůbec) je výsledek nakonec publikován.<\/p>\n<p>Lineární modely, ač jsou poměrně populární, jsou jen jeden z mnoha způsobů statistického zpracování dat. Vědu lze dělat s úplně jinými modely nebo v některých případech i zcela bez statistiky.<\/p>"
+            },
+            {
+              "position": 3,
+              "file": "a-veda/easy_sekce-clanku-rev",
+              "name": "sekce-clanku-rev",
+              "type": "schoice",
+              "question": "Která z následujících vět by typicka patřila v článku do části Introduction:",
+              "choices": [
+                {
+                  "text": "Our results are exactly opposite to those previously reported by XXX et al., who reported shorter survival in the treated group. This can at least partly be explained by differences in age between the study populations.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Between-group comparison was performed using unadjusted logistic regression.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "The treated group showed longer survival than control (hazard ratio: 0.8, 95% CI 0.6 - 0.78, p &lt; 0.001).",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Given the lack of relevant evidence in the literatue, this descriptive study aims to evaluate the outcomes of hospitalized patients with mild to severe condition X across multiple Czech hospitals.",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": "<ul>\n<li>Ne. Jde o uvedení výsledků studie do kontextu dříve známých výsledků, což je typický úkol sekce Discussion.<\/li>\n<li>Ne. Jedná se o popis statistické analýzy a jako takový patří zejména do metod. Někdy se část popisu statistických metod objevuje i přímo u výsledků, ale není to typické a i v tomto případě je skoro vždy též uveden popis v metodách a u výsledků slouží jen jako připomenutí.<\/li>\n<li>Ne. Jde o přímý strohý popis výsledku, tj. patří do Results. Výsledky jsou obvykle zmiňovány i v Discussion, ale obvykle bez detailů jako je konfidenční interval a naopak s uvedením do kontextu.<\/li>\n<li>Ano. Toto popisuje záměry a cíle studie a tak patří do Introduction.<\/li>\n<\/ul>"
+            },
+            {
+              "position": 4,
+              "file": "a-veda/easy_retrakce",
+              "name": "easy_retrakce",
+              "type": "mchoice",
+              "question": "<p>O <em>retrakcích<\/em> v kontextu vědeckého publikování platí:<\/p>\n<p><em>Pozn. překl.: retrahován = podstoupil retrakci<\/em><\/p>",
+              "choices": [
+                {
+                  "text": "Velká většina článků obsahujících podstatné chyby je retrahována krátce po zveřejnění.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Naprostá většina retrakcí proběhne se souhlasem autorů článku.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Rektrakci provádí časopis, který článek publikoval. Je to oficiální “vymazání” či “zpětvzetí” vědeckého článku.",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": "<p>Retrakce je oficiální zpětvzetí článku, vymazání článku z vědeckého záznamu. V zásadě říká, že článek vůbec neměl být publikován. Vyhrazeno pro zásadní problémy, které nejdou vyřešit přes correction. Retrakce je vždy na místě, když se ukáže že článek je plagiát, je založen na zfalšovaných datech či byl proveden bez dozoru etické komise nebo bez informovaného souhlasu pacientů.<\/p>\n<p>To, že se později ukážou závěry článku jako nepravdivé není samo o sobě důvod k retrakci, pouze pokud jsou nepravdivé kvůli zásadní chybě/podvodu. To, že část článků neobstojí v testu času je považováno za normální.\nRetrahované články jsou citované i po retrakci, jako by se nechumelilo<a href=\"#fn1\" class=\"footnote-ref\" id=\"fnref1\"><sup>1<\/sup><\/a>, pravděpodobně proto, že trvá dlouho, než se vědci o retrakci dozvědí.\nRetrakce může být vydána na popud autora článku, pak bývá zpravidla rychlá, ale pokud autoři nesouhlasí, trvá proces i několik let. Situace, kdy autoři s retrakcí nesouhlasí je běžná zejména u podezření na podvod, kdy se autoři málokdy rovnou přiznají a často bojují zuby nehty.<\/p>"
+            }
+          ]
+        },
+        {
+          "title": "Statistika",
+          "questions": [
+            {
+              "position": 5,
+              "file": "b-statistika/baseline_ci",
+              "name": "baseline-ci",
+              "type": "schoice",
+              "question": "<p>Jak můžeme interpretovat 95% konfidenční interval (CI) prakticky?<\/p>\n<p><em>Jde o zjednodušující formulaci zmíněnou na přednášce, žádná z možností níže není přesná technická definice CI. Předpokládáme, že máme model dobře odpovídající realitě.<\/em><\/p>",
+              "choices": [
+                {
+                  "text": "Rozpětí hodnot, ve kterém nelze vyloučit, že mezi skupinami není rozdíl.",
+                  "correct": false,
+                  "solution": "Ne, toto je jen směs slov bez jasného významu."
+                },
+                {
+                  "text": "Rozpětí velikostí efektu kompatibilních s nulovou hypotézou.",
+                  "correct": false,
+                  "solution": "Ne, toto je jen směs slov bez jasného významu."
+                },
+                {
+                  "text": "Rozpětí hodnot, které nemůžeme ignorovat, když interpretujeme velikost efektu (či jiné měřené veličiny).",
+                  "correct": true,
+                  "solution": "Ano, toto je správná praktická interpretace (ač není technicky zcela správně)."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 6,
+              "file": "b-statistika/easy_boxplot",
+              "name": "easy-boxplot",
+              "type": "mchoice",
+              "question": "<div class=\"float\">\n<img src=\"data:image/png;base64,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\" alt=\"Velmi hezký obrázek.\" />\n<div class=\"figcaption\">Velmi hezký obrázek.<\/div>\n<\/div>\n<p>O obrázku “Velmi hezký obrázek” (viz výše) URČITĚ platí:<\/p>",
+              "choices": [
+                {
+                  "text": "<span class=\"math inline\">\\(x\\)<\/span> má zhruba normální rozložení.",
+                  "correct": false,
+                  "solution": "Ne, z boxplotu nelze nikdy jasně určit přesný tvar rozložení. Kupříkladu nelze vyloučit, že rozložení má více jak jeden “vrcholek” (peak) uvnitř “krabice”."
+                },
+                {
+                  "text": "Více jak polovina hodnot <span class=\"math inline\">\\(x\\)<\/span> leží v rozmezí 5.5 až 6.5",
+                  "correct": false,
+                  "solution": "Ne, “krabice” vždy obsahuje přesně polovinu hodnot a vidíme, že zasahuje mimo tento rozsah."
+                },
+                {
+                  "text": "Přesně 2 hodnoty <span class=\"math inline\">\\(x\\)<\/span> jsou větší než 9",
+                  "correct": true,
+                  "solution": "Ano, nad 9 vidíme přesně 2 tečky."
+                }
+              ],
+              "solution": "Jedná se o boxplot, tj. “krabice” ukazuje 1. a 3. kvartil (25% a 75% v rozložení dat),\nprostřední čára v “krabici” je medián a “fousy” jsou buď dlouhé jako 1.5 krát interkvartilová vzdálenost (rozdíl 3. a 1. kvartilu)\nnebo sahají až na minimum/maximum dat (co je blíže středu). Obvykle se tečkami vyznačují jednotlivé body, které leži mimo “fousy”."
+            },
+            {
+              "position": 7,
+              "file": "b-statistika/easy_spravny-model",
+              "name": "easy-spravny-model",
+              "type": "mchoice",
+              "question": "Co lze říci o matematických modelech ve statistice obecně?",
+              "choices": [
+                {
+                  "text": "Z formulace vědecké otázky a dostupných dat SKORO VŽDY jednoznačně vyplývá, jaký model je pro data nejlepší",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Pro danou vědeckou otázku a datovou sadu OBVYKLE existuje více různých obhajitelných matematických modelů",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "I velmi různé modely dají pro danou datovou sadu SKORO VŽDY téměř stejnou odpověď na danou otázku",
+                  "correct": false,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exam-02",
+      "title": "Loňská písemka",
+      "sections": [
+        {
+          "title": "A1 - Science",
+          "questions": [
+            {
+              "position": 1,
+              "file": "exercises/a-veda/baseline_h-index",
+              "name": "baseline-h-index",
+              "type": "schoice",
+              "question": "H-index je:",
+              "choices": [
+                {
+                  "text": "Metrika měřící transparentnost článku - vysoký h-index znamená uvedení informací důležitých pro reprodukovatelnost studie a dostupnost dat či dalších materiálů.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Metrika měřící centralitu časopisu v dané disciplíně - vysoký h-index znamená vysoký podíl publikací, které jsou citovány jinými vlivnými časopisy.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Citační metrika měřící publikační výstup autora - vysoký h-index znamená velký počet vysoce citovaných publikací.",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": "H-index, známý též jako Hirschův index je citační metrika spojená s konkrétním autorem.\nPřesná definice je trochu komplikovaná:\nh-index je nejvyšší číslo h takové, že daný autor má alespoň h článků, které každý byly alespoň h-krát citovány.\n(viz též <a href=\"https://cs.wikipedia.org/wiki/Hirsch%C5%AFv_index\">https://cs.wikipedia.org/wiki/Hirsch%C5%AFv_index<\/a>)"
+            },
+            {
+              "position": 2,
+              "file": "exercises/a-veda/baseline_institucionalni-financovani",
+              "name": "baseline-institucionalni",
+              "type": "schoice",
+              "question": "Přidělení finančních prostředků vědecké instituci na obecné užití bez závazku ke konkrétním cílům označujeme jako:",
+              "choices": [
+                {
+                  "text": "Institucionální financování",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Grantové financování",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Volné financování",
+                  "correct": false,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 3,
+              "file": "exercises/a-veda/easy_preprint",
+              "name": "easy-preprint",
+              "type": "mchoice",
+              "question": "O tzv. preprintech lze říci:",
+              "choices": [
+                {
+                  "text": "Jedná se o výrazně zkrácené verze vědeckých článků",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Nejsou zpravidla před zveřejněním podrobeny recenznímu řízení",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Jsou zveřejněny na Internetu",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": "Preprinty jsou celé vědecké články zveřejněné před publikací v časopise (odtud pre-před print-tiskem).\nFormou se tedy nijak neliší (až na detaily formátování textu apod.) . Typicky bývají preprinty zveřejněny před odesláním do časopisu a tudíž i před recenzním řízením. Navíc nezanedbatelná část preprintů není nikdy poslána do žádného časopisu a tudíž není ani nikdy recenzována."
+            },
+            {
+              "position": 4,
+              "file": "exercises/a-veda/easy_sekce-clanku",
+              "name": "sekce-clanku",
+              "type": "schoice",
+              "question": "<p>Do jaké části vědeckého článku by typicky patřila věta:<\/p>\n<p><em>Our results are exactly opposite to those previously reported by XXX et al., who reported shorter survival in the treated group. This can at least partly be explained by differences in age between the study populations.<\/em><\/p>",
+              "choices": [
+                {
+                  "text": "Introduction (Úvod)",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Materials &amp; Methods (Materiál a metody)",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Results (Výsledky)",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Discussion (Diskuze)",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": "Jde o uvedení výsledků studie do kontextu dříve známých výsledků, což je typický úkol sekce Discussion."
+            },
+            {
+              "position": 5,
+              "file": "exercises/a-veda/easy_bik-manipulace",
+              "name": "bik-manipulace",
+              "type": "schoice",
+              "question": "Jaká část článků v biologii/biomedicíně obsahuje dle Elizabeth Bik obrázky, které jsou jasně problematické (například obsahují duplikované části v místech, kde by duplikace měly být vyloučeny)?",
+              "choices": [
+                {
+                  "text": "Zhruba 27%",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Zhruba 4%",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Zhruba 0.6%",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Zhruba 0.01%",
+                  "correct": false,
+                  "solution": null
+                }
+              ],
+              "solution": "Ano, jsou to skutečně skoro 4% z toho alespoň polovina (tj. cca 2% všech článků) vykazuje znaky úmyslné manipulace . Zdroj: https://journals.asm.org/doi/10.1128/mBio.00809-16"
+            },
+            {
+              "position": 6,
+              "file": "exercises/a-veda/moderate_preprint1",
+              "name": "preprint-1",
+              "type": "mchoice",
+              "question": "O tzv. preprintech lze říci:",
+              "choices": [
+                {
+                  "text": "Zpravidla jsou zveřejněny později než publikace ve vědeckých časopisech",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Nejsou zpravidla před zveřejněním podrobeny recenznímu řízení",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Zpravidla se jedná o kompletní vědecké články",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Jsou k dispozici zdarma každému",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            }
+          ]
+        },
+        {
+          "title": "A2 - Statistics",
+          "questions": [
+            {
+              "position": 7,
+              "file": "exercises/b-statistika/baseline_phodnota",
+              "name": "baseline-phodnota",
+              "type": "schoice",
+              "question": "P-hodnota je <em>definována<\/em> jako:",
+              "choices": [
+                {
+                  "text": "Pro pozorovaná data spočítáme sílu testu <span class=\"math inline\">\\(f\\)<\/span> vůči nulové hypotéze. P-hodnota je pravděpodobnost, že bychom viděli sílu testu menší než <span class=\"math inline\">\\(f\\)<\/span> kdyby nulová hypotéza NEBYLA pravdivá.",
+                  "correct": false,
+                  "solution": "Ne, toto je do velké míry nesmysl - síla testu sice je skutečný statistický pojem (který jsme na přednášce neprobrali), ale jinak věta nedává žádný matemetický smysl."
+                },
+                {
+                  "text": "Pravděpodobnost, že mezi zkoumanými skupinami JE rozdíl.",
+                  "correct": false,
+                  "solution": "Ne, a v případě, že testujeme nulovou hypotézu, že mezi skupinami není rozdíl (jak je v medicíně běžné), tak se p-hodnota dokonce chová naopak: pokud mezi skupinami je rozdíl, tak očekáváme, že p-hodnota bude spíše nízká."
+                },
+                {
+                  "text": "Pro pozorovaná data spočítáme nějakou míru nesouladu <span class=\"math inline\">\\(d\\)<\/span> od nulové hypotézy. P-hodnota je pravděpodobnost, že bychom viděli nesoulad rovný nebo větší než <span class=\"math inline\">\\(d\\)<\/span>, kdyby platila nulová hypotéza.",
+                  "correct": true,
+                  "solution": "Ano, toto je definice p-hodnoty, kterou jsme probírali v rámci kurzu. Jsou i jiné způsoby, jak ji definovat (viz např. <a href=\"https://cs.wikipedia.org/wiki/P-hodnota\">Wikipedia - P-hodnota<\/a>), ale tato mi přijde nejsrozumitelnější."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 8,
+              "file": "exercises/b-statistika/baseline_modely-golemove",
+              "name": "Modely golemove",
+              "type": "schoice",
+              "question": "Co lze říci o matematických modelech obecně? (nápověda: také to platí o golemech)",
+              "choices": [
+                {
+                  "text": "Udělají vždy to, co CHCETE",
+                  "correct": false,
+                  "solution": "Ne, matematický model (ani golem) nijak neumí zkontrolovat, že to, co počítáme je smysluplné pro problém, který řešíme (viz příklad s délkou skladby a hudbeníky z přednášky)"
+                },
+                {
+                  "text": "Nemají žádnou “moudrost” nebo “selský rozum”, aby poznali, když po nich chcete nesmysl.",
+                  "correct": true,
+                  "solution": "Ano, model v podstatě vždy spočítá nějaké číslo. To, jestli to číslo dává nějaký smysl v reálném světě, ale není vůbec zaručené."
+                },
+                {
+                  "text": "Zaručují objektivitu a nestrannost výsledků",
+                  "correct": false,
+                  "solution": "Ne, je pravda, že rozhodnutí učiněné s pomocí modelů MOHOU být více objektivní než bez modelu, pokud vstupní data a/nebo výběr modelu obsahují nějaké předsudky/chyby, pak se tyto problémy projeví i na výstupech tohoto modelu."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 9,
+              "file": "exercises/b-statistika/easy_randomizace",
+              "name": "easy-randomizace",
+              "type": "mchoice",
+              "question": "Co platí o randomizaci subjektů do kontrolní a léčené skupiny (za předpokladu, že je randomizace dobře provedena):",
+              "choices": [
+                {
+                  "text": "U randomizované studie je poměrně snadné zajistit, že náš matematický model odpovídá v podstatných rysech skutečnosti.",
+                  "correct": true,
+                  "solution": "Ano. I studie, které nejsou randomizované nám mohou umožnit udělat dobré závěry o světě, ale je mnohem těžší zajistit, že model správně zohledňuje všechny komplikované vztahy, které mezi měřenými veličinami platí."
+                },
+                {
+                  "text": "Randomizace zajistí, že výsledky výzkumu jsou použitelné v klinické praxi.",
+                  "correct": false,
+                  "solution": "Ne. Pokud měřím špatná data, nebo je můj design studie nějakým jiným způsobem problematický, výsledek bude zavádějící. Randomizace také neumí zajistit, abychom si v první řadě kladli otázku relevantní pro klinickou praxi (randomizovaný experiment vlivu pojídání zlata na léčbu akné skoro určitě relevantní nebude, ať bude proveden sebelépe)"
+                },
+                {
+                  "text": "Randomizace zajistí, že léčená a kontrolní skupina jsou před začátkem léčby ve všech ohledech TOTOŽNÉ.",
+                  "correct": false,
+                  "solution": "Ne. Randomizace pouze zajistí, že velké rozdíly mezi skupinami již před léčbou jsou nepravděpodobné a že jsme očekávanou velikost těchto rozdílů schopni dobře podchytit v našem statistickém modelu. Téměř vždy se ale léčená a kontrolní skupina bude alespoň mírně lišit, protože pacienti prostě nejsou všichni stejní."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 10,
+              "file": "exercises/b-statistika/easy_boxplot",
+              "name": "easy-boxplot",
+              "type": "mchoice",
+              "question": "<div class=\"float\">\n<img src=\"data:image/png;base64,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\" alt=\"Velmi hezký obrázek.\" />\n<div class=\"figcaption\">Velmi hezký obrázek.<\/div>\n<\/div>\n<p>O obrázku “Velmi hezký obrázek” (viz výše) URČITĚ platí:<\/p>",
+              "choices": [
+                {
+                  "text": "Více jak polovina hodnot <span class=\"math inline\">\\(x\\)<\/span> leží v rozmezí 7.5 až 8.5",
+                  "correct": false,
+                  "solution": "Ne, “krabice” vždy obsahuje přesně polovinu hodnot a vidíme, že zasahuje mimo tento rozsah."
+                },
+                {
+                  "text": "Přesně 2 hodnoty <span class=\"math inline\">\\(x\\)<\/span> jsou větší než 11",
+                  "correct": true,
+                  "solution": "Ano, nad 11 vidíme přesně 2 tečky."
+                },
+                {
+                  "text": "<span class=\"math inline\">\\(x\\)<\/span> má zhruba normální rozložení.",
+                  "correct": false,
+                  "solution": "Ne, z boxplotu nelze nikdy jasně určit přesný tvar rozložení. Kupříkladu nelze vyloučit, že rozložení má více jak jeden “vrcholek” (peak) uvnitř “krabice”."
+                }
+              ],
+              "solution": "Jedná se o boxplot, tj. “krabice” ukazuje 1. a 3. kvartil (25% a 75% v rozložení dat),\nprostřední čára v “krabici” je medián a “fousy” jsou buď dlouhé jako 1.5 krát interkvartilová vzdálenost (rozdíl 3. a 1. kvartilu)\nnebo sahají až na minimum/maximum dat (co je blíže středu). Obvykle se tečkami vyznačují jednotlivé body, které leži mimo “fousy”."
+            },
+            {
+              "position": 11,
+              "file": "exercises/b-statistika/moderate_vysoka-phodnota",
+              "name": "Vysoka p",
+              "type": "mchoice",
+              "question": "Máme nulovou hypotézu, že mezi léčenou a kontrolní skupinou není žádný rozdíl. Při testování této hypotézy vůči sesbíraným datům nám vyšlo <span class=\"math inline\">\\(p = 0.94\\)<\/span>.\nPředpokládejme, že model, na jehož základě byla p-hodnota vypočtena dobře odpovídá realitě. Vyberte správná tvrzení o interpretaci tohoto výsledku:",
+              "choices": [
+                {
+                  "text": "Je MOŽNÉ, že mezi skupinami JE rozdíl",
+                  "correct": true,
+                  "solution": "Ano, jeden test hypotézy nikdy nemůže dát odpověď se 100% jistotou a tak, ač jsme nulovou hypotézu nevyvrátili, je možné, že to byl omyl (zvlášť pokud jsme měli málo dat)."
+                },
+                {
+                  "text": "95% konfidenční interval pro rozdíl mezi skupinami bude úzký.",
+                  "correct": false,
+                  "solution": "Ne, velikost p-hodnoty a šířka konfidenčního intervalu spolu téměř nesouvisí — to je jeden z důvodů, proč je konfidenční interval užitečnější než p-hodnota. Konfidenční interval nám říká, jak velká nejistota ohledně velikosti rozdílu panuje, což se z p-hodnoty nedozvíme."
+                },
+                {
+                  "text": "Je MOŽNÉ, že mezi skupinami NENÍ rozdíl",
+                  "correct": true,
+                  "solution": "Ano, jeden test hypotézy nikdy nemůže dát odpověď se 100% jistotou a tudíž to možné je. Zároveň vysoká p-hodnota obvykle znamená, že data nebyla s nulovou hypotézou v zásadním rozporu."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 12,
+              "file": "exercises/b-statistika/moderate_interpret-density",
+              "name": "moderate-interpret-density",
+              "type": "mchoice",
+              "question": "<p>Co můžeme URČITĚ odvodit z obrázku níže o datech, která zobrazuje?<\/p>\n<div class=\"float\">\n<img src=\"data:image/png;base64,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\" alt=\"Rozložení krevního tlaku pro pacienty zařazené do studie. Data vytvořena pro účely testu, nejsou skutečná.\" />\n<div class=\"figcaption\">Rozložení krevního tlaku pro pacienty zařazené do studie.\nData vytvořena pro účely testu, nejsou skutečná.<\/div>\n<\/div>",
+              "choices": [
+                {
+                  "text": "Jen málo (méně než 10%) pacientů mělo krevní tlak vyšší než 167mmHg.",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Nejčastější hodnota pro krevní tlak u pacientů je 108 (v rámci tolerance 3 mmHg).",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "krevní tlak je URČITĚ zaznamenán s přesností na celé mmHg (tj. krevní tlak je vždy celé číslo).",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Nejmenší naměřený krevní tlak je 100 (v rámci tolerance 3 mmHg)",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            }
+          ]
+        },
+        {
+          "title": "B - Bioinformatics and artificial intelligence",
+          "questions": [
+            {
+              "position": 13,
+              "file": "exercises/c-bioinfo/baseline_typy-sekvenovani-inv",
+              "name": "baseline_typy-sekvenovani-inv",
+              "type": "schoice",
+              "question": "“Sekvenace specifických částí genomu pomocí cílených PCR primerů” je označováno jako:",
+              "choices": [
+                {
+                  "text": "ChIP-seq",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Whole exome sequencing (WES)",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Amplicon sequencing",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 14,
+              "file": "exercises/c-bioinfo/baseline_heatmap",
+              "name": "baseline_heatmap",
+              "type": "schoice",
+              "question": "V kontextu bioinformatiky pojmem <em>heatmap<\/em> označujeme:",
+              "choices": [
+                {
+                  "text": "Zobrazení procesu sekvenování, kde barva kóduje právě přečtené nukleotidové báze a pozice na osách určuje místo v rámci sekvenačního čipu.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Zobrazení expresních dat jako rastr pixelů/obdélníčků, kde barva odpovídá míře exprese a pozice na osách určuje vzorek a gen.",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Zobrazení výsledků analýzy obrazu s neuronovými sítěmi, kde je barvou kódována blízkost mezi umělými neurony a konvolucí vstupních dat a pozice na osách určuje místo neuronu v rámci sítě.",
+                  "correct": false,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 15,
+              "file": "exercises/c-bioinfo/baseline_clustering",
+              "name": "baseline-clustering",
+              "type": "schoice",
+              "question": "V kontextu strojového učení termínem <em>clustering (shluková analýza)<\/em> rozumíme:",
+              "choices": [
+                {
+                  "text": "Rozdělení datových bodů do skupin (clusterů, shluků) tak, aby si body ve stejném clusteru byly v nějakém smyslu podobné.",
+                  "correct": true,
+                  "solution": "Ano"
+                },
+                {
+                  "text": "Provedení té samé analýzy na více podmnožinách (clusterech, shlucích) a následné metaanalytické shrnutí výsledků.",
+                  "correct": false,
+                  "solution": "Ne, takto popsáno to nedává moc smysl, ač podobný princip (rozdělení výpočtu a pak sloučení) je součástí některých konkrétních algoritmů, které jsme ale na přednásce nezmiňovali."
+                },
+                {
+                  "text": "Rozložení náročného výpočtu na více počítačů v rámci výpočetního clusteru (shluku).",
+                  "correct": false,
+                  "solution": "Ne, to by byl specifický druh paralelizace výpočtu - na přednášce jsme nezmiňovali. Také je velmi nezvyklé pro výpočetní cluster (což je zaužívaný termín pro větší množství vzájemně propojených počítačů) používat české slovo “shluk”."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 16,
+              "file": "exercises/c-bioinfo/baseline_llm",
+              "name": "baseline_llm",
+              "type": "schoice",
+              "question": "Základní úlohou, na kterou jsou trénovány velké jazykové modely (large language models, LLM) je:",
+              "choices": [
+                {
+                  "text": "Logické uvažování",
+                  "correct": false,
+                  "solution": "Ne, jakékoliv zdání logického uvažování vzniká částečně jako vedlejší produkt předpovídání dalšího slova v textu (texty, na kterých model trénuje by měly obsahovat správné logické úvahy) a částečně jako vedlejší produkt dalšího učení modelu přes RLHF (zpětná vazba od lidských uživatelů), kdy je model penalizován za neplatné úvahy. Modely označené jako “reasoning” ve skutečnosti jen vygenerují velké množství tokenů (textu), které pak není vidět a proces pro toto generování je nastaven tak, aby se zvýšila šance, že tokeny budou reprezentovat platné úvahy."
+                },
+                {
+                  "text": "Syntaktická analýza textu (větný rozbor, interpretace zájmen, …)",
+                  "correct": false,
+                  "solution": "Ne, některé starší přístupy k analýze přirozeného jazyka toto dělají, ale ne LLM"
+                },
+                {
+                  "text": "Předpovědět další token v textu",
+                  "correct": true,
+                  "solution": "Ano, token je typicky slovo nebo jeho část (kořen/prefix/suffix)"
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 17,
+              "file": "exercises/c-bioinfo/baseline_validace",
+              "name": "baseline_llm",
+              "type": "schoice",
+              "question": "V kontextu predikčních modelů <em>externí validace<\/em> znamená:",
+              "choices": [
+                {
+                  "text": "Zhodnocení kvality modelu týmem expertů z jiných pracovišť, než kde byl model vyvinut.",
+                  "correct": false,
+                  "solution": "Ne, to by byla obdoba peer review"
+                },
+                {
+                  "text": "Použití nových, nezávislých dat (např. jiná klinika, jiný stát, jiný způsob sběru dat, …) pro ověření kvality předpovědí modelu.",
+                  "correct": true,
+                  "solution": "Ano"
+                },
+                {
+                  "text": "Zhodnocení dopadů modelu na neléčebné aspekty provozu nemocnice (např. finační náklady, změna procesů na pracovišti, …)",
+                  "correct": false,
+                  "solution": "Ne, toto se málokdy dělá a nemá pokud vím ustálený název."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 18,
+              "file": "exercises/c-bioinfo/easy_ngs",
+              "name": "ngs",
+              "type": "schoice",
+              "question": "V současnosti nejpoužívanějším technologiím pro sekvenaci velkého množství sekvencí nukleotidů se souhrnně říká:",
+              "choices": [
+                {
+                  "text": "Pyrosequencing",
+                  "correct": false,
+                  "solution": "Ne, jedná se o konkrétní, dnes již poměrně zastaralou a málo využívanou metodu (na přednášce jsme ji vynechali)"
+                },
+                {
+                  "text": "Whole exome sequencing",
+                  "correct": false,
+                  "solution": "Ne, jedná se o konkrétní sekvenační úlohu (sekvenace jen kódujících částí genomu), nezávisle na technologii, kterou k tomu použijeme"
+                },
+                {
+                  "text": "Fifth generation sequencing",
+                  "correct": false,
+                  "solution": "Ne, nic takového v běžné oborové mluvě neexistuje. Na přednášce jsme generace nepočítali, ale ti, co je počítají, považují některé ze současných technologií za čtvrtou generaci - tyto technologie navíc nejsou masově rozšířené."
+                },
+                {
+                  "text": "Next generation sequencing",
+                  "correct": true,
+                  "solution": "Ano"
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 19,
+              "file": "exercises/c-bioinfo/easy_bulk-vs-single-cell-RNA-seq",
+              "name": "easy-bulk-vs-single-cell",
+              "type": "mchoice",
+              "question": "Při porovnání tzv. “bulk” a “single cell” sekvenace RNA platí:",
+              "choices": [
+                {
+                  "text": "bulk sekvenace umožňuje rozlišit rozdíly v expresi genů jednotlivých buněk",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "při bulk sekvenaci je použitý materiál směsí RNA z velkého množství buněk",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "při single cell sekvenaci je z každého vzorku sekvenována jen jedna buňka",
+                  "correct": false,
+                  "solution": null
+                }
+              ],
+              "solution": "<p>U tzv. single cell metod (včetně single cell RNA-seq) dochází ke zpracování každé buňky ze vzorku zvlášť (například v malé kapičce) tak, aby k jejím sekvencím byl přidán “barcode” (krátká sekvence nukleotidů) unikátní pro každou buňku. Čtení jsou pak sekvenována společně ze všech buněk (na současných sekvenátorech to jinak nedává smysl). Díky barcode lze ale poznat, která čtení jsou ze stejné buňky. Dle konkrétní technologie jsou z každého vzorku sekvenovány stovky až desetisíce buněk, z každé buňky ale získáme jen velmi omezené množství biologického materiálu a tudíž typicky poměrně malé množství čtení (desítky až tisíce).<\/p>\n<p>Při běžném, tzv. “bulk” sekvenování je materiál nutně směsí více buněk (aby bylo možné získat dost celkové RNA). Proto jen u single-cell můžeme rozlišit rozdíly mezi jednotlivými buňkami. Bulk sekvenace je ale výrazně levnější a snazší na provedení a proto se využívá všude, kde není pro single cell zpracování zásadní důvod.<\/p>"
+            },
+            {
+              "position": 20,
+              "file": "exercises/c-bioinfo/easy_predpoklady-uspechu-predikcniho-modelu",
+              "name": "easy_predpoklady-uspechu-predikcniho-modelu",
+              "type": "mchoice",
+              "question": "Mezi NUTNÉ podmínky pro to, aby predikční model byl užitečný pro lepší rozhodování v klinické praxi patří:",
+              "choices": [
+                {
+                  "text": "Lékaři využívající model rozumějí, jak je model sestaven a jak funguje “uvnitř”.",
+                  "correct": false,
+                  "solution": "Ne, i modely, které jsou uživateli zcela nesrozumitelné mohou být užitečné. Pokud je ale model jednoduchý a je možné jeho výstupům rozumět, je to výhodou — pro uživatele může kupříkladu být snažší si všimnout, když jsou předpovědi modelu nesmyslné pro daného konkrétního pacienta."
+                },
+                {
+                  "text": "Model poskytuje dobré předpovědi v doméně pro kterou byl navržen.",
+                  "correct": true,
+                  "solution": "Ano, predikční model, který nedává dobré predikce nemůže být moc užitečný."
+                },
+                {
+                  "text": "Znalost pravděpodobnosti událostí, které model předpovídá nám umožňuje vybrat lepší léčbu či jinak vylepšit nějaký aspekt péče o pacienta.",
+                  "correct": true,
+                  "solution": "Ano, a toto není samozřejmé — pokud je například doporučená léčba/péče nezávislá na prognóze, tak předpověď prognózy příliš nepomůže."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 21,
+              "file": "exercises/c-bioinfo/easy_redukce-dimenzionality",
+              "name": "redukce-dimensionality",
+              "type": "mchoice",
+              "question": "O redukci dimenzionality lze obecně říci:",
+              "choices": [
+                {
+                  "text": "Je vhodná pro exploraci dat",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Je vhodná pro predikce budoucích dat.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Je vhodná pro vizualizaci dat",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": "Redukce dimenzionality je metoda učení bez učitele užitečná pro exploraci, porovnání a vizualizaci dat."
+            },
+            {
+              "position": 22,
+              "file": "exercises/c-bioinfo/easy_spolecne-vlastnosti-llm",
+              "name": "spolecne-vlastnosti-llm",
+              "type": "mchoice",
+              "question": "Co mají společné systémy ChatGPT od OpenAI, Claude od Anthropic, Grok od X, Llama od Meta apod.?\n<em>(pokud neznáte všechny, nevadí — jedná se o dost podobné služby s podobným business modelem z hlediska možností níže jsou na tom všechny v podstatě stejně)<\/em>",
+              "choices": [
+                {
+                  "text": "Dávají vždy pravdivé a relevantní odpovědi na otázky.",
+                  "correct": false,
+                  "solution": "Ne, tzv. “halucinace”, kdy model sebevědomě tvrdí něco, co není pravda jsou i přes nedávný pokrok u těch nejdražších modelů stále poměrně časté a jsou možná i téměř neodstranitelnou vlastností současné generace LLM (to tvrdí nejen nezávislí akademici, ale i přímo <a href=\"https://arxiv.org/abs/2509.04664\">výzkumníci z OpenAI<\/a>)."
+                },
+                {
+                  "text": "Jsou trénovány s využitím velkého množství textů (Wikipedia a velká část Internetu, knihy, vědecké články, …).",
+                  "correct": true,
+                  "solution": "Ano"
+                },
+                {
+                  "text": "Za rok 2025 přinesly svým firmám miliardy dolarů čistého zisku (ve smyslu rozdíl příjmů a výdajů).",
+                  "correct": false,
+                  "solution": "Ne, ač se příjmy z těchto modelů počítají v miliardách dolarů, výdaje (zejména investice do datových center a náklady na provoz) jsou ještě větší — alespoň tam, kde je lze zjistit z veřejných zdrojů. Kupříkladu OpenAI měla za toto období příjmy 13.07 miliardy dolarů, ale skončila se ztrátou 21 miliard. Anthropic za stejné období prodělal “jen” 8 miliard. Firmy přitom plánují (nebo již provedly) investice do infrastruktury za desítky až stovky miliard dolarů. Je samozřejmě možné (fanouškové by řekli že pravděpodobné), že se to i tak nakonec vyplatí, ale zatím to tak není."
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 23,
+              "file": "exercises/c-bioinfo/moderate_assembly",
+              "name": "moderate-assembly",
+              "type": "mchoice",
+              "question": "Mezi problémy při sestavení (assembly) genomu s využitím krátkých čtení (readů) bez známé reference patří:",
+              "choices": [
+                {
+                  "text": "Potřeba velkého množství čtení (readů)",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Repetitivní sekvence delší než délka čtení (readu)",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Potřeba zisku oprávnění pro nakládání s geneticky modifikovanými organismy.",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Nízká dostupnost databází anotovaných proteinů",
+                  "correct": false,
+                  "solution": null
+                }
+              ],
+              "solution": null
+            },
+            {
+              "position": 24,
+              "file": "exercises/c-bioinfo/moderate_pca",
+              "name": "redukce-dimensionality",
+              "type": "mchoice",
+              "question": "<p>O PCA (analýza hlavních komponent) platí:<\/p>\n<p>Pozn.: nezaměňovat s HCA (hierarchická shluková analýza)<\/p>",
+              "choices": [
+                {
+                  "text": "Jejím výstupem je dendrogram",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Vzdálenost bodů po transformaci PCA je přímo úměrná jejich vzdálenosti v původním prostoru",
+                  "correct": true,
+                  "solution": null
+                },
+                {
+                  "text": "Je přikladem supervised (učení s učitelem) analýzy dat",
+                  "correct": false,
+                  "solution": null
+                },
+                {
+                  "text": "Je vhodná pro vizualizace dat",
+                  "correct": true,
+                  "solution": null
+                }
+              ],
+              "solution": "PCA je poměrně přímočará metoda redukce dimenzionality, která nemá žádné parametry, které by bylo potřeba nastavit až na cílové množství komponent, které nakonec vybereme/zobrazíme. Jako jiné metody redukce dimenzionality nevyžaduje, abychom pro nějaká data znali “správnou odpověď” - jde tedy o učení bez učitele a typicky jsou její výsledky využity pro vizualizace. Specifikem PCA vůči ostatním metodám, které jsme zmiňovali je, že nedochází k zásadnímu zkreslení vzdáleností a vzájemné polohy."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
